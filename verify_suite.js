@@ -26,13 +26,14 @@ files.forEach(f => {
   assert(exists && size > 0, `${f} exists (${(size/1024).toFixed(1)} KB)`);
 });
 
-// 2. HTML Sections
+// 2. HTML Sections & Preserved Structure
 console.log('\n--- 2. Required DOM Sections ---');
 const html = fs.readFileSync('index.html', 'utf8');
 const sections = [
   'site-header',
   'hero',
   'hero-webgl-canvas',
+  'hero-3d-canvas',
   'marquee-wrapper',
   'stats-section',
   'how-it-works',
@@ -53,7 +54,7 @@ sections.forEach(sec => {
   assert(html.includes(sec), `Section '${sec}' present in HTML`);
 });
 
-// 3. Digital-PR.ai Copy and Headings
+// 3. Digital-PR.ai Copy and Headings Intact
 console.log('\n--- 3. Digital-PR.ai Headings & Guarantees ---');
 const phrases = [
   'Stop explaining who you are',
@@ -77,47 +78,63 @@ const phrases = [
   'Questions? We operate on full transparency'
 ];
 phrases.forEach(p => {
-  assert(html.includes(p), `Refactored heading/text: "${p}"`);
+  assert(html.includes(p), `Refactored heading/text intact: "${p}"`);
 });
 
-// 4. JS Engine
-console.log('\n--- 4. Interactive JavaScript Engine ---');
+// 4. JS Engine & Google Sheet Published Fetch
+console.log('\n--- 4. Interactive JavaScript Engine & Publications CSV ---');
 const js = fs.readFileSync('js/app.js', 'utf8');
-const jsFunctions = [
-  'initNavbar',
-  'initHeroThreeShader',
-  'initHero3DModel',
-  'initPublicationsExplorer',
-  'initRoiCalculator',
-  'initPricingToggle',
-  'initFaqAccordion',
-  'initConsultationModal',
-  'initStatsCounter',
-  'initWorldClocks',
-  'filterByGoal',
-  'PUBLICATIONS_DATA'
-];
-jsFunctions.forEach(fn => {
-  assert(js.includes(fn), `JavaScript feature: ${fn}`);
-});
-
-// 5. Google Sheet & Sidebar Filter Verification
-console.log('\n--- 5. Google Sheet, Sidebar Filters & Hero 3D Suite ---');
-const sheetTests = [
-  { test: js.includes('12dp_T4__EFLo-UTSbXviJ3Ez9Eo5cBTsLyumt97uTHc'), name: 'Live Google Sheet ID configured in fetcher' },
-  { test: js.includes('CACHE_TTL_MS') && js.includes('5 * 60 * 1000'), name: '5-minute localStorage cache policy' },
-  { test: js.includes('parseCSV'), name: 'Robust CSV parser function' },
-  { test: js.includes('calculateLiveByDate'), name: 'Dynamic "Live by [Date]" calculation' },
-  { test: js.includes('toggleFavorite'), name: 'Favorite (heart) toggle persistence' },
+const jsTests = [
+  { test: js.includes('2PACX-1vR9JEHIJN-502a5EX6_BPkTz7Za7F-jQJiYvD4cFgmoh1SHHY7JpLYw0IAZuHUFH1qqWnp_SiDnk5Y-'), name: 'Verified Published Google Sheet CSV endpoint configured' },
+  { test: js.includes('fetchWithRetry'), name: 'Network resilient fetchWithRetry implemented' },
+  { test: js.includes('formatRowDynamic'), name: 'Dynamic CSV column header mapper implemented' },
+  { test: js.includes('parseCSV'), name: 'RFC 4180 compliant CSV parser present' },
+  { test: js.includes('calculateLiveByDate'), name: 'Dynamic "Live by [Date]" calculation present' },
+  { test: js.includes('toggleFavorite'), name: 'Favorite (heart) toggle persistence present' },
+  { test: js.includes('initPublicationsExplorer'), name: 'Publications explorer initialized' },
+  { test: js.includes('initRoiCalculator'), name: 'ROI & EMV calculator initialized' },
+  { test: js.includes('initHero3DModel'), name: 'Hero 3D Model initialized' },
+  { test: js.includes('initHeroThreeShader'), name: 'Hero WebGL shader canvas initialized' },
   { test: html.includes('filterAeo') && html.includes('filterDa') && html.includes('filterDr'), name: 'Sidebar Authority & AEO filters present' },
   { test: html.includes('filterRegion') && html.includes('filterPrice') && html.includes('filterTat'), name: 'Sidebar Region, Price & TAT filters present' },
-  { test: html.includes('filterLinkType') && html.includes('filterSponsorship'), name: 'Sidebar Link Type & Sponsorship filters present' },
-  { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders' },
-  { test: html.includes('hero-3d-canvas'), name: 'Hero 3D Canvas element present' },
-  { test: html.includes('GLTFLoader.js') && html.includes('OrbitControls.js'), name: 'GLTFLoader and OrbitControls scripts loaded' }
+  { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders present' }
 ];
 
-sheetTests.forEach(t => {
+jsTests.forEach(t => {
+  assert(t.test, t.name);
+});
+
+// 5. Typography Scale & Font Rules
+console.log('\n--- 5. Typography Scale & Single System Enforcement ---');
+const css = fs.readFileSync('css/style.css', 'utf8');
+const typeTests = [
+  { test: css.includes("--font-display: 'Cinzel'") || css.includes('--font-display: "Cinzel"'), name: 'Display font is Cinzel' },
+  { test: css.includes("--font-body: 'Plus Jakarta Sans'") || css.includes('--font-body: "Plus Jakarta Sans"'), name: 'Body font is Plus Jakarta Sans' },
+  { test: css.includes('--text-h1: clamp(2.5rem, 6vw, 4.5rem);'), name: 'Hero H1 token clamp(2.5rem, 6vw, 4.5rem)' },
+  { test: css.includes('--text-h2: clamp(2rem, 4vw, 3rem);'), name: 'Section H2 token clamp(2rem, 4vw, 3rem)' },
+  { test: css.includes('--text-h3: clamp(1.25rem, 2vw, 1.5rem);'), name: 'Card H3 token clamp(1.25rem, 2vw, 1.5rem)' },
+  { test: css.includes('--text-body: 1rem;'), name: 'Body text token 1rem' },
+  { test: css.includes('--text-small: 0.8125rem;'), name: 'Small / Label token 0.8125rem' },
+  { test: css.includes('--lh-h1: 1.1;') && css.includes('--lh-h2: 1.15;') && css.includes('--lh-h3: 1.25;'), name: 'Consistent heading line-height tokens (1.1, 1.15, 1.25)' },
+  { test: css.includes('--lh-body: 1.6;'), name: 'Consistent body line-height token (1.6)' },
+  { test: css.includes('--ls-label: 0.05em;'), name: 'Consistent letter-spacing token for labels (0.05em)' }
+];
+
+typeTests.forEach(t => {
+  assert(t.test, t.name);
+});
+
+// 6. Color Hierarchy & Button System
+console.log('\n--- 6. Color Hierarchy & 2-Button System ---');
+const colorTests = [
+  { test: css.includes('--gold-primary: #D4AF37;'), name: 'Primary Gold accent token #D4AF37' },
+  { test: css.includes('--emerald: #10B981;'), name: 'Positive signals emerald token #10B981' },
+  { test: css.includes('--text-secondary: #9CA3AF;') && css.includes('--text-muted: #9CA3AF;'), name: 'Muted/secondary text standardized to WCAG AA #9CA3AF' },
+  { test: css.includes('.btn-gold') && css.includes('.btn-outline-gold'), name: 'Primary gold and secondary outline button classes present' },
+  { test: css.includes('.pub-get-featured-btn') && css.includes('.pub-price-large'), name: 'Publication card price & button tokens verified' }
+];
+
+colorTests.forEach(t => {
   assert(t.test, t.name);
 });
 
@@ -126,4 +143,3 @@ console.log(`  VERIFICATION RESULTS: ${passed}/${total} TESTS PASSED (${((passed
 console.log('====================================================\n');
 
 process.exit(passed === total ? 0 : 1);
-

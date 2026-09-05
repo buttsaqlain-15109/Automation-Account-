@@ -50,9 +50,9 @@ function initNavbar() {
    2. Interactive Publications Directory & Live Google Sheet Explorer (1,900+ Outlets)
    ========================================================================== */
 
-const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/12dp_T4__EFLo-UTSbXviJ3Ez9Eo5cBTsLyumt97uTHc/gviz/tq?tqx=out:csv';
-const CACHE_KEY_DATA = 'baden_pub_cache_data_v2';
-const CACHE_KEY_TIME = 'baden_pub_cache_time_v2';
+const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR9JEHIJN-502a5EX6_BPkTz7Za7F-jQJiYvD4cFgmoh1SHHY7JpLYw0IAZuHUFH1qqWnp_SiDnk5Y-/pub?output=csv';
+const CACHE_KEY_DATA = 'baden_pub_cache_data_v3';
+const CACHE_KEY_TIME = 'baden_pub_cache_time_v3';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes revalidation
 
 const FALLBACK_PUBLICATIONS = [
@@ -135,7 +135,7 @@ function initPublicationsExplorer() {
     const btn = document.querySelector(`.pub-fav-btn[data-id="${pubId}"]`);
     if (btn) {
       btn.classList.toggle('active', favoriteIds.has(pubId));
-      btn.querySelector('svg').setAttribute('fill', favoriteIds.has(pubId) ? 'var(--gold-light)' : 'none');
+      btn.querySelector('svg').setAttribute('fill', favoriteIds.has(pubId) ? '#D4AF37' : 'none');
     }
 
     if (onlyFavorites) {
@@ -143,7 +143,7 @@ function initPublicationsExplorer() {
     }
   };
 
-  // CSV Parser
+  // CSV Parser supporting RFC 4180 quotes & escaped characters
   function parseCSV(text) {
     const rows = [];
     let row = [''];
@@ -166,7 +166,7 @@ function initPublicationsExplorer() {
         row[row.length - 1] += c;
       }
     }
-    if (row.length > 1 || row[0] !== '') rows.push(row);
+    if (row.length > 1 || (row.length === 1 && row[0] !== '')) rows.push(row);
     return rows;
   }
 
@@ -218,21 +218,24 @@ function initPublicationsExplorer() {
     return `${dayNames[d.getDay()]} ${d.getDate()} ${monthNames[d.getMonth()]}`;
   }
 
-  // Format raw publication row into clean object
-  function formatRow(r, index) {
-    const rawName = r[0] || '';
-    const rawUrl = r[1] || '';
+  // Dynamic row formatter with resilient column mapping
+  function formatRowDynamic(r, index, colMap) {
+    const rawName = (colMap.nameIdx >= 0 && r[colMap.nameIdx]) ? r[colMap.nameIdx] : '';
+    const rawUrl = (colMap.urlIdx >= 0 && r[colMap.urlIdx]) ? r[colMap.urlIdx] : '';
     const name = cleanName(rawName, rawUrl);
     const domain = extractDomain(rawUrl, rawName);
-    const rawPrice = r[2] ? parseFloat(r[2].replace(/[^0-9.]/g, '')) : 0;
+    
+    const rawPriceStr = (colMap.priceIdx >= 0 && r[colMap.priceIdx]) ? r[colMap.priceIdx] : '';
+    const rawPrice = rawPriceStr ? parseFloat(rawPriceStr.replace(/[^0-9.]/g, '')) : 0;
     const price = isNaN(rawPrice) ? 0 : rawPrice;
     const priceFormatted = price > 0 ? `$${price.toLocaleString()}` : 'Custom Inquire';
-    const da = parseInt(r[3], 10) || 0;
-    const dr = parseInt(r[4], 10) || 0;
-    const tat = (r[5] || '3-5 Days').trim().replace(/\s+/g, ' ');
-    const region = (r[6] || 'Global').trim().replace(/\s+/g, ' ');
-    const sponsored = (r[7] || 'No').trim();
-    const rawDofollow = (r[8] || 'No').trim().toLowerCase();
+    
+    const da = colMap.daIdx >= 0 ? (parseInt(r[colMap.daIdx], 10) || 0) : 0;
+    const dr = colMap.drIdx >= 0 ? (parseInt(r[colMap.drIdx], 10) || 0) : 0;
+    const tat = (colMap.tatIdx >= 0 && r[colMap.tatIdx]) ? r[colMap.tatIdx].trim().replace(/\s+/g, ' ') : '3-5 Days';
+    const region = (colMap.regionIdx >= 0 && r[colMap.regionIdx]) ? r[colMap.regionIdx].trim().replace(/\s+/g, ' ') : 'Global';
+    const sponsored = (colMap.sponsorIdx >= 0 && r[colMap.sponsorIdx]) ? r[colMap.sponsorIdx].trim() : 'No';
+    const rawDofollow = (colMap.dofollowIdx >= 0 && r[colMap.dofollowIdx]) ? r[colMap.dofollowIdx].trim().toLowerCase() : 'no';
     const dofollow = rawDofollow.includes('yes') || rawDofollow.includes('dofollow');
     const aeo = da >= 80 || dr >= 80 || name.toLowerCase().includes('forbes') || name.toLowerCase().includes('bloomberg') || name.toLowerCase().includes('reuters');
     const liveByDate = calculateLiveByDate(tat);
@@ -253,7 +256,7 @@ function initPublicationsExplorer() {
     return {
       id,
       name,
-      url: cleanUrl || `https://${domain}`,
+      url: cleanUrl || (domain ? `https://${domain}` : '#'),
       domain,
       price,
       priceFormatted,
@@ -271,11 +274,28 @@ function initPublicationsExplorer() {
     };
   }
 
-  // Fetch Live Google Sheet Data with 5-minute caching
+  // Fetch with single retry
+  async function fetchWithRetry(url, retries = 1) {
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const text = await res.text();
+          if (text && text.length > 50) return text;
+        }
+      } catch (err) {
+        if (attempt === retries) throw err;
+        await new Promise(r => setTimeout(r, 600));
+      }
+    }
+    throw new Error('Google Sheet fetch failed after retry');
+  }
+
+  // Fetch Live Google Sheet Data with 5-minute caching & dynamic column mapping
   async function loadPublicationsData() {
     let rawCsv = '';
 
-    // Check localStorage cache
+    // 1. Check localStorage cache
     try {
       const cached = localStorage.getItem(CACHE_KEY_DATA);
       const cachedTime = localStorage.getItem(CACHE_KEY_TIME);
@@ -284,35 +304,66 @@ function initPublicationsExplorer() {
       }
     } catch (e) {}
 
-    // If not in cache, fetch live
+    // 2. If not in cache, fetch live from published URL with retry
     if (!rawCsv) {
       try {
-        const res = await fetch(GOOGLE_SHEET_CSV_URL);
-        if (res.ok) {
-          rawCsv = await res.text();
-          try {
-            localStorage.setItem(CACHE_KEY_DATA, rawCsv);
-            localStorage.setItem(CACHE_KEY_TIME, Date.now().toString());
-          } catch (e) {}
-        }
+        rawCsv = await fetchWithRetry(GOOGLE_SHEET_CSV_URL, 1);
+        try {
+          localStorage.setItem(CACHE_KEY_DATA, rawCsv);
+          localStorage.setItem(CACHE_KEY_TIME, Date.now().toString());
+        } catch (e) {}
       } catch (err) {
-        console.warn('Live Google Sheet fetch failed, attempting cached/fallback data.', err);
+        console.warn('Live Google Sheet fetch failed, falling back to cached or verified data.', err);
+        // Fallback to cached even if expired
+        try {
+          const expiredCached = localStorage.getItem(CACHE_KEY_DATA);
+          if (expiredCached) rawCsv = expiredCached;
+        } catch (e) {}
       }
     }
 
-    // Process CSV or Fallback
+    // 3. Process CSV with dynamic column header resolution
     if (rawCsv) {
       const rows = parseCSV(rawCsv);
-      // Skip header row
-      allPublications = [];
-      for (let i = 1; i < rows.length; i++) {
-        if (rows[i] && rows[i].length >= 3 && rows[i][0]) {
-          allPublications.push(formatRow(rows[i], i));
+      if (rows && rows.length > 1) {
+        const headerRow = rows[0].map(h => (h || '').trim().toLowerCase());
+        
+        // Find column indices based on header names
+        let nameIdx = headerRow.findIndex(h => h.includes('name') || h.includes('publication') || h.includes('outlet'));
+        if (nameIdx === -1) nameIdx = headerRow.findIndex(h => h.includes('website'));
+        let urlIdx = headerRow.findIndex((h, idx) => idx !== nameIdx && (h === 'url' || h.includes('link') || h.includes('website') || h.includes('domain')));
+        let priceIdx = headerRow.findIndex(h => h.includes('price') || h.includes('cost') || h.includes('fee') || h.includes('rate'));
+        let daIdx = headerRow.findIndex(h => h === 'da' || h.includes('domain auth'));
+        let drIdx = headerRow.findIndex(h => h === 'dr' || h.includes('domain rat'));
+        let tatIdx = headerRow.findIndex(h => h.includes('tat') || h.includes('turnaround') || h.includes('time') || h.includes('speed'));
+        let regionIdx = headerRow.findIndex(h => h.includes('region') || h.includes('country') || h.includes('geo') || h.includes('location'));
+        let sponsorIdx = headerRow.findIndex(h => h.includes('sponsor') || h.includes('type') || h.includes('editorial'));
+        let dofollowIdx = headerRow.findIndex(h => h.includes('follow') || h.includes('link type') || h.includes('dofollow'));
+
+        // Resilient defaults
+        if (nameIdx === -1) nameIdx = 0;
+        if (urlIdx === -1) urlIdx = 1;
+        if (priceIdx === -1) priceIdx = 2;
+        if (daIdx === -1) daIdx = 3;
+        if (drIdx === -1) drIdx = 4;
+        if (tatIdx === -1) tatIdx = 5;
+        if (regionIdx === -1) regionIdx = 6;
+        if (sponsorIdx === -1) sponsorIdx = 7;
+        if (dofollowIdx === -1) dofollowIdx = 8;
+
+        const colMap = { nameIdx, urlIdx, priceIdx, daIdx, drIdx, tatIdx, regionIdx, sponsorIdx, dofollowIdx };
+
+        allPublications = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (r && (r[nameIdx] || r[urlIdx])) {
+            allPublications.push(formatRowDynamic(r, i, colMap));
+          }
         }
       }
     }
 
-    // If failed, fallback to fallback list
+    // 4. If all failed, populate from fallback catalog
     if (allPublications.length === 0) {
       allPublications = FALLBACK_PUBLICATIONS.map((p, i) => ({
         ...p,
@@ -332,7 +383,7 @@ function initPublicationsExplorer() {
     applyFiltersAndRender();
   }
 
-  // Card HTML template
+  // Card HTML template adhering to strict color & typography hierarchy
   function renderCard(pub) {
     const isFav = favoriteIds.has(pub.id);
     const displayType = pub.sponsored === 'No' ? 'Editorial Article' : 'Press Release';
@@ -342,7 +393,7 @@ function initPublicationsExplorer() {
         <!-- Header Media Area -->
         <div class="pub-card-media">
           <button class="pub-fav-btn ${isFav ? 'active' : ''}" data-id="${pub.id}" onclick="window.toggleFavorite('${pub.id}', event)" aria-label="Save to favorites">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? 'var(--gold-light)' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? '#D4AF37' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           </button>
           
           <span class="pub-type-badge">${displayType}</span>
@@ -364,7 +415,7 @@ function initPublicationsExplorer() {
             <span class="pub-stat-badge">DA <strong>${pub.da}</strong></span>
             <span class="pub-stat-divider">|</span>
             <span class="pub-stat-badge">DR <strong>${pub.dr}</strong></span>
-            ${pub.region ? `<span class="pub-stat-divider">|</span><span class="pub-stat-badge" style="font-size: 11px; color: var(--text-muted);">${pub.region}</span>` : ''}
+            ${pub.region ? `<span class="pub-stat-divider">|</span><span class="pub-stat-badge pub-stat-region">${pub.region}</span>` : ''}
           </div>
 
           <!-- Tag Pills -->
@@ -373,7 +424,7 @@ function initPublicationsExplorer() {
               ${pub.dofollow ? '✓ Dofollow Link' : 'Nofollow Link'}
             </span>
             <span class="tag-pill tag-tat">⏱ ${pub.tat}</span>
-            <span class="tag-pill tag-indexed">Google Indexed</span>
+            <span class="tag-pill tag-indexed">✓ Google Indexed</span>
             ${pub.aeo ? '<span class="tag-pill tag-aeo">★ AI / LLM Cited</span>' : ''}
           </div>
 
@@ -392,7 +443,7 @@ function initPublicationsExplorer() {
           
           <div class="pub-live-info">
             <div class="pub-live-date">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
               <span>Live by ${pub.liveByDate}</span>
             </div>
             <div class="pub-refund-guarantee">Not published? Full refund.</div>
