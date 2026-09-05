@@ -240,11 +240,8 @@ function initPublicationsExplorer() {
     const aeo = da >= 80 || dr >= 80 || name.toLowerCase().includes('forbes') || name.toLowerCase().includes('bloomberg') || name.toLowerCase().includes('reuters');
     const liveByDate = calculateLiveByDate(tat);
     
-    // Initials for monogram fallback
-    const words = name.replace(/[^a-zA-Z0-9\s]/g, '').split(/\s+/).filter(Boolean);
-    const initials = words.length >= 2 
-      ? (words[0][0] + words[1][0]).toUpperCase() 
-      : (name.slice(0, 2)).toUpperCase();
+    // Initials for monogram fallback (first letter of publication name)
+    const initials = (name.replace(/[^a-zA-Z0-9]/g, '').trim()[0] || name.trim()[0] || 'P').toUpperCase();
 
     const id = `pub_${index}_${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
 
@@ -353,18 +350,21 @@ function initPublicationsExplorer() {
 
         const colMap = { nameIdx, urlIdx, priceIdx, daIdx, drIdx, tatIdx, regionIdx, sponsorIdx, dofollowIdx };
 
+        // Transform rows
         allPublications = [];
         for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          if (r && (r[nameIdx] || r[urlIdx])) {
-            allPublications.push(formatRowDynamic(r, i, colMap));
+          const row = rows[i];
+          if (!row || row.length === 0) continue;
+          const pub = formatRowDynamic(row, i, colMap);
+          if (pub.name && pub.name !== 'Website' && pub.name !== 'Publication' && pub.name !== 'Name') {
+            allPublications.push(pub);
           }
         }
       }
     }
 
-    // 4. If all failed, populate from fallback catalog
-    if (allPublications.length === 0) {
+    // Safety fallback if CSV was empty or parse issue
+    if (!allPublications || allPublications.length === 0) {
       allPublications = FALLBACK_PUBLICATIONS.map((p, i) => ({
         ...p,
         id: `pub_fallback_${i}`,
@@ -383,7 +383,7 @@ function initPublicationsExplorer() {
     applyFiltersAndRender();
   }
 
-  // Card HTML template adhering to strict color & typography hierarchy
+  // Card HTML template adhering to strict color, logo container, and typography hierarchy
   function renderCard(pub) {
     const isFav = favoriteIds.has(pub.id);
     const displayType = pub.sponsored === 'No' ? 'Editorial Article' : 'Press Release';
@@ -398,27 +398,29 @@ function initPublicationsExplorer() {
           
           <span class="pub-type-badge">${displayType}</span>
 
-          ${pub.logoUrl ? `
-            <img src="${pub.logoUrl}" alt="${pub.name}" class="pub-logo-img" loading="lazy" 
-                 onerror="this.onerror=null; if('${pub.faviconUrl}') { this.src='${pub.faviconUrl}'; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }">
-            <div class="pub-logo-fallback" style="display: none;">${pub.initials}</div>
-          ` : `
-            <div class="pub-logo-fallback">${pub.initials}</div>
-          `}
+          <div class="pub-logo-container">
+            ${pub.logoUrl ? `
+              <img src="${pub.logoUrl}" alt="${pub.name}" class="pub-logo-img" loading="lazy" 
+                   onerror="this.onerror=function(){ this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex'; }; if('${pub.faviconUrl}' && this.src !== '${pub.faviconUrl}') { this.src='${pub.faviconUrl}'; } else { this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex'; }">
+              <div class="pub-logo-fallback" style="display: none;">${pub.initials}</div>
+            ` : `
+              <div class="pub-logo-fallback">${pub.initials}</div>
+            `}
+          </div>
         </div>
 
-        <!-- Name & Stats -->
-        <div>
+        <!-- Name, Stats & Tags (Equal Height Body) -->
+        <div class="pub-card-body">
           <h3 class="pub-card-name" title="${pub.name}">${pub.name}</h3>
           
           <div class="pub-stats-row">
             <span class="pub-stat-badge">DA <strong>${pub.da}</strong></span>
             <span class="pub-stat-divider">|</span>
             <span class="pub-stat-badge">DR <strong>${pub.dr}</strong></span>
-            ${pub.region ? `<span class="pub-stat-divider">|</span><span class="pub-stat-badge pub-stat-region">${pub.region}</span>` : ''}
+            ${pub.region ? `<span class="pub-stat-divider">|</span><span class="pub-stat-badge pub-stat-region" title="${pub.region}">${pub.region}</span>` : ''}
           </div>
 
-          <!-- Tag Pills -->
+          <!-- Tag Pills (Fixed Vertical Stack) -->
           <div class="pub-tags-grid">
             <span class="tag-pill ${pub.dofollow ? 'tag-link-dofollow' : 'tag-link-nofollow'}">
               ${pub.dofollow ? '✓ Dofollow Link' : 'Nofollow Link'}
