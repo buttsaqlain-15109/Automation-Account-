@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://baden-bower-pr.pages.dev/sitemap.xml

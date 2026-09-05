@@ -170,6 +170,26 @@ function initPublicationsExplorer() {
     return rows;
   }
 
+  // --- Security & Sanitization Utilities ---
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeUrl(urlStr) {
+    if (!urlStr || typeof urlStr !== 'string') return '#';
+    const trimmed = urlStr.trim();
+    if (/^https?:\/\//i.test(trimmed)) {
+      return encodeURI(trimmed);
+    }
+    return '#';
+  }
+
   // Domain extractor
   function extractDomain(urlStr, nameStr) {
     let str = (urlStr || nameStr || '').trim();
@@ -218,7 +238,7 @@ function initPublicationsExplorer() {
     return `${dayNames[d.getDay()]} ${d.getDate()} ${monthNames[d.getMonth()]}`;
   }
 
-  // Dynamic row formatter with resilient column mapping
+  // Dynamic row formatter with resilient column mapping and input validation
   function formatRowDynamic(r, index, colMap) {
     const rawName = (colMap.nameIdx >= 0 && r[colMap.nameIdx]) ? r[colMap.nameIdx] : '';
     const rawUrl = (colMap.urlIdx >= 0 && r[colMap.urlIdx]) ? r[colMap.urlIdx] : '';
@@ -227,11 +247,15 @@ function initPublicationsExplorer() {
     
     const rawPriceStr = (colMap.priceIdx >= 0 && r[colMap.priceIdx]) ? r[colMap.priceIdx] : '';
     const rawPrice = rawPriceStr ? parseFloat(rawPriceStr.replace(/[^0-9.]/g, '')) : 0;
-    const price = isNaN(rawPrice) ? 0 : rawPrice;
+    const price = (isNaN(rawPrice) || rawPrice < 0) ? 0 : rawPrice;
     const priceFormatted = price > 0 ? `$${price.toLocaleString()}` : 'Custom Inquire';
     
-    const da = colMap.daIdx >= 0 ? (parseInt(r[colMap.daIdx], 10) || 0) : 0;
-    const dr = colMap.drIdx >= 0 ? (parseInt(r[colMap.drIdx], 10) || 0) : 0;
+    const rawDa = colMap.daIdx >= 0 ? parseInt(r[colMap.daIdx], 10) : 0;
+    const da = Math.min(100, Math.max(0, isNaN(rawDa) ? 0 : rawDa));
+
+    const rawDr = colMap.drIdx >= 0 ? parseInt(r[colMap.drIdx], 10) : 0;
+    const dr = Math.min(100, Math.max(0, isNaN(rawDr) ? 0 : rawDr));
+
     const tat = (colMap.tatIdx >= 0 && r[colMap.tatIdx]) ? r[colMap.tatIdx].trim().replace(/\s+/g, ' ') : '3-5 Days';
     const region = (colMap.regionIdx >= 0 && r[colMap.regionIdx]) ? r[colMap.regionIdx].trim().replace(/\s+/g, ' ') : 'Global';
     const sponsored = (colMap.sponsorIdx >= 0 && r[colMap.sponsorIdx]) ? r[colMap.sponsorIdx].trim() : 'No';
@@ -249,11 +273,14 @@ function initPublicationsExplorer() {
     if (cleanUrl && !cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
       cleanUrl = 'https://' + cleanUrl;
     }
+    const safeUrl = sanitizeUrl(cleanUrl || (domain ? `https://${domain}` : '#'));
+    const safeLogoUrl = domain ? sanitizeUrl(`https://logo.clearbit.com/${domain}`) : '';
+    const safeFaviconUrl = domain ? sanitizeUrl(`https://www.google.com/s2/favicons?domain=${domain}&sz=128`) : '';
 
     return {
       id,
       name,
-      url: cleanUrl || (domain ? `https://${domain}` : '#'),
+      url: safeUrl,
       domain,
       price,
       priceFormatted,
@@ -266,8 +293,8 @@ function initPublicationsExplorer() {
       aeo,
       liveByDate,
       initials,
-      logoUrl: domain ? `https://logo.clearbit.com/${domain}` : '',
-      faviconUrl: domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : ''
+      logoUrl: safeLogoUrl,
+      faviconUrl: safeFaviconUrl
     };
   }
 
@@ -310,7 +337,6 @@ function initPublicationsExplorer() {
           localStorage.setItem(CACHE_KEY_TIME, Date.now().toString());
         } catch (e) {}
       } catch (err) {
-        console.warn('Live Google Sheet fetch failed, falling back to cached or verified data.', err);
         // Fallback to cached even if expired
         try {
           const expiredCached = localStorage.getItem(CACHE_KEY_DATA);
@@ -388,36 +414,47 @@ function initPublicationsExplorer() {
     const isFav = favoriteIds.has(pub.id);
     const displayType = pub.sponsored === 'No' ? 'Editorial Article' : 'Press Release';
 
+    const safeName = escapeHtml(pub.name);
+    const safeId = escapeHtml(pub.id);
+    const safeRegion = escapeHtml(pub.region);
+    const safeTat = escapeHtml(pub.tat);
+    const safePrice = escapeHtml(pub.priceFormatted);
+    const safeLiveBy = escapeHtml(pub.liveByDate);
+    const safeInitials = escapeHtml(pub.initials);
+    const safeUrl = sanitizeUrl(pub.url);
+    const safeLogo = sanitizeUrl(pub.logoUrl);
+    const safeFavicon = sanitizeUrl(pub.faviconUrl);
+
     return `
-      <div class="pub-card-v2" data-id="${pub.id}">
+      <div class="pub-card-v2" data-id="${safeId}">
         <!-- Header Media Area -->
         <div class="pub-card-media">
-          <button class="pub-fav-btn ${isFav ? 'active' : ''}" data-id="${pub.id}" onclick="window.toggleFavorite('${pub.id}', event)" aria-label="Save to favorites">
+          <button class="pub-fav-btn ${isFav ? 'active' : ''}" data-id="${safeId}" onclick="window.toggleFavorite('${safeId}', event)" aria-label="Save to favorites">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? '#D4AF37' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           </button>
           
           <span class="pub-type-badge">${displayType}</span>
 
           <div class="pub-logo-container">
-            ${pub.logoUrl ? `
-              <img src="${pub.logoUrl}" alt="${pub.name}" class="pub-logo-img" loading="lazy" 
-                   onerror="this.onerror=function(){ this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex'; }; if('${pub.faviconUrl}' && this.src !== '${pub.faviconUrl}') { this.src='${pub.faviconUrl}'; } else { this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex'; }">
-              <div class="pub-logo-fallback" style="display: none;">${pub.initials}</div>
+            ${safeLogo && safeLogo !== '#' ? `
+              <img src="${safeLogo}" alt="${safeName}" class="pub-logo-img" loading="lazy" 
+                   onerror="this.onerror=function(){ this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex'; }; if('${safeFavicon}' && this.src !== '${safeFavicon}') { this.src='${safeFavicon}'; } else { this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex'; }">
+              <div class="pub-logo-fallback" style="display: none;">${safeInitials}</div>
             ` : `
-              <div class="pub-logo-fallback">${pub.initials}</div>
+              <div class="pub-logo-fallback">${safeInitials}</div>
             `}
           </div>
         </div>
 
         <!-- Name, Stats & Tags (Equal Height Body) -->
         <div class="pub-card-body">
-          <h3 class="pub-card-name" title="${pub.name}">${pub.name}</h3>
+          <h3 class="pub-card-name" title="${safeName}">${safeName}</h3>
           
           <div class="pub-stats-row">
             <span class="pub-stat-badge">DA <strong>${pub.da}</strong></span>
             <span class="pub-stat-divider">|</span>
             <span class="pub-stat-badge">DR <strong>${pub.dr}</strong></span>
-            ${pub.region ? `<span class="pub-stat-divider">|</span><span class="pub-stat-badge pub-stat-region" title="${pub.region}">${pub.region}</span>` : ''}
+            ${safeRegion ? `<span class="pub-stat-divider">|</span><span class="pub-stat-badge pub-stat-region" title="${safeRegion}">${safeRegion}</span>` : ''}
           </div>
 
           <!-- Tag Pills (Fixed Vertical Stack) -->
@@ -425,14 +462,14 @@ function initPublicationsExplorer() {
             <span class="tag-pill ${pub.dofollow ? 'tag-link-dofollow' : 'tag-link-nofollow'}">
               ${pub.dofollow ? '✓ Dofollow Link' : 'Nofollow Link'}
             </span>
-            <span class="tag-pill tag-tat">⏱ ${pub.tat}</span>
+            <span class="tag-pill tag-tat">⏱ ${safeTat}</span>
             <span class="tag-pill tag-indexed">✓ Google Indexed</span>
             ${pub.aeo ? '<span class="tag-pill tag-aeo">★ AI / LLM Cited</span>' : ''}
           </div>
 
           <!-- View Example Link -->
-          ${pub.url ? `
-            <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="pub-example-link">
+          ${safeUrl && safeUrl !== '#' ? `
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="pub-example-link">
               <span>View example live</span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
             </a>
@@ -441,17 +478,17 @@ function initPublicationsExplorer() {
 
         <!-- Pricing & Guarantee Footer -->
         <div class="pub-card-footer">
-          <div class="pub-price-large">${pub.priceFormatted}</div>
+          <div class="pub-price-large">${safePrice}</div>
           
           <div class="pub-live-info">
             <div class="pub-live-date">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              <span>Live by ${pub.liveByDate}</span>
+              <span>Live by ${safeLiveBy}</span>
             </div>
             <div class="pub-refund-guarantee">Not published? Full refund.</div>
           </div>
 
-          <button class="pub-get-featured-btn" onclick="openBookingModalWithOutlet('${pub.name.replace(/'/g, "\\'")}')">
+          <button class="pub-get-featured-btn" data-outlet="${safeName}" aria-label="Get featured on ${safeName}">
             <span>Get Featured</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
@@ -684,6 +721,16 @@ function initPublicationsExplorer() {
     loadMoreBtn.addEventListener('click', () => {
       displayLimit += PAGE_SIZE;
       renderGrid();
+    });
+  }
+
+  // Event delegation for Get Featured CTA buttons
+  if (pubGrid) {
+    pubGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pub-get-featured-btn');
+      if (btn && btn.dataset.outlet) {
+        openBookingModalWithOutlet(btn.dataset.outlet);
+      }
     });
   }
 
@@ -939,7 +986,13 @@ function initConsultationModal() {
       const modalFooter = modal.querySelector('.modal-footer');
       const modalStepIndicator = modal.querySelector('.modal-step-indicator');
 
-      const nameVal = document.getElementById('modalNameInput')?.value || 'Valued Executive';
+      const rawNameVal = document.getElementById('modalNameInput')?.value || 'Valued Executive';
+      const safeNameVal = String(rawNameVal)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
       const refCode = 'BB-' + Math.floor(100000 + Math.random() * 900000);
 
       if (modalStepIndicator) modalStepIndicator.style.display = 'none';
@@ -954,7 +1007,7 @@ function initConsultationModal() {
             </svg>
           </div>
           <h4>Strategy Session Reserved</h4>
-          <p>Thank you, <strong>${nameVal}</strong>. Your dedicated Baden Bower Campaign Director has been assigned.</p>
+          <p>Thank you, <strong>${safeNameVal}</strong>. Your dedicated Baden Bower Campaign Director has been assigned.</p>
           <div style="background: rgba(212,175,55,0.1); border: 1px dashed var(--gold-primary); border-radius: 8px; padding: 14px; margin: 20px 0; font-family: monospace; font-size: 14px; color: var(--gold-light);">
             Booking Confirmation Ref: <strong>${refCode}</strong>
           </div>
