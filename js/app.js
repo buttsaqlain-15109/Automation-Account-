@@ -34,14 +34,40 @@ function initNavbar() {
   });
 
   if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
+    const toggleMenu = (open) => {
+      const shouldOpen = open !== undefined ? open : !navMenu.classList.contains('open');
+      navMenu.classList.toggle('open', shouldOpen);
+      mobileToggle.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      document.body.style.overflow = shouldOpen ? 'hidden' : '';
+    };
+
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMenu();
     });
 
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
+        toggleMenu(false);
       });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        toggleMenu(false);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+        toggleMenu(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1200 && navMenu.classList.contains('open')) {
+        toggleMenu(false);
+      }
     });
   }
 }
@@ -633,13 +659,13 @@ function initPublicationsExplorer() {
 
     if (total === 0) {
       pubGrid.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-card); border: 1px dashed var(--border-light); border-radius: 16px;">
+        <div role="status" aria-live="polite" style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-card); border: 1px dashed var(--border-light); border-radius: 16px;">
           <div style="font-size: 36px; margin-bottom: 12px; color: var(--gold-light);">✦</div>
           <h4 style="font-size: 18px; color: #fff; margin-bottom: 8px;">No publications match your filter criteria</h4>
           <p style="font-size: 14px; color: var(--text-secondary); max-width: 480px; margin: 0 auto 20px;">
             We have commercial ties with 2,125+ outlets. Try clearing or widening your filters, or request custom unlisted mastheads via our Concierge.
           </p>
-          <button class="pub-reset-btn" style="border-style: solid; padding: 8px 20px; border-color: var(--gold-border); color: var(--gold-light);" onclick="document.getElementById('btnResetFilters').click()">
+          <button class="pub-reset-btn" style="border-style: solid; padding: 10px 24px; border-color: var(--gold-border); color: var(--gold-light); touch-action: manipulation; cursor: pointer;" onclick="document.getElementById('btnResetFilters').click()">
             Reset All Filters
           </button>
         </div>
@@ -948,6 +974,11 @@ function initConsultationModal() {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      closeModal();
+    }
+  });
 
   // Goal chips selection
   goalChips.forEach(chip => {
@@ -999,7 +1030,7 @@ function initConsultationModal() {
       if (modalFooter) modalFooter.style.display = 'none';
 
       modalBody.innerHTML = `
-        <div class="modal-success-state">
+        <div class="modal-success-state" role="status" aria-live="polite">
           <div class="success-icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
