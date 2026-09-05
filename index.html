@@ -458,41 +458,185 @@
     </div>
   </section>
 
-  <!-- Interactive Publications Directory Explorer (2,125+ Outlets) -->
+  <!-- Interactive Publications Directory Explorer (Live Google Sheet Integration) -->
   <section id="publications" class="publications-section">
     <div class="container">
       <div class="section-header">
         <div class="section-eyebrow">
           <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-          2,125+ Pre-Vetted Media Outlets
+          Live Media Catalog (1,900+ Outlets)
         </div>
-        <h2>Live Publication Inventory</h2>
-        <p>Search, filter, and inspect verified publications. Real-time DA/DR metrics, AI/LLM grounding tags, transparent pricing, and guaranteed turnaround SLAs.</p>
+        <h2>Guaranteed Media Publications</h2>
+        <p>Search, filter, and lock in direct editorial placements across business, technology, finance, luxury, and global news wires. Real-time DA/DR metrics with 100% money-back SLAs.</p>
       </div>
 
-      <!-- Controls -->
-      <div class="pub-controls liquid-glass">
-        <div class="pub-search-row">
-          <div class="search-input-wrapper">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="pubSearchInput" class="search-input" placeholder="Search 2,125+ outlets (e.g. Forbes, Bloomberg, TechCrunch, Vogue, Yahoo)...">
+      <!-- Main Layout: Left Sidebar + Right Grid -->
+      <div class="pub-layout">
+        <!-- Left Sidebar: Filters -->
+        <aside class="pub-sidebar">
+          <div class="pub-sidebar-title">
+            <span>Filter Outlets</span>
+            <span id="activeFiltersBadge" style="display: none; font-size: 10px; background: rgba(212,175,55,0.2); padding: 2px 6px; border-radius: 4px; color: var(--gold-light);">Active</span>
+          </div>
+
+          <!-- Search Box -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="pubSearchInput">Search Publications</label>
+            <div class="pub-search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="pubSearchInput" class="pub-search-input" placeholder="Search by name (e.g. Forbes, Reuters)...">
+              <button id="pubSearchClear" class="pub-search-clear" aria-label="Clear search">✕</button>
+            </div>
+          </div>
+
+          <!-- 1. AI Search / LLM (AEO) -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterAeo">AI Search / LLM (AEO)</label>
+            <select id="filterAeo" class="pub-filter-select">
+              <option value="all">All Outlets</option>
+              <option value="ai-cited">AI / LLM Cited Only (AEO)</option>
+              <option value="standard">Standard Web Outlets</option>
+            </select>
+          </div>
+
+          <!-- 2. Domain Authority (DA) -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterDa">Domain Authority (DA)</label>
+            <select id="filterDa" class="pub-filter-select">
+              <option value="all">All Domain Authority</option>
+              <option value="90">DA 90+ (Tier-1 Elite)</option>
+              <option value="80">DA 80+ (Major National)</option>
+              <option value="70">DA 70+ (High Authority)</option>
+              <option value="50">DA 50+ (Established)</option>
+              <option value="under50">DA Under 50</option>
+            </select>
+          </div>
+
+          <!-- 3. Domain Rating (DR) -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterDr">Domain Rating (DR)</label>
+            <select id="filterDr" class="pub-filter-select">
+              <option value="all">All Domain Rating</option>
+              <option value="90">DR 90+ (Tier-1 Elite)</option>
+              <option value="80">DR 80+ (Major National)</option>
+              <option value="70">DR 70+ (High Authority)</option>
+              <option value="50">DR 50+ (Established)</option>
+            </select>
+          </div>
+
+          <!-- 4. Region -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterRegion">Region</label>
+            <select id="filterRegion" class="pub-filter-select">
+              <option value="all">All Regions</option>
+              <option value="United States">United States</option>
+              <option value="Global">Global</option>
+              <option value="UK">United Kingdom / UK</option>
+              <option value="Europe">Europe</option>
+              <option value="Australia">Australia</option>
+              <option value="Asia Pacific">Asia Pacific</option>
+              <option value="Africa">Africa</option>
+              <option value="Netherlands">Netherlands</option>
+            </select>
+          </div>
+
+          <!-- 5. Pricing -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterPrice">Pricing</label>
+            <select id="filterPrice" class="pub-filter-select">
+              <option value="all">All Prices</option>
+              <option value="under100">Under $100</option>
+              <option value="100-500">$100 – $500</option>
+              <option value="500-1500">$500 – $1,500</option>
+              <option value="1500-3000">$1,500 – $3,000</option>
+              <option value="3000+">$3,000+</option>
+            </select>
+          </div>
+
+          <!-- 6. Turnaround Time -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterTat">Turnaround Time</label>
+            <select id="filterTat" class="pub-filter-select">
+              <option value="all">All Turnaround Times</option>
+              <option value="fast">1–3 Days / 24–72 hrs</option>
+              <option value="1week">1 Week (3–7 Days)</option>
+              <option value="2weeks">1–2 Weeks</option>
+              <option value="slow">2+ Weeks</option>
+            </select>
+          </div>
+
+          <!-- 7. Link Type -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterLinkType">Link Type</label>
+            <select id="filterLinkType" class="pub-filter-select">
+              <option value="all">All Link Types</option>
+              <option value="dofollow">Dofollow (SEO Pass)</option>
+              <option value="nofollow">Nofollow / Neutral</option>
+            </select>
+          </div>
+
+          <!-- 8. Sponsorship -->
+          <div class="pub-filter-group">
+            <label class="pub-filter-label" for="filterSponsorship">Sponsorship</label>
+            <select id="filterSponsorship" class="pub-filter-select">
+              <option value="all">All Sponsorship Types</option>
+              <option value="no">Non-Sponsored (Editorial)</option>
+              <option value="discrete">Discrete Tag</option>
+              <option value="yes">Sponsored Press Release</option>
+            </select>
+          </div>
+
+          <!-- Actions -->
+          <div class="pub-sidebar-actions">
+            <button id="btnFavFilter" class="pub-fav-filter-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              <span>Saved Favorites (<span id="favCount">0</span>)</span>
+            </button>
+            <button id="btnResetFilters" class="pub-reset-btn" type="button">↺ Reset All Filters</button>
+          </div>
+        </aside>
+
+        <!-- Right Content: Topbar + Grid + Load More -->
+        <div class="pub-main">
+          <!-- Top Bar -->
+          <div class="pub-main-topbar">
+            <div class="pub-results-count">
+              Showing <strong id="pubVisibleCount">0</strong> of <strong id="pubTotalCount">0</strong> Verified Publications
+            </div>
+            <div class="pub-sort-wrapper">
+              <label for="pubSortSelect">Sort by:</label>
+              <select id="pubSortSelect" class="pub-sort-select">
+                <option value="da-desc">Highest DA (Default)</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="dr-desc">Highest DR</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cards Grid -->
+          <div id="pubGrid" class="pub-grid-v2">
+            <!-- Skeleton cards shown while fetching live Google Sheet data -->
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-shimmer"></div><div class="skeleton-box skeleton-media"></div><div class="skeleton-box skeleton-title"></div><div class="skeleton-box skeleton-stats"></div><div class="skeleton-box skeleton-tags"></div><div class="skeleton-box skeleton-price"></div><div class="skeleton-box skeleton-btn"></div></div>
+          </div>
+
+          <!-- Pagination / Load More -->
+          <div id="pubLoadMoreContainer" class="pub-load-more-container" style="display: none;">
+            <button id="pubLoadMoreBtn" class="pub-load-more-btn" type="button">
+              <span>Load More Publications</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="pubLoadMoreProgress" class="pub-load-more-progress">Showing 24 of 1,912 publications</div>
           </div>
         </div>
-
-        <div class="pub-filter-chips">
-          <button class="filter-chip active" data-filter="all">All Outlets (2,125+)</button>
-          <button class="filter-chip" data-filter="business">Tier-1 Business</button>
-          <button class="filter-chip" data-filter="finance">Finance & Markets</button>
-          <button class="filter-chip" data-filter="tech">Tech & AI</button>
-          <button class="filter-chip" data-filter="luxury">Luxury & Fashion</button>
-          <button class="filter-chip" data-filter="crypto">Crypto & Web3</button>
-          <button class="filter-chip" data-filter="wires">Global News Wires</button>
-        </div>
-      </div>
-
-      <!-- Publication Cards Grid -->
-      <div id="pubGrid" class="pub-grid">
-        <!-- Injected dynamically via JavaScript -->
       </div>
     </div>
   </section>

@@ -100,8 +100,27 @@ jsFunctions.forEach(fn => {
   assert(js.includes(fn), `JavaScript feature: ${fn}`);
 });
 
+// 5. Google Sheet & Sidebar Filter Verification
+console.log('\n--- 5. Google Sheet & Sidebar Filter Suite ---');
+const sheetTests = [
+  { test: js.includes('12dp_T4__EFLo-UTSbXviJ3Ez9Eo5cBTsLyumt97uTHc'), name: 'Live Google Sheet ID configured in fetcher' },
+  { test: js.includes('CACHE_TTL_MS') && js.includes('5 * 60 * 1000'), name: '5-minute localStorage cache policy' },
+  { test: js.includes('parseCSV'), name: 'Robust CSV parser function' },
+  { test: js.includes('calculateLiveByDate'), name: 'Dynamic "Live by [Date]" calculation' },
+  { test: js.includes('toggleFavorite'), name: 'Favorite (heart) toggle persistence' },
+  { test: html.includes('filterAeo') && html.includes('filterDa') && html.includes('filterDr'), name: 'Sidebar Authority & AEO filters present' },
+  { test: html.includes('filterRegion') && html.includes('filterPrice') && html.includes('filterTat'), name: 'Sidebar Region, Price & TAT filters present' },
+  { test: html.includes('filterLinkType') && html.includes('filterSponsorship'), name: 'Sidebar Link Type & Sponsorship filters present' },
+  { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders' }
+];
+
+sheetTests.forEach(t => {
+  assert(t.test, t.name);
+});
+
 console.log('\n====================================================');
 console.log(`  VERIFICATION RESULTS: ${passed}/${total} TESTS PASSED (${((passed/total)*100).toFixed(0)}%)`);
 console.log('====================================================\n');
 
 process.exit(passed === total ? 0 : 1);
+

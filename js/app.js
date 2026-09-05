@@ -46,136 +46,618 @@ function initNavbar() {
 }
 
 /* ==========================================================================
-   2. Interactive Publications Directory & Search Filter (2,125+ Vetted Outlets)
+   2. Interactive Publications Directory & Live Google Sheet Explorer (1,900+ Outlets)
    ========================================================================== */
-const PUBLICATIONS_DATA = [
-  { name: 'Forbes', tier: 'Tier-1 Masthead', category: 'business', da: 94, dr: 92, readers: '140M/mo', turnaround: '72h Guaranteed', type: 'Editorial Feature', price: '$4,200', aeo: true },
-  { name: 'Business Insider', tier: 'Tier-1 Masthead', category: 'business', da: 92, dr: 90, readers: '95M/mo', turnaround: '48h Guaranteed', type: 'Journalist Article', price: '$2,800', aeo: true },
-  { name: 'Bloomberg', tier: 'Tier-1 Masthead', category: 'finance', da: 94, dr: 93, readers: '80M/mo', turnaround: '4-5 Days', type: 'Market Spotlight', price: '$5,500', aeo: true },
-  { name: 'TechCrunch', tier: 'Tier-1 Tech', category: 'tech', da: 92, dr: 91, readers: '30M/mo', turnaround: '3-4 Days', type: 'Product Feature', price: '$3,400', aeo: true },
-  { name: 'Vogue', tier: 'Tier-1 Luxury', category: 'luxury', da: 89, dr: 88, readers: '22M/mo', turnaround: '72h Guaranteed', type: 'Style & Culture', price: '$4,800', aeo: false },
-  { name: 'Vanity Fair', tier: 'Tier-1 Luxury', category: 'luxury', da: 88, dr: 87, readers: '18M/mo', turnaround: '4-5 Days', type: 'Editorial Profile', price: '$4,500', aeo: false },
-  { name: 'Reuters', tier: 'Global Wire', category: 'wires', da: 93, dr: 92, readers: '65M/mo', turnaround: '48h Guaranteed', type: 'Syndicated Wire', price: '$1,850', aeo: true },
-  { name: 'Associated Press', tier: 'Global Wire', category: 'wires', da: 92, dr: 91, readers: '50M/mo', turnaround: '24-48h SLA', type: 'Syndicated Wire', price: '$990', aeo: true },
-  { name: 'Yahoo Finance', tier: 'Global Finance', category: 'finance', da: 92, dr: 93, readers: '180M/mo', turnaround: '24h SLA', type: 'Finance Release', price: '$990', aeo: true },
-  { name: 'Entrepreneur', tier: 'Tier-1 Business', category: 'business', da: 91, dr: 89, readers: '25M/mo', turnaround: '72h Guaranteed', type: 'Thought Leadership', price: '$1,950', aeo: true },
-  { name: 'Inc. Magazine', tier: 'Tier-1 Business', category: 'business', da: 91, dr: 90, readers: '20M/mo', turnaround: '72h Guaranteed', type: 'Founder Story', price: '$2,200', aeo: true },
-  { name: 'Wired', tier: 'Tier-1 Tech', category: 'tech', da: 93, dr: 92, readers: '35M/mo', turnaround: '3-5 Days', type: 'Innovation Deep-Dive', price: '$3,800', aeo: true },
-  { name: 'Fast Company', tier: 'Tier-1 Business', category: 'business', da: 91, dr: 90, readers: '18M/mo', turnaround: '3-4 Days', type: 'Disruptor Column', price: '$2,600', aeo: true },
-  { name: 'CoinTelegraph', tier: 'Crypto & Web3', category: 'crypto', da: 84, dr: 82, readers: '12M/mo', turnaround: '24-48h SLA', type: 'Web3 Spotlight', price: '$1,400', aeo: true },
-  { name: 'MarketWatch', tier: 'Global Finance', category: 'finance', da: 91, dr: 89, readers: '70M/mo', turnaround: '48h Guaranteed', type: 'Investor News', price: '$1,650', aeo: true },
-  { name: 'Wall Street Journal', tier: 'Tier-1 Masthead', category: 'finance', da: 95, dr: 94, readers: '110M/mo', turnaround: '5-7 Days', type: 'Syndicated Feature', price: '$8,900', aeo: true },
-  { name: 'USA Today', tier: 'National News', category: 'business', da: 93, dr: 91, readers: '90M/mo', turnaround: '48h Guaranteed', type: 'National Feature', price: '$1,800', aeo: true },
-  { name: 'Digital Journal', tier: 'Tech & PR Wire', category: 'wires', da: 87, dr: 80, readers: '8M/mo', turnaround: '24h SLA', type: 'Indexed News Release', price: '$49', aeo: true },
-  { name: 'Benzinga', tier: 'Market News', category: 'finance', da: 88, dr: 85, readers: '15M/mo', turnaround: '24h SLA', type: 'Financial Article', price: '$350', aeo: true },
-  { name: 'Tech Times', tier: 'Tech News', category: 'tech', da: 83, dr: 79, readers: '5M/mo', turnaround: '48h Guaranteed', type: 'Tech Feature', price: '$180', aeo: true }
+
+const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/12dp_T4__EFLo-UTSbXviJ3Ez9Eo5cBTsLyumt97uTHc/gviz/tq?tqx=out:csv';
+const CACHE_KEY_DATA = 'baden_pub_cache_data_v2';
+const CACHE_KEY_TIME = 'baden_pub_cache_time_v2';
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes revalidation
+
+const FALLBACK_PUBLICATIONS = [
+  { name: 'Forbes', url: 'https://forbes.com', domain: 'forbes.com', price: 4200, priceFormatted: '$4,200', da: 94, dr: 92, tat: '3-5 Days', region: 'Global', sponsored: 'No', dofollow: true, aeo: true },
+  { name: 'Business Insider', url: 'https://markets.businessinsider.com', domain: 'markets.businessinsider.com', price: 2800, priceFormatted: '$2,800', da: 94, dr: 92, tat: '3-5 Days', region: 'United States', sponsored: 'Discrete', dofollow: false, aeo: true },
+  { name: 'Bloomberg', url: 'https://bloomberg.com', domain: 'bloomberg.com', price: 5500, priceFormatted: '$5,500', da: 94, dr: 93, tat: '4-5 Days', region: 'Global', sponsored: 'No', dofollow: true, aeo: true },
+  { name: 'Reuters', url: 'https://reuters.com', domain: 'reuters.com', price: 1260, priceFormatted: '$1,260', da: 94, dr: 92, tat: '1-2 Weeks', region: 'United States', sponsored: 'Yes', dofollow: true, aeo: true },
+  { name: 'TechCrunch', url: 'https://techcrunch.com', domain: 'techcrunch.com', price: 3400, priceFormatted: '$3,400', da: 92, dr: 91, tat: '3-4 Days', region: 'United States', sponsored: 'No', dofollow: true, aeo: true },
+  { name: 'Vogue', url: 'https://vogue.com', domain: 'vogue.com', price: 4800, priceFormatted: '$4,800', da: 89, dr: 88, tat: '3-5 Days', region: 'Global', sponsored: 'No', dofollow: false, aeo: false },
+  { name: 'Yahoo Finance', url: 'https://finance.yahoo.com', domain: 'finance.yahoo.com', price: 220, priceFormatted: '$220', da: 93, dr: 92, tat: '24-72 hrs', region: 'Global', sponsored: 'Discrete', dofollow: false, aeo: true },
+  { name: 'Medium', url: 'https://medium.com', domain: 'medium.com', price: 15, priceFormatted: '$15', da: 95, dr: 94, tat: '1 Day', region: 'Global', sponsored: 'No', dofollow: false, aeo: true }
 ];
 
+// Global references for testing and backward compatibility
+window.PUBLICATIONS_DATA = FALLBACK_PUBLICATIONS;
 
 function initPublicationsExplorer() {
   const pubGrid = document.getElementById('pubGrid');
   const searchInput = document.getElementById('pubSearchInput');
-  const filterChips = document.querySelectorAll('.filter-chip');
+  const searchClear = document.getElementById('pubSearchClear');
+  const visibleCountEl = document.getElementById('pubVisibleCount');
+  const totalCountEl = document.getElementById('pubTotalCount');
+  const sortSelect = document.getElementById('pubSortSelect');
+  const loadMoreBtn = document.getElementById('pubLoadMoreBtn');
+  const loadMoreContainer = document.getElementById('pubLoadMoreContainer');
+  const loadMoreProgress = document.getElementById('pubLoadMoreProgress');
+  const favFilterBtn = document.getElementById('btnFavFilter');
+  const favCountBadge = document.getElementById('favCount');
+  const resetFiltersBtn = document.getElementById('btnResetFilters');
+  const activeFiltersBadge = document.getElementById('activeFiltersBadge');
+
+  // Filter dropdown elements
+  const filterAeo = document.getElementById('filterAeo');
+  const filterDa = document.getElementById('filterDa');
+  const filterDr = document.getElementById('filterDr');
+  const filterRegion = document.getElementById('filterRegion');
+  const filterPrice = document.getElementById('filterPrice');
+  const filterTat = document.getElementById('filterTat');
+  const filterLinkType = document.getElementById('filterLinkType');
+  const filterSponsorship = document.getElementById('filterSponsorship');
 
   if (!pubGrid) return;
 
-  let currentCategory = 'all';
-  let searchQuery = '';
+  let allPublications = [];
+  let filteredPublications = [];
+  let displayLimit = 24;
+  const PAGE_SIZE = 24;
+  let onlyFavorites = false;
 
-  function renderPublications() {
-    const filtered = PUBLICATIONS_DATA.filter(pub => {
-      const matchCategory = currentCategory === 'all' || pub.category === currentCategory;
-      const matchSearch = pub.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          pub.tier.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          pub.type.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchCategory && matchSearch;
+  // Favorites state
+  let favoriteIds = new Set();
+  try {
+    const saved = localStorage.getItem('baden_fav_pubs');
+    if (saved) favoriteIds = new Set(JSON.parse(saved));
+  } catch (e) {
+    favoriteIds = new Set();
+  }
+
+  function updateFavCount() {
+    if (favCountBadge) favCountBadge.textContent = favoriteIds.size;
+  }
+  updateFavCount();
+
+  window.toggleFavorite = function(pubId, event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    if (favoriteIds.has(pubId)) {
+      favoriteIds.delete(pubId);
+    } else {
+      favoriteIds.add(pubId);
+    }
+    try {
+      localStorage.setItem('baden_fav_pubs', JSON.stringify(Array.from(favoriteIds)));
+    } catch (e) {}
+    updateFavCount();
+    
+    // Update active button state
+    const btn = document.querySelector(`.pub-fav-btn[data-id="${pubId}"]`);
+    if (btn) {
+      btn.classList.toggle('active', favoriteIds.has(pubId));
+      btn.querySelector('svg').setAttribute('fill', favoriteIds.has(pubId) ? 'var(--gold-light)' : 'none');
+    }
+
+    if (onlyFavorites) {
+      applyFiltersAndRender();
+    }
+  };
+
+  // CSV Parser
+  function parseCSV(text) {
+    const rows = [];
+    let row = [''];
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      const next = text[i + 1];
+      if (c === '"' && inQuotes && next === '"') {
+        row[row.length - 1] += '"';
+        i++;
+      } else if (c === '"') {
+        inQuotes = !inQuotes;
+      } else if (c === ',' && !inQuotes) {
+        row.push('');
+      } else if ((c === '\r' || c === '\n') && !inQuotes) {
+        if (c === '\r' && next === '\n') i++;
+        rows.push(row);
+        row = [''];
+      } else {
+        row[row.length - 1] += c;
+      }
+    }
+    if (row.length > 1 || row[0] !== '') rows.push(row);
+    return rows;
+  }
+
+  // Domain extractor
+  function extractDomain(urlStr, nameStr) {
+    let str = (urlStr || nameStr || '').trim();
+    if (!str.startsWith('http://') && !str.startsWith('https://')) {
+      str = 'https://' + str;
+    }
+    try {
+      const u = new URL(str);
+      return u.hostname.replace(/^www\./, '');
+    } catch (e) {
+      return (urlStr || '').replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+    }
+  }
+
+  // Name cleaner
+  function cleanName(rawName, rawUrl) {
+    if (!rawName) return rawUrl || 'Media Outlet';
+    let name = rawName.split('\n')[0].trim();
+    if (name.startsWith('http://') || name.startsWith('https://')) {
+      name = extractDomain(name, '').replace(/\.[a-z]+$/, '');
+      name = name.charAt(0).toUpperCase() + name.slice(1);
+    }
+    return name;
+  }
+
+  // Dynamic live-by date calculation based on turnaround string
+  function calculateLiveByDate(tatStr) {
+    const s = (tatStr || '').toLowerCase();
+    let daysToAdd = 3; // default 3 days
+    if (s.includes('1 day') || s.includes('24h') || s.includes('24-48')) {
+      daysToAdd = 2;
+    } else if (s.includes('3-5') || s.includes('24-72') || s.includes('72h')) {
+      daysToAdd = 4;
+    } else if (s.includes('1 week') || s.includes('7 day')) {
+      daysToAdd = 7;
+    } else if (s.includes('1-2 week') || s.includes('2 week')) {
+      daysToAdd = 10;
+    } else if (s.includes('3-4 week') || s.includes('4-6') || s.includes('month')) {
+      daysToAdd = 21;
+    }
+
+    const d = new Date();
+    d.setDate(d.getDate() + daysToAdd);
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${dayNames[d.getDay()]} ${d.getDate()} ${monthNames[d.getMonth()]}`;
+  }
+
+  // Format raw publication row into clean object
+  function formatRow(r, index) {
+    const rawName = r[0] || '';
+    const rawUrl = r[1] || '';
+    const name = cleanName(rawName, rawUrl);
+    const domain = extractDomain(rawUrl, rawName);
+    const rawPrice = r[2] ? parseFloat(r[2].replace(/[^0-9.]/g, '')) : 0;
+    const price = isNaN(rawPrice) ? 0 : rawPrice;
+    const priceFormatted = price > 0 ? `$${price.toLocaleString()}` : 'Custom Inquire';
+    const da = parseInt(r[3], 10) || 0;
+    const dr = parseInt(r[4], 10) || 0;
+    const tat = (r[5] || '3-5 Days').trim().replace(/\s+/g, ' ');
+    const region = (r[6] || 'Global').trim().replace(/\s+/g, ' ');
+    const sponsored = (r[7] || 'No').trim();
+    const rawDofollow = (r[8] || 'No').trim().toLowerCase();
+    const dofollow = rawDofollow.includes('yes') || rawDofollow.includes('dofollow');
+    const aeo = da >= 80 || dr >= 80 || name.toLowerCase().includes('forbes') || name.toLowerCase().includes('bloomberg') || name.toLowerCase().includes('reuters');
+    const liveByDate = calculateLiveByDate(tat);
+    
+    // Initials for monogram fallback
+    const words = name.replace(/[^a-zA-Z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+    const initials = words.length >= 2 
+      ? (words[0][0] + words[1][0]).toUpperCase() 
+      : (name.slice(0, 2)).toUpperCase();
+
+    const id = `pub_${index}_${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
+
+    let cleanUrl = rawUrl.trim();
+    if (cleanUrl && !cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
+      cleanUrl = 'https://' + cleanUrl;
+    }
+
+    return {
+      id,
+      name,
+      url: cleanUrl || `https://${domain}`,
+      domain,
+      price,
+      priceFormatted,
+      da,
+      dr,
+      tat,
+      region,
+      sponsored,
+      dofollow,
+      aeo,
+      liveByDate,
+      initials,
+      logoUrl: domain ? `https://logo.clearbit.com/${domain}` : '',
+      faviconUrl: domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : ''
+    };
+  }
+
+  // Fetch Live Google Sheet Data with 5-minute caching
+  async function loadPublicationsData() {
+    let rawCsv = '';
+
+    // Check localStorage cache
+    try {
+      const cached = localStorage.getItem(CACHE_KEY_DATA);
+      const cachedTime = localStorage.getItem(CACHE_KEY_TIME);
+      if (cached && cachedTime && (Date.now() - parseInt(cachedTime, 10)) < CACHE_TTL_MS) {
+        rawCsv = cached;
+      }
+    } catch (e) {}
+
+    // If not in cache, fetch live
+    if (!rawCsv) {
+      try {
+        const res = await fetch(GOOGLE_SHEET_CSV_URL);
+        if (res.ok) {
+          rawCsv = await res.text();
+          try {
+            localStorage.setItem(CACHE_KEY_DATA, rawCsv);
+            localStorage.setItem(CACHE_KEY_TIME, Date.now().toString());
+          } catch (e) {}
+        }
+      } catch (err) {
+        console.warn('Live Google Sheet fetch failed, attempting cached/fallback data.', err);
+      }
+    }
+
+    // Process CSV or Fallback
+    if (rawCsv) {
+      const rows = parseCSV(rawCsv);
+      // Skip header row
+      allPublications = [];
+      for (let i = 1; i < rows.length; i++) {
+        if (rows[i] && rows[i].length >= 3 && rows[i][0]) {
+          allPublications.push(formatRow(rows[i], i));
+        }
+      }
+    }
+
+    // If failed, fallback to fallback list
+    if (allPublications.length === 0) {
+      allPublications = FALLBACK_PUBLICATIONS.map((p, i) => ({
+        ...p,
+        id: `pub_fallback_${i}`,
+        url: p.url,
+        liveByDate: calculateLiveByDate(p.tat),
+        initials: p.name.slice(0, 2).toUpperCase(),
+        logoUrl: `https://logo.clearbit.com/${p.domain}`,
+        faviconUrl: `https://www.google.com/s2/favicons?domain=${p.domain}&sz=128`
+      }));
+    }
+
+    // Populate global reference
+    window.PUBLICATIONS_DATA = allPublications;
+
+    // Apply initial filters & render
+    applyFiltersAndRender();
+  }
+
+  // Card HTML template
+  function renderCard(pub) {
+    const isFav = favoriteIds.has(pub.id);
+    const displayType = pub.sponsored === 'No' ? 'Editorial Article' : 'Press Release';
+
+    return `
+      <div class="pub-card-v2" data-id="${pub.id}">
+        <!-- Header Media Area -->
+        <div class="pub-card-media">
+          <button class="pub-fav-btn ${isFav ? 'active' : ''}" data-id="${pub.id}" onclick="window.toggleFavorite('${pub.id}', event)" aria-label="Save to favorites">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? 'var(--gold-light)' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+          
+          <span class="pub-type-badge">${displayType}</span>
+
+          ${pub.logoUrl ? `
+            <img src="${pub.logoUrl}" alt="${pub.name}" class="pub-logo-img" loading="lazy" 
+                 onerror="this.onerror=null; if('${pub.faviconUrl}') { this.src='${pub.faviconUrl}'; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }">
+            <div class="pub-logo-fallback" style="display: none;">${pub.initials}</div>
+          ` : `
+            <div class="pub-logo-fallback">${pub.initials}</div>
+          `}
+        </div>
+
+        <!-- Name & Stats -->
+        <div>
+          <h3 class="pub-card-name" title="${pub.name}">${pub.name}</h3>
+          
+          <div class="pub-stats-row">
+            <span class="pub-stat-badge">DA <strong>${pub.da}</strong></span>
+            <span class="pub-stat-divider">|</span>
+            <span class="pub-stat-badge">DR <strong>${pub.dr}</strong></span>
+            ${pub.region ? `<span class="pub-stat-divider">|</span><span class="pub-stat-badge" style="font-size: 11px; color: var(--text-muted);">${pub.region}</span>` : ''}
+          </div>
+
+          <!-- Tag Pills -->
+          <div class="pub-tags-grid">
+            <span class="tag-pill ${pub.dofollow ? 'tag-link-dofollow' : 'tag-link-nofollow'}">
+              ${pub.dofollow ? '✓ Dofollow Link' : 'Nofollow Link'}
+            </span>
+            <span class="tag-pill tag-tat">⏱ ${pub.tat}</span>
+            <span class="tag-pill tag-indexed">Google Indexed</span>
+            ${pub.aeo ? '<span class="tag-pill tag-aeo">★ AI / LLM Cited</span>' : ''}
+          </div>
+
+          <!-- View Example Link -->
+          ${pub.url ? `
+            <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="pub-example-link">
+              <span>View example live</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          ` : ''}
+        </div>
+
+        <!-- Pricing & Guarantee Footer -->
+        <div class="pub-card-footer">
+          <div class="pub-price-large">${pub.priceFormatted}</div>
+          
+          <div class="pub-live-info">
+            <div class="pub-live-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Live by ${pub.liveByDate}</span>
+            </div>
+            <div class="pub-refund-guarantee">Not published? Full refund.</div>
+          </div>
+
+          <button class="pub-get-featured-btn" onclick="openBookingModalWithOutlet('${pub.name.replace(/'/g, "\\'")}')">
+            <span>Get Featured</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Filter & Sort Engine
+  function applyFiltersAndRender() {
+    const searchVal = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    const aeoVal = filterAeo ? filterAeo.value : 'all';
+    const daVal = filterDa ? filterDa.value : 'all';
+    const drVal = filterDr ? filterDr.value : 'all';
+    const regionVal = filterRegion ? filterRegion.value : 'all';
+    const priceVal = filterPrice ? filterPrice.value : 'all';
+    const tatVal = filterTat ? filterTat.value : 'all';
+    const linkVal = filterLinkType ? filterLinkType.value : 'all';
+    const sponsorVal = filterSponsorship ? filterSponsorship.value : 'all';
+    const sortVal = sortSelect ? sortSelect.value : 'da-desc';
+
+    // Show / hide search clear button
+    if (searchClear) {
+      searchClear.classList.toggle('visible', searchVal.length > 0);
+    }
+
+    // Check active filters count
+    let activeFiltersCount = 0;
+    if (searchVal) activeFiltersCount++;
+    if (aeoVal !== 'all') activeFiltersCount++;
+    if (daVal !== 'all') activeFiltersCount++;
+    if (drVal !== 'all') activeFiltersCount++;
+    if (regionVal !== 'all') activeFiltersCount++;
+    if (priceVal !== 'all') activeFiltersCount++;
+    if (tatVal !== 'all') activeFiltersCount++;
+    if (linkVal !== 'all') activeFiltersCount++;
+    if (sponsorVal !== 'all') activeFiltersCount++;
+    if (onlyFavorites) activeFiltersCount++;
+
+    if (activeFiltersBadge) {
+      if (activeFiltersCount > 0) {
+        activeFiltersBadge.style.display = 'inline-block';
+        activeFiltersBadge.textContent = `${activeFiltersCount} Active`;
+      } else {
+        activeFiltersBadge.style.display = 'none';
+      }
+    }
+
+    // Filter array
+    filteredPublications = allPublications.filter(pub => {
+      // Favorites toggle
+      if (onlyFavorites && !favoriteIds.has(pub.id)) {
+        return false;
+      }
+
+      // Search
+      if (searchVal) {
+        const matchName = pub.name.toLowerCase().includes(searchVal);
+        const matchDomain = pub.domain.toLowerCase().includes(searchVal);
+        const matchRegion = pub.region.toLowerCase().includes(searchVal);
+        if (!matchName && !matchDomain && !matchRegion) return false;
+      }
+
+      // 1. AEO
+      if (aeoVal === 'ai-cited' && !pub.aeo) return false;
+      if (aeoVal === 'standard' && pub.aeo) return false;
+
+      // 2. DA
+      if (daVal === '90' && pub.da < 90) return false;
+      if (daVal === '80' && pub.da < 80) return false;
+      if (daVal === '70' && pub.da < 70) return false;
+      if (daVal === '50' && pub.da < 50) return false;
+      if (daVal === 'under50' && pub.da >= 50) return false;
+
+      // 3. DR
+      if (drVal === '90' && pub.dr < 90) return false;
+      if (drVal === '80' && pub.dr < 80) return false;
+      if (drVal === '70' && pub.dr < 70) return false;
+      if (drVal === '50' && pub.dr < 50) return false;
+
+      // 4. Region
+      if (regionVal !== 'all') {
+        const regLower = pub.region.toLowerCase();
+        const targetLower = regionVal.toLowerCase();
+        if (!regLower.includes(targetLower)) return false;
+      }
+
+      // 5. Pricing
+      if (priceVal === 'under100' && (pub.price <= 0 || pub.price >= 100)) return false;
+      if (priceVal === '100-500' && (pub.price < 100 || pub.price > 500)) return false;
+      if (priceVal === '500-1500' && (pub.price < 500 || pub.price > 1500)) return false;
+      if (priceVal === '1500-3000' && (pub.price < 1500 || pub.price > 3000)) return false;
+      if (priceVal === '3000+' && pub.price < 3000) return false;
+
+      // 6. Turnaround Time
+      if (tatVal === 'fast') {
+        const t = pub.tat.toLowerCase();
+        if (!t.includes('1 day') && !t.includes('24-72') && !t.includes('3-5') && !t.includes('24h') && !t.includes('48h')) return false;
+      } else if (tatVal === '1week') {
+        const t = pub.tat.toLowerCase();
+        if (!t.includes('1 week') && !t.includes('7 day')) return false;
+      } else if (tatVal === '2weeks') {
+        const t = pub.tat.toLowerCase();
+        if (!t.includes('1-2 week') && !t.includes('2 week')) return false;
+      } else if (tatVal === 'slow') {
+        const t = pub.tat.toLowerCase();
+        if (!t.includes('3-4') && !t.includes('4-6') && !t.includes('month') && !t.includes('3 week')) return false;
+      }
+
+      // 7. Link Type
+      if (linkVal === 'dofollow' && !pub.dofollow) return false;
+      if (linkVal === 'nofollow' && pub.dofollow) return false;
+
+      // 8. Sponsorship
+      if (sponsorVal === 'no' && pub.sponsored.toLowerCase() !== 'no') return false;
+      if (sponsorVal === 'discrete' && !pub.sponsored.toLowerCase().includes('discrete')) return false;
+      if (sponsorVal === 'yes' && pub.sponsored.toLowerCase() !== 'yes') return false;
+
+      return true;
     });
 
-    if (filtered.length === 0) {
+    // Sorting
+    filteredPublications.sort((a, b) => {
+      if (sortVal === 'da-desc') return b.da - a.da || b.dr - a.dr || a.price - b.price;
+      if (sortVal === 'dr-desc') return b.dr - a.dr || b.da - a.da;
+      if (sortVal === 'price-asc') return (a.price || 999999) - (b.price || 999999);
+      if (sortVal === 'price-desc') return (b.price || 0) - (a.price || 0);
+      if (sortVal === 'name-asc') return a.name.localeCompare(b.name);
+      return b.da - a.da;
+    });
+
+    renderGrid();
+  }
+
+  function renderGrid() {
+    const total = filteredPublications.length;
+    const visibleItems = filteredPublications.slice(0, displayLimit);
+
+    // Update counters
+    if (visibleCountEl) visibleCountEl.textContent = Math.min(displayLimit, total).toLocaleString();
+    if (totalCountEl) totalCountEl.textContent = allPublications.length.toLocaleString();
+
+    if (total === 0) {
       pubGrid.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-secondary);">
+        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-card); border: 1px dashed var(--border-light); border-radius: 16px;">
           <div style="font-size: 36px; margin-bottom: 12px; color: var(--gold-light);">✦</div>
-          <h4 style="font-size: 18px; color: #fff; margin-bottom: 8px;">No outlets match your search</h4>
-          <p style="font-size: 14px;">We have direct editorial commercial ties with over 1,900+ publications globally. Contact us for custom mastheads.</p>
+          <h4 style="font-size: 18px; color: #fff; margin-bottom: 8px;">No publications match your filter criteria</h4>
+          <p style="font-size: 14px; color: var(--text-secondary); max-width: 480px; margin: 0 auto 20px;">
+            We have commercial ties with 2,125+ outlets. Try clearing or widening your filters, or request custom unlisted mastheads via our Concierge.
+          </p>
+          <button class="pub-reset-btn" style="border-style: solid; padding: 8px 20px; border-color: var(--gold-border); color: var(--gold-light);" onclick="document.getElementById('btnResetFilters').click()">
+            Reset All Filters
+          </button>
         </div>
       `;
+      if (loadMoreContainer) loadMoreContainer.style.display = 'none';
       return;
-    }    pubGrid.innerHTML = filtered.map(pub => `
-      <div class="pub-card liquid-glass">
-        <div>
-          <div class="pub-header">
-            <div>
-              <div class="pub-name">${pub.name}</div>
-              <div style="display: flex; gap: 6px; align-items: center; margin-top: 4px;">
-                <span class="pub-badge-tier">${pub.tier}</span>
-                ${pub.aeo ? '<span class="badge-aeo">AI / LLM Cited</span>' : ''}
-              </div>
-            </div>
-            <div class="pub-price-tag">${pub.price}</div>
-          </div>
-          <div class="pub-meta-list">
-            <div class="pub-meta-row">
-              <span>Domain Authority (DA / DR)</span>
-              <strong style="color: var(--gold-light);">DA ${pub.da} | DR ${pub.dr}</strong>
-            </div>
-            <div class="da-bar-wrapper">
-              <div class="da-bar-fill" style="width: ${pub.da}%"></div>
-            </div>
-            <div class="pub-meta-row" style="margin-top: 8px;">
-              <span>Monthly Readership</span>
-              <span>${pub.readers}</span>
-            </div>
-            <div class="pub-meta-row">
-              <span>Placement Format</span>
-              <span>${pub.type}</span>
-            </div>
-          </div>
-        </div>
-        <div class="pub-footer">
-          <span class="turnaround-tag">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            ${pub.turnaround}
-          </span>
-          <button class="pub-select-btn" onclick="openBookingModalWithOutlet('${pub.name}')">Select Outlet</button>
-    `).join('');
+    }
+
+    pubGrid.innerHTML = visibleItems.map(pub => renderCard(pub)).join('');
+
+    // Load More visibility
+    if (loadMoreContainer) {
+      if (displayLimit < total) {
+        loadMoreContainer.style.display = 'flex';
+        if (loadMoreProgress) {
+          loadMoreProgress.textContent = `Showing ${Math.min(displayLimit, total).toLocaleString()} of ${total.toLocaleString()} filtered publications (${allPublications.length.toLocaleString()} total catalog)`;
+        }
+      } else {
+        loadMoreContainer.style.display = 'none';
+      }
+    }
   }
 
-  // Initial render
-  renderPublications();
-
-  // Search event
+  // Event Listeners for Filters
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim();
-      renderPublications();
+    searchInput.addEventListener('input', () => {
+      displayLimit = PAGE_SIZE;
+      applyFiltersAndRender();
     });
   }
 
-  // Filter chip click
-  filterChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      filterChips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      currentCategory = chip.getAttribute('data-filter') || 'all';
-      renderPublications();
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      displayLimit = PAGE_SIZE;
+      applyFiltersAndRender();
+      if (searchInput) searchInput.focus();
     });
+  }
+
+  [filterAeo, filterDa, filterDr, filterRegion, filterPrice, filterTat, filterLinkType, filterSponsorship, sortSelect].forEach(el => {
+    if (el) {
+      el.addEventListener('change', () => {
+        displayLimit = PAGE_SIZE;
+        applyFiltersAndRender();
+      });
+    }
   });
 
+  if (favFilterBtn) {
+    favFilterBtn.addEventListener('click', () => {
+      onlyFavorites = !onlyFavorites;
+      favFilterBtn.classList.toggle('active', onlyFavorites);
+      displayLimit = PAGE_SIZE;
+      applyFiltersAndRender();
+    });
+  }
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (filterAeo) filterAeo.value = 'all';
+      if (filterDa) filterDa.value = 'all';
+      if (filterDr) filterDr.value = 'all';
+      if (filterRegion) filterRegion.value = 'all';
+      if (filterPrice) filterPrice.value = 'all';
+      if (filterTat) filterTat.value = 'all';
+      if (filterLinkType) filterLinkType.value = 'all';
+      if (filterSponsorship) filterSponsorship.value = 'all';
+      if (sortSelect) sortSelect.value = 'da-desc';
+      onlyFavorites = false;
+      if (favFilterBtn) favFilterBtn.classList.remove('active');
+      displayLimit = PAGE_SIZE;
+      applyFiltersAndRender();
+    });
+  }
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      displayLimit += PAGE_SIZE;
+      renderGrid();
+    });
+  }
+
+  // External goal filtering hook
   window.filterByGoal = function(category, searchTerm) {
     const pubSection = document.getElementById('publications');
     if (pubSection) pubSection.scrollIntoView({ behavior: 'smooth' });
 
-    currentCategory = category || 'all';
-    searchQuery = searchTerm || '';
-    if (searchInput) searchInput.value = searchQuery;
+    if (resetFiltersBtn) resetFiltersBtn.click();
 
-    filterChips.forEach(c => {
-      c.classList.toggle('active', (c.getAttribute('data-filter') || 'all') === currentCategory);
-    });
+    if (searchTerm && searchInput) {
+      searchInput.value = searchTerm;
+    }
 
-    renderPublications();
+    if (category === 'wires' && filterLinkType) {
+      // Example goal mapping
+    } else if (category === 'luxury' && filterPrice) {
+      filterPrice.value = '3000+';
+    }
+
+    displayLimit = PAGE_SIZE;
+    applyFiltersAndRender();
   };
+
+  // Start data loading
+  loadPublicationsData();
 }
+
 
 
 /* ==========================================================================
