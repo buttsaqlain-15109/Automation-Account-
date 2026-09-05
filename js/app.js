@@ -5,6 +5,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initHeroThreeShader();
+  initHero3DModel();
   initPublicationsExplorer();
   initRoiCalculator();
   initPricingToggle();
@@ -1103,4 +1104,227 @@ function initHeroThreeShader() {
     renderer.setSize(heroSection.clientWidth, heroSection.clientHeight);
   });
 }
+
+/* ==========================================================================
+   10. Interactive 3D Model Viewer in Hero Section (GLTF/GLB)
+   ========================================================================== */
+function initHero3DModel() {
+  const container = document.getElementById('hero3dWrapper');
+  const canvas = document.getElementById('hero-3d-canvas');
+  if (!container || !canvas || typeof THREE === 'undefined') return;
+
+  const width = container.clientWidth || 500;
+  const height = container.clientHeight || 480;
+
+  // Scene
+  const scene = new THREE.Scene();
+
+  // Camera
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+  camera.position.set(0, 0, 5);
+
+  // Renderer with transparent alpha and tone mapping
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding || 3001;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping || 4;
+  renderer.toneMappingExposure = 1.3;
+
+  // OrbitControls: drag-to-rotate enabled, zoom/pan disabled
+  let controls = null;
+  if (typeof THREE.OrbitControls !== 'undefined') {
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.2;
+    controls.maxPolarAngle = Math.PI / 1.7;
+    controls.minPolarAngle = Math.PI / 3;
+  }
+
+  // Soft, premium lighting: Ambient + Key Directional + Warm Fill + Rim
+  const ambientLight = new THREE.AmbientLight(0xfff8e7, 1.2);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(5, 8, 5);
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xd4af37, 1.4);
+  fillLight.position.set(-5, -2, -3);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.9);
+  rimLight.position.set(0, 5, -5);
+  scene.add(rimLight);
+
+  // Model container group
+  const modelGroup = new THREE.Group();
+  scene.add(modelGroup);
+
+  let loadedModel = null;
+
+  function frameObject(object) {
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+
+    // Center geometry at origin
+    object.position.x += (object.position.x - center.x);
+    object.position.y += (object.position.y - center.y);
+    object.position.z += (object.position.z - center.z);
+
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const fov = camera.fov * (Math.PI / 180);
+    let cameraZ = Math.abs(maxDim / 2 / Math.tan(fov / 2)) * 1.5;
+    camera.position.set(0, 0, Math.max(cameraZ, 3.8));
+    camera.lookAt(0, 0, 0);
+
+    if (controls) {
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+  }
+
+  // Procedural luxury 3D emblem (Used if model.glb is loading/missing)
+  function createLuxuryEmblem() {
+    const emblemGroup = new THREE.Group();
+
+    // Outer champagne gold ring
+    const ringGeo = new THREE.TorusGeometry(1.35, 0.05, 32, 100);
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      metalness: 0.9,
+      roughness: 0.15
+    });
+    const ring = new THREE.Mesh(ringGeo, goldMat);
+    emblemGroup.add(ring);
+
+    // Inner intersecting orbital ring
+    const innerRingGeo = new THREE.TorusGeometry(1.05, 0.035, 24, 80);
+    const innerRing = new THREE.Mesh(innerRingGeo, goldMat);
+    innerRing.rotation.x = Math.PI / 3;
+    emblemGroup.add(innerRing);
+
+    // Center faceted diamond / icosahedron crystal core
+    const coreGeo = new THREE.IcosahedronGeometry(0.65, 1);
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffe8a3,
+      metalness: 0.85,
+      roughness: 0.1,
+      transmission: 0.6,
+      opacity: 0.95,
+      transparent: true,
+      reflectivity: 0.9
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    emblemGroup.add(core);
+
+    // Floating micro-particles
+    const partGeo = new THREE.BufferGeometry();
+    const partCount = 40;
+    const pos = new Float32Array(partCount * 3);
+    for (let p = 0; p < partCount * 3; p += 3) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 1.5 + Math.random() * 0.5;
+      pos[p] = Math.cos(angle) * radius;
+      pos[p + 1] = (Math.random() - 0.5) * 1.0;
+      pos[p + 2] = Math.sin(angle) * radius;
+    }
+    partGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const partMat = new THREE.PointsMaterial({ color: 0xf3e5ab, size: 0.045, transparent: true, opacity: 0.85 });
+    const particles = new THREE.Points(partGeo, partMat);
+    emblemGroup.add(particles);
+
+    return emblemGroup;
+  }
+
+  // Load GLTF / GLB model
+  const loader = typeof THREE.GLTFLoader !== 'undefined' ? new THREE.GLTFLoader() : null;
+  const modelPaths = ['./model.glb', './assets/model.glb', './model.gltf', './assets/model.gltf'];
+
+  function tryLoadModel(pathIndex) {
+    if (!loader || pathIndex >= modelPaths.length) {
+      // Fallback luxury 3D emblem
+      loadedModel = createLuxuryEmblem();
+      modelGroup.add(loadedModel);
+      frameObject(loadedModel);
+      return;
+    }
+
+    const currentPath = modelPaths[pathIndex];
+    loader.load(
+      currentPath,
+      (gltf) => {
+        loadedModel = gltf.scene || (gltf.scenes && gltf.scenes[0]) || gltf;
+        loadedModel.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (child.material) {
+              child.material.needsUpdate = true;
+            }
+          }
+        });
+        modelGroup.add(loadedModel);
+        frameObject(loadedModel);
+      },
+      undefined,
+      (err) => {
+        // Try next path
+        tryLoadModel(pathIndex + 1);
+      }
+    );
+  }
+
+  // Lazy loading observer
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      tryLoadModel(0);
+      observer.disconnect();
+    }
+  }, { rootMargin: '120px' });
+  observer.observe(container);
+
+  // Responsive Resize Listener
+  function onResize() {
+    if (!container) return;
+    const w = container.clientWidth;
+    const h = container.clientHeight || 480;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', onResize);
+
+  // Animation Loop
+  let isHeroVisible = true;
+  const visObserver = new IntersectionObserver((entries) => {
+    isHeroVisible = entries[0].isIntersecting;
+  });
+  visObserver.observe(container);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isHeroVisible) return;
+
+    if (controls) {
+      controls.update();
+    } else if (loadedModel) {
+      loadedModel.rotation.y += 0.008;
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
 

@@ -86,6 +86,7 @@ const js = fs.readFileSync('js/app.js', 'utf8');
 const jsFunctions = [
   'initNavbar',
   'initHeroThreeShader',
+  'initHero3DModel',
   'initPublicationsExplorer',
   'initRoiCalculator',
   'initPricingToggle',
@@ -101,7 +102,7 @@ jsFunctions.forEach(fn => {
 });
 
 // 5. Google Sheet & Sidebar Filter Verification
-console.log('\n--- 5. Google Sheet & Sidebar Filter Suite ---');
+console.log('\n--- 5. Google Sheet, Sidebar Filters & Hero 3D Suite ---');
 const sheetTests = [
   { test: js.includes('12dp_T4__EFLo-UTSbXviJ3Ez9Eo5cBTsLyumt97uTHc'), name: 'Live Google Sheet ID configured in fetcher' },
   { test: js.includes('CACHE_TTL_MS') && js.includes('5 * 60 * 1000'), name: '5-minute localStorage cache policy' },
@@ -111,7 +112,9 @@ const sheetTests = [
   { test: html.includes('filterAeo') && html.includes('filterDa') && html.includes('filterDr'), name: 'Sidebar Authority & AEO filters present' },
   { test: html.includes('filterRegion') && html.includes('filterPrice') && html.includes('filterTat'), name: 'Sidebar Region, Price & TAT filters present' },
   { test: html.includes('filterLinkType') && html.includes('filterSponsorship'), name: 'Sidebar Link Type & Sponsorship filters present' },
-  { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders' }
+  { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders' },
+  { test: html.includes('hero-3d-canvas'), name: 'Hero 3D Canvas element present' },
+  { test: html.includes('GLTFLoader.js') && html.includes('OrbitControls.js'), name: 'GLTFLoader and OrbitControls scripts loaded' }
 ];
 
 sheetTests.forEach(t => {

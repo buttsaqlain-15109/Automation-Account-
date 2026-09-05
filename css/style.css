@@ -520,7 +520,87 @@ header.site-header.scrolled {
   color: var(--gold-primary);
 }
 
-/* Hero Media Visual Showcase Card */
+/* Hero Media Visual 3D Showcase */
+.hero-3d-showcase {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.hero-3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  border-radius: 20px;
+  cursor: grab;
+  cursor: -webkit-grab;
+}
+
+.hero-3d-wrapper:active {
+  cursor: grabbing;
+  cursor: -webkit-grabbing;
+}
+
+.hero-3d-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+  display: block;
+}
+
+.hero-3d-rotate-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(11, 30, 61, 0.75);
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: opacity var(--transition-fast);
+}
+
+.hero-3d-rotate-hint svg {
+  color: var(--gold-light);
+  animation: rotateHint 3s linear infinite;
+}
+
+@keyframes rotateHint {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 992px) {
+  .hero-3d-wrapper {
+    height: 400px;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-3d-wrapper {
+    height: 320px;
+    min-height: 280px;
+  }
+}
+
 .hero-visual-card {
   position: relative;
   background: var(--bg-card);

@@ -21,8 +21,10 @@
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
   
-  <!-- Three.js 3D WebGL Engine -->
+  <!-- Three.js 3D WebGL Engine & 3D Loaders -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body>
 
@@ -106,53 +108,23 @@
           </div>
         </div>
 
-        <!-- Hero Visual Showcase Card -->
-        <div class="hero-visual-card liquid-glass-strong">
-          <div class="floating-badge floating-badge-1">
-            <span style="color: var(--gold-light);">★ 94 DA | 92 DR</span>
-            <span>Google 1st Page Rank</span>
-          </div>
-          <div class="floating-badge floating-badge-2">
-            <span style="color: #34D399;">✓ Contract SLA</span>
-            <span>Live Article Guaranteed</span>
-          </div>
+        <!-- Hero Visual 3D Showcase Area -->
+        <div class="hero-3d-showcase">
+          <div class="hero-3d-wrapper" id="hero3dWrapper">
+            <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
+            
+            <div class="floating-badge floating-badge-1">
+              <span style="color: var(--gold-light);">★ 94 DA | 92 DR</span>
+              <span>Google 1st Page Rank</span>
+            </div>
+            <div class="floating-badge floating-badge-2">
+              <span style="color: #34D399;">✓ Contract SLA</span>
+              <span>Live Article Guaranteed</span>
+            </div>
 
-          <div class="card-topbar">
-            <div class="live-status">
-              <span class="pulse-dot"></span>
-              <span>Live Editorial Feed</span>
-            </div>
-            <span class="contract-tag">SLA ESCROW PROTECTED</span>
-          </div>
-
-          <div class="mock-article-preview">
-            <div class="mock-masthead">
-              <div class="mock-outlet-logo">FORBES <span style="font-size: 11px; color: var(--gold-light); font-family: var(--font-sans); font-weight: 600;">| Executive Spotlight</span></div>
-              <div class="mock-verified-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#38BDF8"><circle cx="12" cy="12" r="10"></circle><path d="M9 12l2 2 4-4" stroke="#000" stroke-width="2.5" fill="none"/></svg>
-                <span>Journalist Byline</span>
-              </div>
-            </div>
-            <div class="mock-headline">How This Founder Built an Industry Titan: Inside the Next Era of Innovation</div>
-            <p class="mock-snippet">"Disrupting traditional legacy models through agile execution and proprietary technology, the company has positioned itself as the preeminent market leader..."</p>
-            <div class="mock-meta">
-              <span>Domain Authority: 94/100</span>
-              <span>Permanent DoFollow Link</span>
-            </div>
-          </div>
-
-          <div class="live-metrics-row">
-            <div class="metric-box">
-              <div class="m-val">48 Hours</div>
-              <div class="m-lbl">Turnaround</div>
-            </div>
-            <div class="metric-box">
-              <div class="m-val">100%</div>
-              <div class="m-lbl">Indexed Rate</div>
-            </div>
-            <div class="metric-box">
-              <div class="m-val">$0 Risk</div>
-              <div class="m-lbl">Money-Back</div>
+            <div class="hero-3d-rotate-hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              <span>Drag to rotate 3D</span>
             </div>
           </div>
         </div>
