@@ -112,16 +112,23 @@
 }
 @layer base {
   :root {
-    --font-display: 'Cinzel', Georgia, serif;
-    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --text-h1: clamp(2.5rem, 6vw, 4.5rem);
-    --text-h2: clamp(2rem, 4vw, 3rem);
-    --text-h3: clamp(1.25rem, 2vw, 1.5rem);
-    --text-body: 1rem;
-    --text-small: 0.8125rem;
-    --color-gold: #D4AF37;
-    --color-green: #10B981;
-    --color-gray-muted: #9CA3AF;
+    --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: 'Figtree', sans-serif;
+    --font-body: 'Figtree', sans-serif;
+    --font-serif: 'Figtree', sans-serif;
+    --bg-page: #ffffff;
+    --bg-surface: #f2f2f2;
+    --bg-panel: #ffffff;
+    --border-color: #ededed;
+    --border-row: #ededed;
+    --color-ink: #000000;
+    --color-soft-ink: #2e2e2e;
+    --color-muted: #b8b8b8;
+    --c-accent: #38c6ec;
+    --color-accent: #38c6ec;
+    --color-gold: #38c6ec;
+    --gold-primary: #38c6ec;
+    --color-green: #2a9a30;
     --fs-display: 55.7px;
     --fs-body: 16.1px;
     --fs-ui: 15px;
@@ -155,7 +162,6 @@
     --lh-display: 61px;
     --lh-body: 20px;
     --lh-flat: 1;
-    --c-accent: #D4AF37;
     --stage-bg: #080A19;
     --band-fallback: #0A1230;
     --ease-reveal: cubic-bezier(.22, 1, .36, 1);
@@ -166,20 +172,23 @@
     --dsk-band-dy: 0px;
     --dsk-hero-dy: 0px;
   }
+  body {
+    background-color: var(--bg-page);
+    color: var(--color-soft-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
 }
 @layer utilities {
-  .liquid-glass {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.12);
-    position: relative;
+  .quantum-pill {
+    border-radius: 9999px;
   }
-  .liquid-glass-strong {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
-    box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.15);
+  .quantum-card-radius {
+    border-radius: 20px;
+  }
+  .quantum-panel-radius {
+    border-radius: 8px;
   }
 }
 @property --tw-scale-x {

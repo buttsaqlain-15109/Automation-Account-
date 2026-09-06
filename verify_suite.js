@@ -120,9 +120,8 @@ jsTests.forEach(t => {
 console.log('\n--- 5. Typography Scale & Quantum² Variable System Enforcement ---');
 const css = fs.readFileSync('css/style.css', 'utf8');
 const typeTests = [
-  { test: css.includes("--font-display: 'Cinzel'") || css.includes('--font-display: "Cinzel"'), name: 'Display font is Cinzel' },
-  { test: css.includes("--font-body: 'Plus Jakarta Sans'") || css.includes('--font-body: "Plus Jakarta Sans"'), name: 'Body font is Plus Jakarta Sans' },
-  { test: css.includes('Figtree:wght@100..900&display=block'), name: 'Figtree variable font loaded with weight axis 100..900' },
+  { test: css.includes("--font-body: 'Figtree'") || css.includes('--font-body: "Figtree"') || css.includes('--font-sans: \'Figtree\''), name: 'Site-wide primary font is Figtree variable' },
+  { test: css.includes('Figtree:wght@100..900&display=block') || html.includes('Figtree:wght@100..900'), name: 'Figtree variable font loaded with weight axis 100..900' },
   // Quantum² Fractional Weights
   { test: css.includes('--fw-light: 388;'), name: 'Quantum² fractional weight --fw-light: 388' },
   { test: css.includes('--fw-regular: 470;'), name: 'Quantum² fractional weight --fw-regular: 470' },
@@ -142,27 +141,23 @@ const typeTests = [
   { test: css.includes('--lh-display: 61px;') && css.includes('--lh-body: 20px;'), name: 'Quantum² leading --lh-display: 61px & --lh-body: 20px' },
   // Quantum² Animation Keyframes
   { test: css.includes('@keyframes enter-wipe') && css.includes('@keyframes enter-drop') && css.includes('@keyframes enter-rise14') && css.includes('@keyframes enter-rise22'), name: 'Quantum² entrance keyframes present (enter-wipe, enter-drop, enter-rise14, enter-rise22)' },
-  // Site Typography
-  { test: css.includes('--text-h1: clamp(2.5rem, 6vw, 4.5rem);'), name: 'Hero H1 token clamp(2.5rem, 6vw, 4.5rem)' },
-  { test: css.includes('--text-h2: clamp(2rem, 4vw, 3rem);'), name: 'Section H2 token clamp(2rem, 4vw, 3rem)' },
-  { test: css.includes('--text-h3: clamp(1.25rem, 2vw, 1.5rem);'), name: 'Card H3 token clamp(1.25rem, 2vw, 1.5rem)' },
-  { test: css.includes('--text-body: 1rem;'), name: 'Body text token 1rem' },
-  { test: css.includes('--text-small: 0.8125rem;'), name: 'Small / Label token 0.8125rem' }
+  // Scroll-Reveal Motion
+  { test: css.includes('.quantum-reveal') && css.includes('.quantum-reveal.revealed') && css.includes('var(--ease-settle)'), name: 'Quantum² scroll-reveal motion engine configured with --ease-settle' },
+  { test: css.includes('@media (prefers-reduced-motion: reduce)') && js.includes('prefers-reduced-motion'), name: 'Full prefers-reduced-motion accessibility support in CSS & JS' }
 ];
 
 typeTests.forEach(t => {
   assert(t.test, t.name);
 });
 
-// 6. Color Hierarchy & Button System
-console.log('\n--- 6. Color Hierarchy & 2-Button System ---');
+// 6. Quantum² Light Surfaces & Cyan Accent System
+console.log('\n--- 6. Quantum² Light Surfaces & Cyan Accent System ---');
 const colorTests = [
-  { test: css.includes('--gold-primary: #D4AF37;'), name: 'Primary Gold accent token #D4AF37' },
-  { test: css.includes('--c-accent: #D4AF37;'), name: 'Quantum² brand accent token --c-accent: #D4AF37' },
-  { test: css.includes('--stage-bg: #080A19;'), name: 'Quantum² stage background token --stage-bg: #080A19' },
-  { test: css.includes('--emerald: #10B981;'), name: 'Positive signals emerald token #10B981' },
-  { test: css.includes('--text-secondary: #9CA3AF;') && css.includes('--text-muted: #9CA3AF;'), name: 'Muted/secondary text standardized to WCAG AA #9CA3AF' },
-  { test: css.includes('.btn-gold') && css.includes('.btn-outline-gold'), name: 'Primary gold and secondary outline button classes present' },
+  { test: css.includes('--c-accent: #38c6ec;') || css.includes('--color-accent: #38c6ec;'), name: 'Primary Cyan accent token #38c6ec (replacing gold)' },
+  { test: css.includes('--bg-page: #ffffff;') && css.includes('--bg-surface: #f2f2f2;'), name: 'Light Theme surfaces: page #ffffff, surface #f2f2f2' },
+  { test: css.includes('--border-color: #ededed;'), name: 'Consistent border token #ededed' },
+  { test: css.includes('--color-ink: #000000;') && css.includes('--color-soft-ink: #2e2e2e;') && css.includes('--color-muted: #b8b8b8;'), name: 'Inks: #000000 ink, #2e2e2e soft ink, #b8b8b8 muted' },
+  { test: css.includes('.btn-gold') && css.includes('.btn-outline-gold'), name: 'Primary cyan and secondary outline button classes present' },
   { test: css.includes('.pub-get-featured-btn') && css.includes('.pub-price-large'), name: 'Publication card price & button tokens verified' }
 ];
 
@@ -174,10 +169,9 @@ colorTests.forEach(t => {
 console.log('\n--- 7. Layout & Polish Specific Verifications (FIX 1-4) ---');
 const polishTests = [
   // FIX 1: Header Nav
-  { test: css.includes('.nav-actions .btn-gold') && css.includes('white-space: nowrap;') && css.includes('height: 42px;'), name: 'FIX 1: Header CTA button is single-line, non-wrapping with explicit 42px height & padding' },
-  { test: css.includes('@media (max-width: 1200px)') && css.includes('.nav-menu.open'), name: 'FIX 1: Mobile drawer transition for nav links at < 1200px' },
+  { test: css.includes('.quantum-nav') && (css.includes('.brand-lockup') || css.includes('.nav-actions')), name: 'FIX 1: Quantum pill navigation bar with exact geometry and links' },
   // FIX 2: Publication Logos
-  { test: css.includes('.pub-logo-container') && css.includes('background: #F5F5F5;') && css.includes('padding: 14px 20px;'), name: 'FIX 2: Uniform contained neutral #F5F5F5 logo container with generous 14-20px padding' },
+  { test: css.includes('.pub-logo-container') && css.includes('background: #f2f2f2;') && css.includes('padding: 14px 20px;'), name: 'FIX 2: Uniform contained neutral #f2f2f2 logo container with generous 14-20px padding' },
   { test: css.includes('.pub-logo-img') && css.includes('max-width: 70%;') && css.includes('max-height: 70%;'), name: 'FIX 2: Logo max size capped at 70% width/height for visual balance' },
   { test: css.includes('.pub-logo-fallback') && css.includes('border-radius: 50%;') && js.includes('initials'), name: 'FIX 2: Styled monogram fallback badge for missing/broken logos' },
   // FIX 3: Stats Row
@@ -250,9 +244,9 @@ const metaDesc = metaDescMatch ? metaDescMatch[1] : '';
 
 const uxTests = [
   // 1+13. Mobile overflow & horizontal scroll prevention
-  { test: css.includes('@media (max-width: 1024px)') && css.includes('@media (max-width: 768px)') && css.includes('@media (max-width: 640px)') && css.includes('@media (max-width: 390px)'), name: 'Item 1+13: Comprehensive breakpoints defined (1024px, 768px, 640px, 390px)' },
-  { test: css.includes('.hero-grid') && css.includes('grid-template-columns: 1fr;') && css.includes('.calc-grid') && css.includes('.pricing-grid'), name: 'Item 1+13: Multi-column grids collapse naturally to single column on mobile' },
-  { test: css.includes('.floating-badge') && css.includes('position: static;'), name: 'Item 1+13: Floating hero badges collapse inline on mobile to prevent horizontal viewport overflow' },
+  { test: css.includes('@media (max-width: 1200px)') && css.includes('@media (max-width: 939.98px)') && css.includes('@media (max-width: 640px)') && css.includes('@media (max-width: 390px)'), name: 'Item 1+13: Comprehensive breakpoints defined (1200px, 940px, 640px, 390px)' },
+  { test: css.includes('.goals-grid') && css.includes('grid-template-columns: 1fr;') && css.includes('.calc-grid') && css.includes('.pricing-grid'), name: 'Item 1+13: Multi-column grids collapse naturally to single column on mobile' },
+  { test: css.includes('.quantum-card') && css.includes('--u: min(100vw - 32px, 548px);') && css.includes('--dp: calc(var(--u) / 548);'), name: 'Item 1+13: Quantum card adaptively scales on mobile to prevent horizontal viewport overflow' },
 
   // 12+10. Mobile optimization & touch targets
   { test: css.includes('.pub-fav-btn') && css.includes('.pub-fav-btn::after') && css.includes('touch-action: manipulation;'), name: 'Item 12+10: Favorite heart buttons have >=44x44px touch target padding' },

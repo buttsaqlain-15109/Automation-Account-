@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initConsultationModal();
   initStatsCounter();
   initWorldClocks();
+  initScrollReveal();
 });
 
 
@@ -281,7 +282,15 @@ function initPublicationsExplorer() {
 
   if (!pubGrid) return;
 
-  let allPublications = [];
+  let allPublications = FALLBACK_PUBLICATIONS.map((p, i) => ({
+    ...p,
+    id: `pub_fallback_${i}`,
+    url: p.url,
+    liveByDate: calculateLiveByDate(p.tat),
+    initials: p.name.slice(0, 2).toUpperCase(),
+    logoUrl: `https://logo.clearbit.com/${p.domain}`,
+    faviconUrl: `https://www.google.com/s2/favicons?domain=${p.domain}&sz=128`
+  }));
   let filteredPublications = [];
   let displayLimit = 24;
   const PAGE_SIZE = 24;
@@ -320,7 +329,7 @@ function initPublicationsExplorer() {
     const btn = document.querySelector(`.pub-fav-btn[data-id="${pubId}"]`);
     if (btn) {
       btn.classList.toggle('active', favoriteIds.has(pubId));
-      btn.querySelector('svg').setAttribute('fill', favoriteIds.has(pubId) ? '#D4AF37' : 'none');
+      btn.querySelector('svg').setAttribute('fill', favoriteIds.has(pubId) ? '#38c6ec' : 'none');
     }
 
     if (onlyFavorites) {
@@ -615,7 +624,7 @@ function initPublicationsExplorer() {
         <!-- Header Media Area -->
         <div class="pub-card-media">
           <button class="pub-fav-btn ${isFav ? 'active' : ''}" data-id="${safeId}" onclick="window.toggleFavorite('${safeId}', event)" aria-label="Save to favorites">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? '#D4AF37' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? '#38c6ec' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           </button>
           
           <span class="pub-type-badge">${displayType}</span>
@@ -818,13 +827,13 @@ function initPublicationsExplorer() {
 
     if (total === 0) {
       pubGrid.innerHTML = `
-        <div role="status" aria-live="polite" style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-card); border: 1px dashed var(--border-light); border-radius: 16px;">
-          <div style="font-size: 36px; margin-bottom: 12px; color: var(--gold-light);">✦</div>
-          <h4 style="font-size: 18px; color: #fff; margin-bottom: 8px;">No publications match your filter criteria</h4>
-          <p style="font-size: 14px; color: var(--text-secondary); max-width: 480px; margin: 0 auto 20px;">
+        <div role="status" aria-live="polite" style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-surface); border: 1px dashed var(--border-color); border-radius: 16px;">
+          <div style="font-size: 36px; margin-bottom: 12px; color: var(--color-accent);">✦</div>
+          <h4 style="font-size: 18px; color: var(--color-ink); margin-bottom: 8px;">No publications match your filter criteria</h4>
+          <p style="font-size: 14px; color: var(--color-muted); max-width: 480px; margin: 0 auto 20px;">
             We have commercial ties with 2,125+ outlets. Try clearing or widening your filters, or request custom unlisted mastheads via our Concierge.
           </p>
-          <button class="pub-reset-btn" style="border-style: solid; padding: 10px 24px; border-color: var(--gold-border); color: var(--gold-light); touch-action: manipulation; cursor: pointer;" onclick="document.getElementById('btnResetFilters').click()">
+          <button class="pub-reset-btn" style="border-style: solid; padding: 10px 24px; border-color: var(--color-accent); color: #024869; background: #e8f9fd; touch-action: manipulation; cursor: pointer;" onclick="document.getElementById('btnResetFilters').click()">
             Reset All Filters
           </button>
         </div>
@@ -858,13 +867,13 @@ function initPublicationsExplorer() {
 
   if (searchClear) {
     searchClear.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
+      searchInput.value = '';
       displayLimit = PAGE_SIZE;
       applyFiltersAndRender();
-      if (searchInput) searchInput.focus();
     });
   }
 
+  // Dropdown filter change listeners
   [filterAeo, filterDa, filterDr, filterRegion, filterPrice, filterTat, filterLinkType, filterSponsorship, sortSelect].forEach(el => {
     if (el) {
       el.addEventListener('change', () => {
@@ -940,7 +949,10 @@ function initPublicationsExplorer() {
     applyFiltersAndRender();
   };
 
-  // Start data loading
+  // Immediate pre-render with initial catalog (eliminates 0-of-0)
+  applyFiltersAndRender();
+
+  // Start data loading from published Google Sheet
   loadPublicationsData();
 }
 
@@ -1198,10 +1210,10 @@ function initConsultationModal() {
           </div>
           <h4>Strategy Session Reserved</h4>
           <p>Thank you, <strong>${safeNameVal}</strong>. Your dedicated Baden Bower Campaign Director has been assigned.</p>
-          <div style="background: rgba(212,175,55,0.1); border: 1px dashed var(--gold-primary); border-radius: 8px; padding: 14px; margin: 20px 0; font-family: monospace; font-size: 14px; color: var(--gold-light);">
+          <div style="background: rgba(56,198,236,0.1); border: 1px dashed var(--color-accent); border-radius: 8px; padding: 14px; margin: 20px 0; font-family: monospace; font-size: 14px; color: #024869;">
             Booking Confirmation Ref: <strong>${refCode}</strong>
           </div>
-          <p style="font-size: 13px; color: var(--text-muted);">A calendar invite and editorial onboarding brief have been dispatched to your email. We look forward to securing your guaranteed coverage.</p>
+          <p style="font-size: 13px; color: var(--color-muted);">A calendar invite and editorial onboarding brief have been dispatched to your email. We look forward to securing your guaranteed coverage.</p>
           <button class="btn btn-gold" style="margin-top: 24px;" onclick="document.getElementById('consultationModal').classList.remove('open'); document.body.style.overflow = '';">Done</button>
         </div>
       `;
@@ -1622,5 +1634,35 @@ function initHero3DModel() {
   }
   animate();
 }
+
+/* ==========================================================================
+   11. Quantum² Scroll-Reveal Motion Engine
+   ========================================================================== */
+function initScrollReveal() {
+  const elements = document.querySelectorAll('.quantum-reveal');
+  if (!elements || elements.length === 0) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    elements.forEach(el => el.classList.add('revealed'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  elements.forEach(el => {
+    observer.observe(el);
+  });
+}
+
 
 
