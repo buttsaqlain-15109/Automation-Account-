@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BADEN BOWER | Quantum² Design System Site-Wide Stylesheet (Light Theme)
+   DIGITAL PRs | Quantum² Design System Site-Wide Stylesheet (Light Theme)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@100..900&display=block');
@@ -559,15 +559,16 @@ p {
 .quantum-h1 {
   position: absolute;
   left: 50%;
-  top: calc(203px + var(--dsk-hero-dy, 0px));
+  top: calc(190px + var(--dsk-hero-dy, 0px));
   transform: translateX(-50%);
   width: 100%;
-  max-width: 1020px;
+  max-width: 900px;
   text-align: center;
-  font-size: var(--fs-display);
-  font-weight: var(--fw-regular);
-  letter-spacing: var(--tr-display);
-  line-height: var(--lh-display);
+  font-family: 'Figtree', sans-serif !important;
+  font-size: 55.7px;
+  font-weight: 470;
+  letter-spacing: -0.0572em;
+  line-height: 61px;
   color: #EFF4FF;
   white-space: pre-line;
   margin: 0;
@@ -577,17 +578,19 @@ p {
 .quantum-sub {
   position: absolute;
   left: 50%;
-  top: calc(333px + var(--dsk-hero-dy, 0px));
+  top: calc(332px + var(--dsk-hero-dy, 0px));
   transform: translateX(-50%);
   width: 100%;
-  max-width: 640px;
+  max-width: 780px;
   text-align: center;
+  font-family: 'Figtree', sans-serif !important;
   font-size: var(--fs-body);
-  font-weight: var(--fw-regular);
+  font-weight: 470;
   letter-spacing: var(--tr-body);
   line-height: var(--lh-body);
   color: rgba(255, 255, 255, 0.8);
-  white-space: pre-line;
+  text-wrap: balance;
+  white-space: normal;
   margin: 0;
   z-index: 20;
 }
@@ -595,15 +598,16 @@ p {
 .quantum-cta {
   position: absolute;
   left: 50%;
-  top: calc(388px + var(--dsk-hero-dy, 0px));
+  top: calc(396px + var(--dsk-hero-dy, 0px));
   transform: translateX(-50%);
   width: 140px;
   height: 34px;
   border-radius: 17px;
   background: var(--c-accent);
   color: #080A19;
+  font-family: 'Figtree', sans-serif !important;
   font-size: var(--fs-ui);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--tr-cta);
   display: flex;
   align-items: center;
@@ -622,7 +626,7 @@ p {
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(473px + var(--dsk-band-dy, 0px));
+  top: calc(462px + var(--dsk-band-dy, 0px));
   bottom: 0;
   overflow: hidden;
   background: var(--band-fallback);
@@ -643,7 +647,7 @@ p {
   --dp: calc(var(--u) / 548);
   position: absolute;
   left: calc(50% - 274px);
-  top: calc(549px + var(--dsk-band-dy, 0px));
+  top: calc(538px + var(--dsk-band-dy, 0px));
   width: var(--u);
   transform: scale(var(--dsk-card-s, 1));
   transform-origin: top center;
@@ -652,6 +656,7 @@ p {
   padding: calc(var(--dp) * 20);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 12px 32px rgba(8, 10, 25, 0.6), 0 32px 64px rgba(8, 10, 25, 0.85);
   box-sizing: border-box;
+  font-family: 'Figtree', sans-serif !important;
   z-index: 25;
 }
 
@@ -1299,7 +1304,7 @@ html[data-enter="run"] .quantum-card {
   color: var(--color-ink);
   background: #fafafa;
 }
-.col-baden-bower {
+.col-digital-prs {
   background: rgba(56, 198, 236, 0.06) !important;
   color: var(--color-ink) !important;
   font-weight: var(--fw-semibold) !important;

@@ -1,5 +1,5 @@
 /**
- * BADEN BOWER | Luxury Guaranteed PR Agency Interactive Engine
+ * DIGITAL PRs | Luxury Guaranteed PR Agency Interactive Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -40,16 +40,18 @@ function initQuantumStage() {
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const s = Math.min(vh / 860, vw / 960);
+    const STAGE_W = 1290;
+    const STAGE_H = 860;
+    const s = Math.min(vh / STAGE_H, vw / 960);
     const W = vw / s;
     const H = vh / s;
-    const heroDy = Math.max(0, (H - 860) * 0.15);
-    const bandDy = Math.max(0, (H - 860) * 0.45);
-    const cardS = Math.min(1.15, Math.max(0.85, 1 + (H - 860) * 0.0005));
+    const heroDy = Math.max(0, (H - STAGE_H) * 0.15);
+    const bandDy = Math.max(0, (H - STAGE_H) * 0.45);
+    const cardS = Math.min(1.15, Math.max(0.85, 1 + (H - STAGE_H) * 0.0005));
 
     stage.style.transform = `translate(-50%, -50%) scale(${s})`;
-    stage.style.width = '1290px';
-    stage.style.height = '860px';
+    stage.style.width = `${STAGE_W}px`;
+    stage.style.height = `${STAGE_H}px`;
     stage.style.left = '50%';
     stage.style.top = '50%';
 
@@ -237,8 +239,8 @@ function initNavbar() {
    ========================================================================== */
 
 const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR9JEHIJN-502a5EX6_BPkTz7Za7F-jQJiYvD4cFgmoh1SHHY7JpLYw0IAZuHUFH1qqWnp_SiDnk5Y-/pub?output=csv';
-const CACHE_KEY_DATA = 'baden_pub_cache_data_v3';
-const CACHE_KEY_TIME = 'baden_pub_cache_time_v3';
+const CACHE_KEY_DATA = 'digital_prs_pub_cache_data_v3';
+const CACHE_KEY_TIME = 'digital_prs_pub_cache_time_v3';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes revalidation
 
 const FALLBACK_PUBLICATIONS = [
@@ -299,7 +301,7 @@ function initPublicationsExplorer() {
   // Favorites state
   let favoriteIds = new Set();
   try {
-    const saved = localStorage.getItem('baden_fav_pubs');
+    const saved = localStorage.getItem('digital_prs_fav_pubs');
     if (saved) favoriteIds = new Set(JSON.parse(saved));
   } catch (e) {
     favoriteIds = new Set();
@@ -321,7 +323,7 @@ function initPublicationsExplorer() {
       favoriteIds.add(pubId);
     }
     try {
-      localStorage.setItem('baden_fav_pubs', JSON.stringify(Array.from(favoriteIds)));
+      localStorage.setItem('digital_prs_fav_pubs', JSON.stringify(Array.from(favoriteIds)));
     } catch (e) {}
     updateFavCount();
     
@@ -982,8 +984,8 @@ function initRoiCalculator() {
     const estImpressions = (articles * 85000 * tierMultiplier);
     const adEquiv = Math.round(totalEmv * 0.88);
     const traditionalPrAgencyCost = articles * 5500;
-    const badenBowerCost = articles * 1250;
-    const estimatedSavings = Math.max(0, traditionalPrAgencyCost - badenBowerCost);
+    const digitalPrsCost = articles * 1250;
+    const estimatedSavings = Math.max(0, traditionalPrAgencyCost - digitalPrsCost);
 
     articlesVal.textContent = `${articles} Article${articles > 1 ? 's' : ''}`;
     emvTotal.textContent = `$${totalEmv.toLocaleString()}`;
@@ -1209,7 +1211,7 @@ function initConsultationModal() {
             </svg>
           </div>
           <h4>Strategy Session Reserved</h4>
-          <p>Thank you, <strong>${safeNameVal}</strong>. Your dedicated Baden Bower Campaign Director has been assigned.</p>
+          <p>Thank you, <strong>${safeNameVal}</strong>. Your dedicated Digital PRs Campaign Director has been assigned.</p>
           <div style="background: rgba(56,198,236,0.1); border: 1px dashed var(--color-accent); border-radius: 8px; padding: 14px; margin: 20px 0; font-family: monospace; font-size: 14px; color: #024869;">
             Booking Confirmation Ref: <strong>${refCode}</strong>
           </div>

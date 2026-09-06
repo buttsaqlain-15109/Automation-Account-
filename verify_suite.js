@@ -1,7 +1,7 @@
 const fs = require('fs');
 
 console.log('====================================================');
-console.log('  BADEN BOWER & DIGITAL-PR.AI VERIFICATION SUITE');
+console.log('  DIGITAL PRs VERIFICATION SUITE');
 console.log('====================================================\n');
 
 let passed = 0;
@@ -67,7 +67,8 @@ sections.forEach(sec => {
 console.log('\n--- 3. Digital-PR.ai Headings & Guarantees ---');
 const phrases = [
   'Stop explaining who you are',
-  'The Digital PR Agency with Guaranteed Media Placements',
+  'Guaranteed media placements',
+  'The digital PR agency with guaranteed media placements',
   '2,125 vetted media outlets',
   'Placement Tracker',
   'Forbes feature approved',
@@ -257,8 +258,8 @@ const uxTests = [
   // 2. Meta description (150-160 chars, sales-focused)
   { test: metaDesc.length >= 140 && metaDesc.length <= 165 && metaDesc.includes('Guaranteed media placements') && metaDesc.includes('2,125+'), name: `Item 2: Sales-focused meta description within 150-160 chars (actual: ${metaDesc.length} chars)` },
 
-  // 4. Page titles (<=60 chars, format "Page Purpose — Baden Bower")
-  { test: pageTitle.length <= 60 && pageTitle.includes('— Baden Bower') && pageTitle.includes('Guaranteed'), name: `Item 4: Unique page title formatted 'Page Purpose — Baden Bower' <=60 chars (actual: "${pageTitle}", ${pageTitle.length} chars)` },
+  // 4. Page titles (<=60 chars, format "Page Purpose — Digital PRs")
+  { test: pageTitle.length <= 60 && pageTitle.includes('— Digital PRs') && pageTitle.includes('Guaranteed'), name: `Item 4: Unique page title formatted 'Page Purpose — Digital PRs' <=60 chars (actual: "${pageTitle}", ${pageTitle.length} chars)` },
 
   // 3. Favicon wireup & assets
   { test: html.includes('rel="icon"') && html.includes('rel="apple-touch-icon"') && html.includes('name="theme-color"') && fs.existsSync('favicon.ico') && fs.existsSync('favicon-32x32.png') && fs.existsSync('apple-touch-icon.png'), name: 'Item 3: Standard favicon links (.ico, .png, apple-touch-icon) and theme-color meta wired' },
@@ -287,8 +288,8 @@ const uxTests = [
   // 14+15. Error & success messages
   { test: js.includes('modal-success-state') && js.includes('role="status"') && js.includes('aria-live="polite"'), name: 'Item 14+15: Accessible role="status" and aria-live="polite" on form success state' },
 
-  // 9. Placeholder text sweep
-  { test: !html.toLowerCase().includes('lorem ipsum') && !html.includes('TODO') && !html.includes('coming soon') && !html.includes('example.com') && !html.includes('office@badenbower.com') && !html.includes('3322735670'), name: 'Item 9: Site swept clean of placeholder text, dummy stats, old contact info, and example links' }
+  // 9. Placeholder text & Brand sweep
+  { test: !html.toLowerCase().includes('lorem ipsum') && !html.includes('TODO') && !html.includes('coming soon') && !html.includes('example.com') && !html.includes('Baden Bower') && !html.includes('3322735670'), name: 'Item 9: Site swept clean of old brand name, placeholder text, dummy stats, old contact info, and example links' }
 ];
 
 uxTests.forEach(t => {
