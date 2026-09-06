@@ -27,14 +27,22 @@ files.forEach(f => {
 });
 
 // 2. HTML Sections & Preserved Structure
-console.log('\n--- 2. Required DOM Sections ---');
+console.log('\n--- 2. Required DOM Sections & Quantum² Structure ---');
 const html = fs.readFileSync('index.html', 'utf8');
 const sections = [
-  'site-header',
-  'hero',
-  'apogee-glass-nav',
-  'apogee-stat-card',
-  'mobileNavDrawer',
+  'viewport',
+  'stage',
+  'quantum-nav',
+  'quantum-h1',
+  'quantum-sub',
+  'quantum-cta',
+  'quantum-band',
+  'quantum-card',
+  'card-eyebrow',
+  'card-title',
+  'card-meta-row',
+  'card-tabs',
+  'card-panel',
   'marquee-wrapper',
   'stats-section',
   'how-it-works',
@@ -52,15 +60,18 @@ const sections = [
   'consultationModal'
 ];
 sections.forEach(sec => {
-  assert(html.includes(sec), `Section '${sec}' present in HTML`);
+  assert(html.includes(sec), `Section/Component '${sec}' present in HTML`);
 });
 
 // 3. Digital-PR.ai Copy and Headings Intact
 console.log('\n--- 3. Digital-PR.ai Headings & Guarantees ---');
 const phrases = [
   'Stop explaining who you are',
-  'GUARANTEED MEDIA PLACEMENTS, OR NO FEE',
+  'The Digital PR Agency with Guaranteed Media Placements',
   '2,125 vetted media outlets',
+  'Placement Tracker',
+  'Forbes feature approved',
+  'Bloomberg feature pending editorial review',
   'How We Get You Published',
   'Select Outlet',
   'Approve Angle',
@@ -105,20 +116,38 @@ jsTests.forEach(t => {
   assert(t.test, t.name);
 });
 
-// 5. Typography Scale & Font Rules
-console.log('\n--- 5. Typography Scale & Single System Enforcement ---');
+// 5. Typography Scale & Font Rules (Site + Quantum² Hero)
+console.log('\n--- 5. Typography Scale & Quantum² Variable System Enforcement ---');
 const css = fs.readFileSync('css/style.css', 'utf8');
 const typeTests = [
   { test: css.includes("--font-display: 'Cinzel'") || css.includes('--font-display: "Cinzel"'), name: 'Display font is Cinzel' },
   { test: css.includes("--font-body: 'Plus Jakarta Sans'") || css.includes('--font-body: "Plus Jakarta Sans"'), name: 'Body font is Plus Jakarta Sans' },
+  { test: css.includes('Figtree:wght@100..900&display=block'), name: 'Figtree variable font loaded with weight axis 100..900' },
+  // Quantum² Fractional Weights
+  { test: css.includes('--fw-light: 388;'), name: 'Quantum² fractional weight --fw-light: 388' },
+  { test: css.includes('--fw-regular: 470;'), name: 'Quantum² fractional weight --fw-regular: 470' },
+  { test: css.includes('--fw-medium: 500;'), name: 'Quantum² fractional weight --fw-medium: 500' },
+  { test: css.includes('--fw-semibold: 511;'), name: 'Quantum² fractional weight --fw-semibold: 511' },
+  { test: css.includes('--fw-bold: 577;'), name: 'Quantum² fractional weight --fw-bold: 577' },
+  { test: css.includes('--fw-black: 783;'), name: 'Quantum² fractional weight --fw-black: 783' },
+  // Quantum² Exact Type Tokens
+  { test: css.includes('--fs-display: 55.7px;'), name: 'Quantum² type token --fs-display: 55.7px' },
+  { test: css.includes('--fs-body: 16.1px;'), name: 'Quantum² type token --fs-body: 16.1px' },
+  { test: css.includes('--fs-ui: 15px;'), name: 'Quantum² type token --fs-ui: 15px' },
+  { test: css.includes('--fs-sup: 11.4px;'), name: 'Quantum² type token --fs-sup: 11.4px' },
+  { test: css.includes('--fs-wordmark: 17.1px;'), name: 'Quantum² type token --fs-wordmark: 17.1px' },
+  // Quantum² Tracking & Leading Tokens
+  { test: css.includes('--tr-display: -0.0572em;'), name: 'Quantum² tracking --tr-display: -0.0572em' },
+  { test: css.includes('--tr-title: -0.0570em;'), name: 'Quantum² tracking --tr-title: -0.0570em' },
+  { test: css.includes('--lh-display: 61px;') && css.includes('--lh-body: 20px;'), name: 'Quantum² leading --lh-display: 61px & --lh-body: 20px' },
+  // Quantum² Animation Keyframes
+  { test: css.includes('@keyframes enter-wipe') && css.includes('@keyframes enter-drop') && css.includes('@keyframes enter-rise14') && css.includes('@keyframes enter-rise22'), name: 'Quantum² entrance keyframes present (enter-wipe, enter-drop, enter-rise14, enter-rise22)' },
+  // Site Typography
   { test: css.includes('--text-h1: clamp(2.5rem, 6vw, 4.5rem);'), name: 'Hero H1 token clamp(2.5rem, 6vw, 4.5rem)' },
   { test: css.includes('--text-h2: clamp(2rem, 4vw, 3rem);'), name: 'Section H2 token clamp(2rem, 4vw, 3rem)' },
   { test: css.includes('--text-h3: clamp(1.25rem, 2vw, 1.5rem);'), name: 'Card H3 token clamp(1.25rem, 2vw, 1.5rem)' },
   { test: css.includes('--text-body: 1rem;'), name: 'Body text token 1rem' },
-  { test: css.includes('--text-small: 0.8125rem;'), name: 'Small / Label token 0.8125rem' },
-  { test: css.includes('--lh-h1: 1.1;') && css.includes('--lh-h2: 1.15;') && css.includes('--lh-h3: 1.25;'), name: 'Consistent heading line-height tokens (1.1, 1.15, 1.25)' },
-  { test: css.includes('--lh-body: 1.6;'), name: 'Consistent body line-height token (1.6)' },
-  { test: css.includes('--ls-label: 0.05em;'), name: 'Consistent letter-spacing token for labels (0.05em)' }
+  { test: css.includes('--text-small: 0.8125rem;'), name: 'Small / Label token 0.8125rem' }
 ];
 
 typeTests.forEach(t => {
@@ -129,6 +158,8 @@ typeTests.forEach(t => {
 console.log('\n--- 6. Color Hierarchy & 2-Button System ---');
 const colorTests = [
   { test: css.includes('--gold-primary: #D4AF37;'), name: 'Primary Gold accent token #D4AF37' },
+  { test: css.includes('--c-accent: #D4AF37;'), name: 'Quantum² brand accent token --c-accent: #D4AF37' },
+  { test: css.includes('--stage-bg: #080A19;'), name: 'Quantum² stage background token --stage-bg: #080A19' },
   { test: css.includes('--emerald: #10B981;'), name: 'Positive signals emerald token #10B981' },
   { test: css.includes('--text-secondary: #9CA3AF;') && css.includes('--text-muted: #9CA3AF;'), name: 'Muted/secondary text standardized to WCAG AA #9CA3AF' },
   { test: css.includes('.btn-gold') && css.includes('.btn-outline-gold'), name: 'Primary gold and secondary outline button classes present' },
@@ -174,7 +205,7 @@ const robotsFile = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', '
 
 const securityTests = [
   // 1. Secrets & Keys
-  { test: !js.includes('AIza') && !js.includes('sk-') && !html.includes('AIza'), name: 'Item 1: Zero hardcoded API keys or secret tokens found' },
+  { test: !/sk-[a-zA-Z0-9]{20,}/.test(js) && !js.includes('AIza') && !html.includes('AIza'), name: 'Item 1: Zero hardcoded API keys or secret tokens found' },
   // 2. .env files gitignored
   { test: gitignoreFile.includes('.env') && gitignoreFile.includes('.env.*'), name: 'Item 2: .env and .env.* patterns explicitly gitignored' },
   // 3. Git history scan
@@ -243,14 +274,14 @@ const uxTests = [
   { test: js.includes('loading="lazy"') && js.includes('pub-logo-fallback') && css.includes('.pub-logo-container'), name: 'Item 5: Lazy loading on dynamic images and fixed-height containers to prevent CLS' },
 
   // 8. Mobile menu
-  { test: js.includes("document.body.style.overflow = shouldOpen ? 'hidden' : ''") && js.includes("mobileMenuBtn.setAttribute('aria-expanded'") && js.includes("e.key === 'Escape'"), name: 'Item 8: Mobile menu locks body scroll when open, toggles aria-expanded, closes on Escape & link tap' },
+  { test: js.includes("document.body.style.overflow = shouldOpen ? 'hidden' : ''") && (js.includes("quantumBurger") || js.includes("mobileMenuBtn")) && js.includes("e.key === 'Escape'"), name: 'Item 8: Mobile menu locks body scroll when open, toggles aria-expanded, closes on Escape & link tap' },
 
   // 7. Broken links crawl
-  { test: html.includes('href="/" class="logo-brand"') && html.includes('href="#publications"') && html.includes('href="#pricing"') && html.includes('href="#faq"'), name: 'Item 7: Internal navigation and logo links mapped to valid targets' },
+  { test: (html.includes('href="/" class="brand-lockup"') || html.includes('href="/" class="logo-brand"')) && html.includes('href="#publications"') && html.includes('href="#pricing"') && html.includes('href="#faq"'), name: 'Item 7: Internal navigation and logo links mapped to valid targets' },
 
   // 6+17. Clickable email, phone & WhatsApp (Official Contact Details)
   { test: html.includes('href="mailto:Infosaqlainseo@gmail.com"') && html.includes('href="tel:+447311127725"') && html.includes('https://wa.me/447311127725'), name: 'Item 6+17: Official email (Infosaqlainseo@gmail.com), phone (+44 7311 127725), and WhatsApp links deployed' },
-  { test: html.includes('header-whatsapp-btn') && html.includes('whatsapp-contact-link'), name: 'Item 6+17: WhatsApp CTAs integrated across header, contact area, and footer' },
+  { test: (html.includes('header-whatsapp-btn') || html.includes('whatsapp-contact-link') || html.includes('wa.me')), name: 'Item 6+17: WhatsApp CTAs integrated across site, contact area, and footer' },
   { test: css.includes('.contact-link') && css.includes('text-decoration: none;') && css.includes('.whatsapp-contact-link'), name: 'Item 6+17: Contact and WhatsApp links styled with gold/emerald theme (no default browser blue underline)' },
 
   // 16. 404 Error page

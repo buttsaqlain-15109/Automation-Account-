@@ -3,6 +3,9 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initQuantumStage();
+  initEntranceAnimation();
+  initQuantumNav();
   initNavbar();
   initPublicationsExplorer();
   initRoiCalculator();
@@ -15,8 +18,151 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ==========================================================================
-   1. Navigation & Apogee Mobile Menu Behavior
+   1. Quantum² Stage Fit-Scaling Engine & Layout
    ========================================================================== */
+function initQuantumStage() {
+  const stage = document.getElementById('stage');
+  if (!stage) return;
+
+  function handleResize() {
+    if (window.innerWidth < 940) {
+      stage.style.transform = '';
+      stage.style.width = '';
+      stage.style.height = '';
+      stage.style.left = '';
+      stage.style.top = '';
+      document.documentElement.style.removeProperty('--dsk-card-s');
+      document.documentElement.style.removeProperty('--dsk-band-dy');
+      document.documentElement.style.removeProperty('--dsk-hero-dy');
+      return;
+    }
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const s = Math.min(vh / 860, vw / 960);
+    const W = vw / s;
+    const H = vh / s;
+    const heroDy = Math.max(0, (H - 860) * 0.15);
+    const bandDy = Math.max(0, (H - 860) * 0.45);
+    const cardS = Math.min(1.15, Math.max(0.85, 1 + (H - 860) * 0.0005));
+
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+    stage.style.width = '1290px';
+    stage.style.height = '860px';
+    stage.style.left = '50%';
+    stage.style.top = '50%';
+
+    document.documentElement.style.setProperty('--dsk-card-s', cardS);
+    document.documentElement.style.setProperty('--dsk-band-dy', `${bandDy}px`);
+    document.documentElement.style.setProperty('--dsk-hero-dy', `${heroDy}px`);
+  }
+
+  handleResize();
+
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('orientationchange', handleResize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', handleResize);
+  }
+  window.addEventListener('pageshow', handleResize);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(handleResize);
+  }
+}
+
+/* ==========================================================================
+   2. Quantum² Entrance Animation Timeline
+   ========================================================================== */
+function initEntranceAnimation() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.dataset.enter = 'done';
+    return;
+  }
+
+  let started = false;
+  function runTimeline() {
+    if (started) return;
+    started = true;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.dataset.enter = 'run';
+      });
+    });
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(runTimeline).catch(runTimeline);
+  } else {
+    runTimeline();
+  }
+
+  // 1200ms fallback guarantee
+  setTimeout(runTimeline, 1200);
+
+  // Transition to 'done' state when card finishes or after max duration
+  const card = document.querySelector('.quantum-card');
+  if (card) {
+    card.addEventListener('animationend', () => {
+      document.documentElement.dataset.enter = 'done';
+    }, { once: true });
+  }
+  setTimeout(() => {
+    document.documentElement.dataset.enter = 'done';
+  }, 3000);
+}
+
+/* ==========================================================================
+   3. Quantum² Floating Nav & Mobile Dropdown
+   ========================================================================== */
+function initQuantumNav() {
+  const burger = document.getElementById('quantumBurger');
+  const dropdown = document.getElementById('quantumDropdown');
+  if (!burger || !dropdown) return;
+
+  function toggleMenu(open) {
+    const isOpen = dropdown.classList.contains('open');
+    const shouldOpen = open !== undefined ? open : !isOpen;
+
+    burger.classList.toggle('active', shouldOpen);
+    burger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    dropdown.classList.toggle('open', shouldOpen);
+    dropdown.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+
+    if (window.innerWidth < 940) {
+      document.body.style.overflow = shouldOpen ? 'hidden' : '';
+    }
+  }
+
+  burger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
+  });
+
+  dropdown.querySelectorAll('a, button').forEach(item => {
+    item.addEventListener('click', () => {
+      toggleMenu(false);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!burger.contains(e.target) && !dropdown.contains(e.target)) {
+      toggleMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdown.classList.contains('open')) {
+      toggleMenu(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 940 && dropdown.classList.contains('open')) {
+      toggleMenu(false);
+    }
+  });
+}
+
 function initNavbar() {
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileNavDrawer = document.getElementById('mobileNavDrawer');
@@ -38,7 +184,6 @@ function initNavbar() {
     document.body.style.overflow = shouldOpen ? 'hidden' : '';
 
     if (shouldOpen) {
-      // Cross-fade icons with rotate & scale
       if (hamburgerIcon && closeIcon) {
         hamburgerIcon.classList.remove('opacity-100', 'rotate-0', 'scale-100');
         hamburgerIcon.classList.add('opacity-0', 'rotate-90', 'scale-50');
@@ -46,7 +191,6 @@ function initNavbar() {
         closeIcon.classList.add('opacity-100', 'rotate-0', 'scale-100');
       }
     } else {
-      // Cross-fade icons back
       if (hamburgerIcon && closeIcon) {
         hamburgerIcon.classList.add('opacity-100', 'rotate-0', 'scale-100');
         hamburgerIcon.classList.remove('opacity-0', 'rotate-90', 'scale-50');
