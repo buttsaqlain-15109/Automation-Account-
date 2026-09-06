@@ -235,7 +235,8 @@ const uxTests = [
   { test: pageTitle.length <= 60 && pageTitle.includes('— Baden Bower') && pageTitle.includes('Guaranteed'), name: `Item 4: Unique page title formatted 'Page Purpose — Baden Bower' <=60 chars (actual: "${pageTitle}", ${pageTitle.length} chars)` },
 
   // 3. Favicon wireup & assets
-  { test: html.includes('rel="icon"') && html.includes('rel="apple-touch-icon"') && fs.existsSync('favicon.ico') && fs.existsSync('favicon-32x32.png') && fs.existsSync('apple-touch-icon.png'), name: 'Item 3: Standard favicon links (.ico, .png, apple-touch-icon) wired and present' },
+  { test: html.includes('rel="icon"') && html.includes('rel="apple-touch-icon"') && html.includes('name="theme-color"') && fs.existsSync('favicon.ico') && fs.existsSync('favicon-32x32.png') && fs.existsSync('apple-touch-icon.png'), name: 'Item 3: Standard favicon links (.ico, .png, apple-touch-icon) and theme-color meta wired' },
+  { test: fs.readFileSync('favicon.ico').slice(0, 4).equals(Buffer.from([0, 0, 1, 0])) && fs.readFileSync('favicon-32x32.png').slice(0, 4).equals(Buffer.from([137, 80, 78, 71])), name: 'Item 3: Real binary .ico and .png favicon formats validated' },
 
   // 5. Image optimization & lazy loading
   { test: js.includes('loading="lazy"') && js.includes('pub-logo-fallback') && css.includes('.pub-logo-container'), name: 'Item 5: Lazy loading on dynamic images and fixed-height containers to prevent CLS' },
@@ -246,12 +247,13 @@ const uxTests = [
   // 7. Broken links crawl
   { test: html.includes('href="/" class="logo-brand"') && html.includes('href="#publications"') && html.includes('href="#pricing"') && html.includes('href="#faq"'), name: 'Item 7: Internal navigation and logo links mapped to valid targets' },
 
-  // 6+17. Clickable email & phone
-  { test: html.includes('href="mailto:') && html.includes('href="tel:') && html.includes('class="contact-link"'), name: 'Item 6+17: mailto: and tel: links present on visible contact details' },
-  { test: css.includes('.contact-link') && css.includes('text-decoration: none;'), name: 'Item 6+17: Contact links styled with custom theme (no default browser blue underline)' },
+  // 6+17. Clickable email, phone & WhatsApp (Official Contact Details)
+  { test: html.includes('href="mailto:Infosaqlainseo@gmail.com"') && html.includes('href="tel:+447311127725"') && html.includes('https://wa.me/447311127725'), name: 'Item 6+17: Official email (Infosaqlainseo@gmail.com), phone (+44 7311 127725), and WhatsApp links deployed' },
+  { test: html.includes('header-whatsapp-btn') && html.includes('whatsapp-contact-link'), name: 'Item 6+17: WhatsApp CTAs integrated across header, contact area, and footer' },
+  { test: css.includes('.contact-link') && css.includes('text-decoration: none;') && css.includes('.whatsapp-contact-link'), name: 'Item 6+17: Contact and WhatsApp links styled with gold/emerald theme (no default browser blue underline)' },
 
   // 16. 404 Error page
-  { test: fs.existsSync('404.html') && html404.includes('404') && html404.includes('href="/"') && html404.includes('href="/#publications"'), name: 'Item 16: Branded 404.html created with links to / and /#publications' },
+  { test: fs.existsSync('404.html') && html404.includes('404') && html404.includes('href="/"') && html404.includes('href="/#publications"') && html404.includes('name="theme-color"'), name: 'Item 16: Branded 404.html created with links to / and /#publications' },
 
   // 11. Empty states
   { test: js.includes('role="status"') && js.includes('aria-live="polite"') && js.includes('No publications match your filter criteria'), name: 'Item 11: Accessible empty state with reset button for 0-result filter state' },
@@ -260,7 +262,7 @@ const uxTests = [
   { test: js.includes('modal-success-state') && js.includes('role="status"') && js.includes('aria-live="polite"'), name: 'Item 14+15: Accessible role="status" and aria-live="polite" on form success state' },
 
   // 9. Placeholder text sweep
-  { test: !html.toLowerCase().includes('lorem ipsum') && !html.includes('TODO') && !html.includes('coming soon') && !html.includes('example.com'), name: 'Item 9: Site swept clean of placeholder text, dummy stats, and example links' }
+  { test: !html.toLowerCase().includes('lorem ipsum') && !html.includes('TODO') && !html.includes('coming soon') && !html.includes('example.com') && !html.includes('office@badenbower.com') && !html.includes('3322735670'), name: 'Item 9: Site swept clean of placeholder text, dummy stats, old contact info, and example links' }
 ];
 
 uxTests.forEach(t => {

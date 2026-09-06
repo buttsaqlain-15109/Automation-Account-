@@ -468,16 +468,37 @@ header.site-header.scrolled {
   line-height: 1;
 }
 
+.nav-actions .header-whatsapp-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: auto;
+  min-width: unset;
+  max-width: unset;
+  height: 42px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+  text-decoration: none;
+}
+
 .mobile-toggle {
   display: none;
   background: transparent;
   border: 1px solid var(--border-light);
   border-radius: 6px;
   padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--text-primary);
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  touch-action: manipulation;
 }
 .mobile-toggle svg {
   width: 24px;
@@ -2074,6 +2095,14 @@ footer.site-footer {
   color: var(--gold-light);
   border-bottom-color: var(--gold-primary);
 }
+.whatsapp-contact-link {
+  color: #34D399;
+  border-bottom-color: rgba(52, 211, 153, 0.4);
+}
+.whatsapp-contact-link:hover {
+  color: #6EE7B7;
+  border-bottom-color: #34D399;
+}
 
 .footer-bottom {
   padding-top: 30px;
@@ -3070,6 +3099,12 @@ footer.site-footer {
   }
   .nav-actions .btn-gold {
     padding: 0 12px;
+  }
+  .nav-actions .header-whatsapp-btn span {
+    display: none;
+  }
+  .nav-actions .header-whatsapp-btn {
+    padding: 0 10px;
   }
 }
 
