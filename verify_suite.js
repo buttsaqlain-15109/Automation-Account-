@@ -32,8 +32,9 @@ const html = fs.readFileSync('index.html', 'utf8');
 const sections = [
   'site-header',
   'hero',
-  'hero-webgl-canvas',
-  'hero-3d-canvas',
+  'apogee-glass-nav',
+  'apogee-stat-card',
+  'mobileNavDrawer',
   'marquee-wrapper',
   'stats-section',
   'how-it-works',
@@ -58,7 +59,7 @@ sections.forEach(sec => {
 console.log('\n--- 3. Digital-PR.ai Headings & Guarantees ---');
 const phrases = [
   'Stop explaining who you are',
-  'Guaranteed Media Placements, or No Fee',
+  'GUARANTEED MEDIA PLACEMENTS, OR NO FEE',
   '2,125 vetted media outlets',
   'How We Get You Published',
   'Select Outlet',
@@ -93,8 +94,8 @@ const jsTests = [
   { test: js.includes('toggleFavorite'), name: 'Favorite (heart) toggle persistence present' },
   { test: js.includes('initPublicationsExplorer'), name: 'Publications explorer initialized' },
   { test: js.includes('initRoiCalculator'), name: 'ROI & EMV calculator initialized' },
-  { test: js.includes('initHero3DModel'), name: 'Hero 3D Model initialized' },
-  { test: js.includes('initHeroThreeShader'), name: 'Hero WebGL shader canvas initialized' },
+  { test: js.includes('initNavbar'), name: 'Apogee glass navbar & mobile drawer initialized' },
+  { test: html.includes('d8j0ntlcm91z4.cloudfront.net') && html.includes('autoplay'), name: 'CloudFront MP4 background video configured' },
   { test: html.includes('filterAeo') && html.includes('filterDa') && html.includes('filterDr'), name: 'Sidebar Authority & AEO filters present' },
   { test: html.includes('filterRegion') && html.includes('filterPrice') && html.includes('filterTat'), name: 'Sidebar Region, Price & TAT filters present' },
   { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders present' }
@@ -242,7 +243,7 @@ const uxTests = [
   { test: js.includes('loading="lazy"') && js.includes('pub-logo-fallback') && css.includes('.pub-logo-container'), name: 'Item 5: Lazy loading on dynamic images and fixed-height containers to prevent CLS' },
 
   // 8. Mobile menu
-  { test: js.includes("document.body.style.overflow = shouldOpen ? 'hidden' : ''") && js.includes("mobileToggle.setAttribute('aria-expanded'") && js.includes("e.key === 'Escape'"), name: 'Item 8: Mobile menu locks body scroll when open, toggles aria-expanded, closes on Escape & link tap' },
+  { test: js.includes("document.body.style.overflow = shouldOpen ? 'hidden' : ''") && js.includes("mobileMenuBtn.setAttribute('aria-expanded'") && js.includes("e.key === 'Escape'"), name: 'Item 8: Mobile menu locks body scroll when open, toggles aria-expanded, closes on Escape & link tap' },
 
   // 7. Broken links crawl
   { test: html.includes('href="/" class="logo-brand"') && html.includes('href="#publications"') && html.includes('href="#pricing"') && html.includes('href="#faq"'), name: 'Item 7: Internal navigation and logo links mapped to valid targets' },

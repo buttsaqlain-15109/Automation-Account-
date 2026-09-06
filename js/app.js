@@ -4,8 +4,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
-  initHeroThreeShader();
-  initHero3DModel();
   initPublicationsExplorer();
   initRoiCalculator();
   initPricingToggle();
@@ -17,60 +15,77 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ==========================================================================
-   1. Navigation & Header Scroll Behavior
+   1. Navigation & Apogee Mobile Menu Behavior
    ========================================================================== */
 function initNavbar() {
-  const header = document.querySelector('.site-header');
-  const mobileToggle = document.querySelector('.mobile-toggle');
-  const navMenu = document.querySelector('.nav-menu');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+  const mobileBackdrop = document.getElementById('mobileBackdrop');
+  const hamburgerIcon = document.getElementById('hamburgerIcon');
+  const closeIcon = document.getElementById('closeIcon');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-item');
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
+  if (!mobileMenuBtn || !mobileNavDrawer) return;
+
+  function toggleMobileMenu(open) {
+    const isOpen = mobileNavDrawer.classList.contains('menu-open');
+    const shouldOpen = open !== undefined ? open : !isOpen;
+
+    mobileNavDrawer.classList.toggle('menu-open', shouldOpen);
+    mobileNavDrawer.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+    mobileMenuBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    document.body.classList.toggle('menu-locked', shouldOpen);
+    document.body.style.overflow = shouldOpen ? 'hidden' : '';
+
+    if (shouldOpen) {
+      // Cross-fade icons with rotate & scale
+      if (hamburgerIcon && closeIcon) {
+        hamburgerIcon.classList.remove('opacity-100', 'rotate-0', 'scale-100');
+        hamburgerIcon.classList.add('opacity-0', 'rotate-90', 'scale-50');
+        closeIcon.classList.remove('opacity-0', '-rotate-90', 'scale-50');
+        closeIcon.classList.add('opacity-100', 'rotate-0', 'scale-100');
+      }
     } else {
-      header.classList.remove('scrolled');
+      // Cross-fade icons back
+      if (hamburgerIcon && closeIcon) {
+        hamburgerIcon.classList.add('opacity-100', 'rotate-0', 'scale-100');
+        hamburgerIcon.classList.remove('opacity-0', 'rotate-90', 'scale-50');
+        closeIcon.classList.add('opacity-0', '-rotate-90', 'scale-50');
+        closeIcon.classList.remove('opacity-100', 'rotate-0', 'scale-100');
+      }
+    }
+  }
+
+  mobileMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMobileMenu();
+  });
+
+  if (mobileBackdrop) {
+    mobileBackdrop.addEventListener('click', () => {
+      toggleMobileMenu(false);
+    });
+  }
+
+  mobileNavLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      toggleMobileMenu(false);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileNavDrawer.classList.contains('menu-open')) {
+      toggleMobileMenu(false);
     }
   });
 
-  if (mobileToggle && navMenu) {
-    const toggleMenu = (open) => {
-      const shouldOpen = open !== undefined ? open : !navMenu.classList.contains('open');
-      navMenu.classList.toggle('open', shouldOpen);
-      mobileToggle.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-      document.body.style.overflow = shouldOpen ? 'hidden' : '';
-    };
-
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMenu();
-    });
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        toggleMenu(false);
-      });
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
-        toggleMenu(false);
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-        toggleMenu(false);
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 1200 && navMenu.classList.contains('open')) {
-        toggleMenu(false);
-      }
-    });
-  }
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024 && mobileNavDrawer.classList.contains('menu-open')) {
+      toggleMobileMenu(false);
+    }
+  });
 }
+
 
 /* ==========================================================================
    2. Interactive Publications Directory & Live Google Sheet Explorer (1,900+ Outlets)

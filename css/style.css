@@ -3108,3 +3108,184 @@ footer.site-footer {
   }
 }
 
+/* ==========================================================================
+   Apogee Glassmorphism Design System & Keyframe Animations
+   ========================================================================== */
+@keyframes apogee-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apogee-fade-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apogee-fade-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes apogee-fade-right {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes apogee-fade-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes apogee-bar-grow {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: apogee-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-down {
+  opacity: 0;
+  animation: apogee-fade-down 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-left {
+  opacity: 0;
+  animation: apogee-fade-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-right {
+  opacity: 0;
+  animation: apogee-fade-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-scale {
+  opacity: 0;
+  animation: apogee-fade-scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bar-grow {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: apogee-bar-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glass Pill Elements */
+.apogee-glass-nav {
+  background: rgba(10, 7, 7, 0.35);
+  backdrop-filter: blur(17px);
+  -webkit-backdrop-filter: blur(17px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.apogee-cta-outer-pill {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(17px);
+  -webkit-backdrop-filter: blur(17px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 3px;
+}
+
+.apogee-stat-card {
+  background: rgba(17, 16, 15, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Mobile Menu Drawer */
+.apogee-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.apogee-mobile-menu.menu-open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.apogee-mobile-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 25, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.apogee-mobile-panel {
+  position: absolute;
+  top: 76px;
+  left: 16px;
+  right: 16px;
+  background: rgba(17, 16, 15, 0.6);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 24px;
+  transform-origin: top;
+  transform: translateY(-10px) scale(0.98);
+  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (min-width: 640px) {
+  .apogee-mobile-panel {
+    top: 86px;
+    left: 24px;
+    right: 24px;
+    padding: 32px;
+  }
+}
+
+.apogee-mobile-menu.menu-open .apogee-mobile-panel {
+  transform: translateY(0) scale(1);
+}
+
+body.menu-locked {
+  overflow: hidden !important;
+}
+
+
