@@ -98,7 +98,7 @@ phrases.forEach(p => {
 console.log('\n--- 4. Interactive JavaScript Engine & Publications CSV ---');
 const js = fs.readFileSync('js/app.js', 'utf8');
 const jsTests = [
-  { test: js.includes('2PACX-1vR9JEHIJN-502a5EX6_BPkTz7Za7F-jQJiYvD4cFgmoh1SHHY7JpLYw0IAZuHUFH1qqWnp_SiDnk5Y-'), name: 'Verified Published Google Sheet CSV endpoint configured' },
+  { test: js.includes('2PACX-1vQNAdZxRfaxM1Viyd4kexyYQ4olvxtfpdtzOyBdRfhMj24nZoGXPLlB-x8HirJno_M0haOirqaSSo8_'), name: 'Verified Published Google Sheet CSV endpoint configured' },
   { test: js.includes('fetchWithRetry'), name: 'Network resilient fetchWithRetry implemented' },
   { test: js.includes('formatRowDynamic'), name: 'Dynamic CSV column header mapper implemented' },
   { test: js.includes('parseCSV'), name: 'RFC 4180 compliant CSV parser present' },
@@ -112,7 +112,7 @@ const jsTests = [
   { test: html.includes('filterRegion') && html.includes('filterPrice') && html.includes('filterTat'), name: 'Sidebar Region, Price & TAT filters present' },
   { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders present' },
   { test: js.includes('notesIdx') && js.includes('formatPrice') && js.includes('tag-note-on-hold'), name: 'Data Swap: Notes column, formatPrice, and amber On Hold badge configured' },
-  { test: js.includes('17.25') && js.includes('1449') && js.includes('833.75'), name: 'Data Swap: Spot check prices configured (Medium $17.25, Reuters $1,449, BI Africa $833.75)' }
+  { test: js.includes('20.70') && js.includes('1738.80') && js.includes('1000.50'), name: 'Data Swap: Spot check prices configured (Medium $20.70, Reuters $1,738.80, BI Africa $1,000.50)' }
 ];
 
 jsTests.forEach(t => {

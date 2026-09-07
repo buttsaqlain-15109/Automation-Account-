@@ -238,9 +238,9 @@ function initNavbar() {
    2. Interactive Publications Directory & Live Google Sheet Explorer (1,900+ Outlets)
    ========================================================================== */
 
-const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR9JEHIJN-502a5EX6_BPkTz7Za7F-jQJiYvD4cFgmoh1SHHY7JpLYw0IAZuHUFH1qqWnp_SiDnk5Y-/pub?output=csv';
-const CACHE_KEY_DATA = 'digital_prs_pub_cache_data_v3';
-const CACHE_KEY_TIME = 'digital_prs_pub_cache_time_v3';
+const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQNAdZxRfaxM1Viyd4kexyYQ4olvxtfpdtzOyBdRfhMj24nZoGXPLlB-x8HirJno_M0haOirqaSSo8_/pub?gid=0&single=true&output=csv';
+const CACHE_KEY_DATA = 'digital_prs_pub_cache_data_v4';
+const CACHE_KEY_TIME = 'digital_prs_pub_cache_time_v4';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes revalidation
 
 // Curated official and verified high-res masthead logo mappings
@@ -254,6 +254,7 @@ const PUBLICATION_LOGO_MAP = {
   'bloomberg': 'https://unavatar.io/bloomberg.com',
   'reuters': 'https://unavatar.io/reuters.com',
   'techcrunch': 'https://unavatar.io/techcrunch.com',
+  'tech crunch': 'https://unavatar.io/techcrunch.com',
   'vogue': 'https://unavatar.io/vogue.com',
   'yahoo': 'https://unavatar.io/yahoo.com',
   'yahoo finance': 'https://unavatar.io/yahoo.com',
@@ -263,6 +264,7 @@ const PUBLICATION_LOGO_MAP = {
   'variety': 'https://unavatar.io/variety.com',
   'the independent': 'https://unavatar.io/independent.co.uk',
   'independent': 'https://unavatar.io/independent.co.uk',
+  'independent.co.uk': 'https://unavatar.io/independent.co.uk',
   'entrepreneur': 'https://unavatar.io/entrepreneur.com',
   'inc': 'https://unavatar.io/inc.com',
   'inc.': 'https://unavatar.io/inc.com',
@@ -458,10 +460,11 @@ function renderPublicationLogo(pub) {
 
 function formatPrice(num) {
   if (num === null || num === undefined || isNaN(num) || num <= 0) return 'Custom Inquire';
-  if (Math.round(num * 100) % 100 === 0) {
-    return `$${Math.round(num).toLocaleString('en-US')}`;
+  const rounded = Math.round(num * 100) / 100;
+  if (rounded % 1 === 0) {
+    return `$${rounded.toLocaleString('en-US')}`;
   } else {
-    return `$${num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `$${rounded.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   }
 }
 
@@ -471,14 +474,14 @@ function stripHtml(str) {
 }
 
 const FALLBACK_PUBLICATIONS = [
-  { name: 'Medium', url: 'https://medium.com', domain: 'medium.com', price: 17.25, priceFormatted: '$17.25', da: 95, dr: 94, tat: '1 Day', region: 'Global', sponsored: 'No', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/medium.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://medium.com&size=128' },
-  { name: 'Forbes', url: 'https://forbes.com', domain: 'forbes.com', price: 4200, priceFormatted: '$4,200', da: 94, dr: 92, tat: '3-5 Days', region: 'Global', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/forbes.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://forbes.com&size=128' },
-  { name: 'Business Insider', url: 'https://markets.businessinsider.com', domain: 'businessinsider.com', price: 253, priceFormatted: '$253', da: 94, dr: 92, tat: '3-5 Days', region: 'United States', sponsored: 'Discrete', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/businessinsider.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128' },
-  { name: 'Business Insider Africa', url: 'https://africa.businessinsider.com', domain: 'businessinsider.com', price: 833.75, priceFormatted: '$833.75', da: 94, dr: 92, tat: '1 Week', region: 'Africa', sponsored: 'No', dofollow: true, notes: 'Raised', aeo: true, logoUrl: 'https://unavatar.io/businessinsider.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128' },
-  { name: 'Reuters', url: 'https://reuters.com', domain: 'reuters.com', price: 1449, priceFormatted: '$1,449', da: 94, dr: 92, tat: '1-2 Weeks', region: 'United States', sponsored: 'Yes', dofollow: true, notes: 'Press Release', aeo: true, logoUrl: 'https://unavatar.io/reuters.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://reuters.com&size=128' },
-  { name: 'TechCrunch', url: 'https://techcrunch.com', domain: 'techcrunch.com', price: 3400, priceFormatted: '$3,400', da: 92, dr: 91, tat: '3-4 Days', region: 'United States', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/techcrunch.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://techcrunch.com&size=128' },
-  { name: 'Yahoo Finance', url: 'https://finance.yahoo.com', domain: 'yahoo.com', price: 253, priceFormatted: '$253', da: 93, dr: 92, tat: '24-72 hrs', region: 'Global', sponsored: 'Discrete', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/yahoo.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://yahoo.com&size=128' },
-  { name: 'Mirror', url: 'https://directory.mirror.co.uk/', domain: 'mirror.co.uk', price: 44.85, priceFormatted: '$44.85', da: 94, dr: 90, tat: '3-5 Days', region: 'UK', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/mirror.co.uk', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://mirror.co.uk&size=128' }
+  { name: 'Medium', url: 'https://medium.com', domain: 'medium.com', price: 20.70, priceFormatted: '$20.70', da: 95, dr: 94, tat: '1 Day', region: 'Global', sponsored: 'No', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/medium.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://medium.com&size=128' },
+  { name: 'Forbes', url: 'https://forbes.com', domain: 'forbes.com', price: 5040, priceFormatted: '$5,040', da: 94, dr: 92, tat: '3-5 Days', region: 'Global', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/forbes.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://forbes.com&size=128' },
+  { name: 'Business Insider', url: 'https://markets.businessinsider.com', domain: 'businessinsider.com', price: 303.60, priceFormatted: '$303.60', da: 94, dr: 92, tat: '3-5 Days', region: 'United States', sponsored: 'Discrete', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/businessinsider.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128' },
+  { name: 'Business Insider Africa', url: 'https://africa.businessinsider.com', domain: 'businessinsider.com', price: 1000.50, priceFormatted: '$1,000.50', da: 94, dr: 92, tat: '1 Week', region: 'Africa', sponsored: 'No', dofollow: true, notes: 'Raised', aeo: true, logoUrl: 'https://unavatar.io/businessinsider.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128' },
+  { name: 'Reuters', url: 'https://reuters.com', domain: 'reuters.com', price: 1738.80, priceFormatted: '$1,738.80', da: 94, dr: 92, tat: '1-2 Weeks', region: 'United States', sponsored: 'Yes', dofollow: true, notes: 'Press Release', aeo: true, logoUrl: 'https://unavatar.io/reuters.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://reuters.com&size=128' },
+  { name: 'TechCrunch', url: 'https://techcrunch.com', domain: 'techcrunch.com', price: 4080, priceFormatted: '$4,080', da: 92, dr: 91, tat: '3-4 Days', region: 'United States', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/techcrunch.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://techcrunch.com&size=128' },
+  { name: 'Mirror', url: 'https://directory.mirror.co.uk/', domain: 'mirror.co.uk', price: 53.82, priceFormatted: '$53.82', da: 94, dr: 90, tat: '3-5 days', region: 'UK', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/mirror.co.uk', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://mirror.co.uk&size=128' },
+  { name: 'USA Today', url: 'https://www.usatoday.com/', domain: 'usatoday.com', price: 3670.80, priceFormatted: '$3,670.80', da: 94, dr: 92, tat: '1-2 Weeks', region: 'Global', sponsored: 'No', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/usatoday.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://usatoday.com&size=128' }
 ];
 
 // Global references for testing and backward compatibility
@@ -629,8 +632,8 @@ function initPublicationsExplorer() {
 
   // Name cleaner
   function cleanName(rawName, rawUrl) {
-    if (!rawName) return rawUrl || 'Media Outlet';
-    let name = rawName.split('\n')[0].trim();
+    if (!rawName) return '';
+    let name = String(rawName).split(/\r?\n|<br\s*\/?>/i)[0].trim();
     if (name.startsWith('http://') || name.startsWith('https://')) {
       name = extractDomain(name, '').replace(/\.[a-z]+$/, '');
       name = name.charAt(0).toUpperCase() + name.slice(1);
@@ -663,34 +666,82 @@ function initPublicationsExplorer() {
 
   // Dynamic row formatter with resilient column mapping and defensive parsing
   function formatRowDynamic(r, index, colMap) {
-    const rawName = (colMap.nameIdx >= 0 && r[colMap.nameIdx]) ? r[colMap.nameIdx] : '';
+    const rawNameVal = (colMap.nameIdx >= 0 && r[colMap.nameIdx]) ? r[colMap.nameIdx] : '';
     const rawUrl = (colMap.urlIdx >= 0 && r[colMap.urlIdx]) ? r[colMap.urlIdx] : '';
-    const name = stripHtml(cleanName(rawName, rawUrl));
-    const domain = extractDomain(rawUrl, rawName);
     
+    // Extract name lines (handling embedded notes after newlines or <br>)
+    const nameLines = String(rawNameVal).split(/\r?\n|<br\s*\/?>/i).map(s => stripHtml(s).trim()).filter(Boolean);
+    const rawMainName = nameLines[0] || '';
+    
+    if (!rawMainName) {
+      return null; // Skip row if name is missing
+    }
+
+    const name = stripHtml(cleanName(rawMainName, rawUrl));
+    if (!name || name.toLowerCase() === 'website' || name.toLowerCase() === 'publication name' || name.toLowerCase() === 'publication' || name.toLowerCase() === 'name') {
+      return null; // Skip header repetitions or empty names
+    }
+
+    const domain = extractDomain(rawUrl, name);
+    
+    // Price validation: Coerce to number, round to 2 decimals, drop rows with price <= 0 or NaN
     const rawPriceStr = (colMap.priceIdx >= 0 && r[colMap.priceIdx]) ? r[colMap.priceIdx] : '';
-    const rawPrice = rawPriceStr ? parseFloat(rawPriceStr.replace(/[^0-9.]/g, '')) : 0;
-    const price = (isNaN(rawPrice) || rawPrice <= 0) ? 0 : Math.round(rawPrice * 100) / 100;
+    const rawPrice = rawPriceStr ? parseFloat(String(rawPriceStr).replace(/[^0-9.]/g, '')) : 0;
+    if (isNaN(rawPrice) || rawPrice <= 0) {
+      return null; // Drop row if price is 0 or empty
+    }
+    const price = Math.round(rawPrice * 100) / 100;
     const priceFormatted = formatPrice(price);
     
+    // DA & DR validation
     const rawDa = colMap.daIdx >= 0 ? parseInt(r[colMap.daIdx], 10) : 0;
     const da = Math.min(100, Math.max(0, isNaN(rawDa) ? 0 : rawDa));
 
     const rawDr = colMap.drIdx >= 0 ? parseInt(r[colMap.drIdx], 10) : 0;
     const dr = Math.min(100, Math.max(0, isNaN(rawDr) ? 0 : rawDr));
 
+    // Turnaround Time & Region (defensively strip HTML & whitespace)
     const tat = (colMap.tatIdx >= 0 && r[colMap.tatIdx]) ? stripHtml(r[colMap.tatIdx]).trim().replace(/\s+/g, ' ') : '';
     const region = (colMap.regionIdx >= 0 && r[colMap.regionIdx]) ? stripHtml(r[colMap.regionIdx]).trim().replace(/\s+/g, ' ') : '';
     
+    // Sponsorship Normalization: exactly "Yes" | "No" | "Discrete"
     const rawSponsor = (colMap.sponsorIdx >= 0 && r[colMap.sponsorIdx]) ? stripHtml(r[colMap.sponsorIdx]).trim().toLowerCase() : '';
     let sponsored = 'No';
-    if (rawSponsor.includes('discrete')) sponsored = 'Discrete';
-    else if (rawSponsor.includes('yes')) sponsored = 'Yes';
+    if (rawSponsor.includes('discrete')) {
+      sponsored = 'Discrete';
+    } else if (rawSponsor.includes('yes')) {
+      sponsored = 'Yes';
+    } else {
+      sponsored = 'No';
+    }
     
-    const rawDofollow = (colMap.dofollowIdx >= 0 && r[colMap.dofollowIdx]) ? stripHtml(r[colMap.dofollowIdx]).trim().toLowerCase() : 'no';
-    const dofollow = rawDofollow === 'yes' || rawDofollow.includes('dofollow');
+    // Do-Follow Normalization: exactly "Yes" | "No"
+    const rawDofollow = (colMap.dofollowIdx >= 0 && r[colMap.dofollowIdx]) ? stripHtml(r[colMap.dofollowIdx]).trim().toLowerCase() : '';
+    let dofollow = false;
+    if (rawDofollow === 'yes' || rawDofollow === 'true' || (rawDofollow.includes('dofollow') && !rawDofollow.includes('nofollow'))) {
+      dofollow = true;
+    }
     
-    const notes = (colMap.notesIdx >= 0 && r[colMap.notesIdx]) ? stripHtml(r[colMap.notesIdx]).trim() : '';
+    // Extract Notes from lines 1..n and explicit notes column if present
+    const noteItems = [];
+    if (nameLines.length > 1) {
+      for (let i = 1; i < nameLines.length; i++) {
+        let n = nameLines[i];
+        if (/staffon hold/i.test(n)) {
+          noteItems.push('Staff');
+          noteItems.push('On Hold');
+        } else {
+          noteItems.push(n);
+        }
+      }
+    }
+    if (colMap.notesIdx >= 0 && r[colMap.notesIdx]) {
+      const colNote = stripHtml(r[colMap.notesIdx]).trim();
+      if (colNote && !noteItems.includes(colNote)) {
+        noteItems.push(colNote);
+      }
+    }
+    const notes = noteItems.join(', ');
 
     const aeo = da >= 80 || dr >= 80 || name.toLowerCase().includes('forbes') || name.toLowerCase().includes('bloomberg') || name.toLowerCase().includes('reuters');
     const liveByDate = calculateLiveByDate(tat);
@@ -841,7 +892,7 @@ function initPublicationsExplorer() {
           const row = rows[i];
           if (!row || row.length === 0) continue;
           const pub = formatRowDynamic(row, i, colMap);
-          if (pub.name && pub.name !== 'Website' && pub.name !== 'Publication' && pub.name !== 'Name') {
+          if (pub && pub.name) {
             allPublications.push(pub);
           }
         }
@@ -888,7 +939,7 @@ function initPublicationsExplorer() {
     const rawNotes = (pub.notes || '');
     const notesList = rawNotes.split(/,\s*|;\s*/).map(n => n.trim()).filter(Boolean);
     const notesBadges = notesList.map(note => {
-      const isAmber = note.toLowerCase() === 'on hold';
+      const isAmber = note.toLowerCase().includes('on hold');
       const safeNote = escapeHtml(note);
       return `<span class="tag-pill ${isAmber ? 'tag-note-on-hold' : 'tag-note'}">${isAmber ? '⚠ ' : ''}${safeNote}</span>`;
     }).join('');
