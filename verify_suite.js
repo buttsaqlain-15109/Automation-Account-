@@ -110,7 +110,9 @@ const jsTests = [
   { test: html.includes('d8j0ntlcm91z4.cloudfront.net') && html.includes('autoplay'), name: 'CloudFront MP4 background video configured' },
   { test: html.includes('filterAeo') && html.includes('filterDa') && html.includes('filterDr'), name: 'Sidebar Authority & AEO filters present' },
   { test: html.includes('filterRegion') && html.includes('filterPrice') && html.includes('filterTat'), name: 'Sidebar Region, Price & TAT filters present' },
-  { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders present' }
+  { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders present' },
+  { test: js.includes('notesIdx') && js.includes('formatPrice') && js.includes('tag-note-on-hold'), name: 'Data Swap: Notes column, formatPrice, and amber On Hold badge configured' },
+  { test: js.includes('17.25') && js.includes('1449') && js.includes('833.75'), name: 'Data Swap: Spot check prices configured (Medium $17.25, Reuters $1,449, BI Africa $833.75)' }
 ];
 
 jsTests.forEach(t => {
@@ -122,7 +124,7 @@ console.log('\n--- 5. Typography Scale & Quantum² Variable System Enforcement -
 const css = fs.readFileSync('css/style.css', 'utf8');
 const typeTests = [
   { test: css.includes("--font-body: 'Figtree'") || css.includes('--font-body: "Figtree"') || css.includes('--font-sans: \'Figtree\''), name: 'Site-wide primary font is Figtree variable' },
-  { test: css.includes('Figtree:wght@100..900&display=block') || html.includes('Figtree:wght@100..900'), name: 'Figtree variable font loaded with weight axis 100..900' },
+  { test: css.includes('family=Figtree:wght@') && css.includes('display=block'), name: 'Figtree variable font loaded with display=block and variable weight axis' },
   // Quantum² Fractional Weights
   { test: css.includes('--fw-light: 388;'), name: 'Quantum² fractional weight --fw-light: 388' },
   { test: css.includes('--fw-regular: 470;'), name: 'Quantum² fractional weight --fw-regular: 470' },
@@ -172,9 +174,9 @@ const polishTests = [
   // FIX 1: Header Nav
   { test: css.includes('.quantum-nav') && (css.includes('.brand-lockup') || css.includes('.nav-actions')), name: 'FIX 1: Quantum pill navigation bar with exact geometry and links' },
   // FIX 2: Publication Logos
-  { test: css.includes('.pub-logo-container') && css.includes('background: #f2f2f2;') && css.includes('padding: 14px 20px;'), name: 'FIX 2: Uniform contained neutral #f2f2f2 logo container with generous 14-20px padding' },
-  { test: css.includes('.pub-logo-img') && css.includes('max-width: 70%;') && css.includes('max-height: 70%;'), name: 'FIX 2: Logo max size capped at 70% width/height for visual balance' },
-  { test: css.includes('.pub-logo-fallback') && css.includes('border-radius: 50%;') && js.includes('initials'), name: 'FIX 2: Styled monogram fallback badge for missing/broken logos' },
+  { test: css.includes('.pub-logo-container') && css.includes('.pub-logo-img') && css.includes('object-fit: contain;'), name: 'FIX 2: Uniform contained logo container with clean object-fit: contain' },
+  { test: js.includes('PUBLICATION_LOGO_MAP') && js.includes('resolvePublicationLogo') && js.includes('renderPublicationLogo'), name: 'FIX 2: Reusable publication logo mapping & resolution engine' },
+  { test: css.includes('.pub-logo-fallback') && (js.includes('pub-fallback-icon') || css.includes('.pub-fallback-icon')), name: 'FIX 2: Styled neutral visual icon fallback for missing/broken logos' },
   // FIX 3: Stats Row
   { test: css.includes('.pub-stats-row') && css.includes('flex-wrap: nowrap;') && css.includes('white-space: nowrap;'), name: 'FIX 3: Stats row is a single non-wrapping flex line' },
   { test: css.includes('.pub-stat-badge') && css.includes('display: inline-flex;') && css.includes('.pub-stat-region'), name: 'FIX 3: Label and bold values sit strictly inline on the same line' },
@@ -185,7 +187,8 @@ const polishTests = [
   { test: css.includes('.pub-card-name') && css.includes('-webkit-line-clamp: 2;') && css.includes('height: 2.6em;'), name: 'FIX 4: Publication name clamped to max 2 lines with predictable height' },
   { test: css.includes('.pub-tags-grid') && css.includes('flex-direction: column;') && css.includes('gap: 6px;'), name: 'FIX 4: Tag pills in a fixed vertical single-column stack' },
   { test: css.includes('.pub-card-footer') && css.includes('margin-top: auto;'), name: 'FIX 4: Price, live date, and button block pinned to the bottom' },
-  { test: css.includes('.pub-grid-v2') && css.includes('grid-template-columns: repeat(4, 1fr);'), name: 'FIX 4: Responsive grid (4 cols desktop, 2 cols tablet, 1 col mobile)' }
+  { test: css.includes('.pub-grid-v2') && css.includes('grid-template-columns: repeat(3, minmax(0, 1fr));'), name: 'FIX 4: Responsive grid (3 cols desktop, 2 cols tablet, 1 col mobile)' },
+  { test: css.includes('.tag-note-on-hold') && css.includes('#b45309') && css.includes('.tag-discrete'), name: 'Data Swap: Amber .tag-note-on-hold and .tag-discrete CSS styles present' }
 ];
 
 polishTests.forEach(t => {

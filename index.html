@@ -29,7 +29,7 @@
   <!-- Figtree Variable Font (Quantum² System) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@100..900&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=block" rel="stylesheet">
 
   <!-- Pre-Paint Entrance State Script -->
   <script>
@@ -495,7 +495,6 @@ Guaranteed media placements.</h1>
           <div class="pub-filter-group">
             <label class="pub-filter-label" for="pubSearchInput">Search Publications</label>
             <div class="pub-search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
               <input type="text" id="pubSearchInput" class="pub-search-input" placeholder="Search by name (e.g. Forbes, Reuters)...">
               <button id="pubSearchClear" class="pub-search-clear" aria-label="Clear search">✕</button>
             </div>
@@ -582,8 +581,8 @@ Guaranteed media placements.</h1>
             <label class="pub-filter-label" for="filterLinkType">Link Type</label>
             <select id="filterLinkType" class="pub-filter-select">
               <option value="all">All Link Types</option>
-              <option value="dofollow">Dofollow (SEO Pass)</option>
-              <option value="nofollow">Nofollow / Neutral</option>
+              <option value="yes">DoFollow (Yes)</option>
+              <option value="no">NoFollow (No)</option>
             </select>
           </div>
 
@@ -592,9 +591,9 @@ Guaranteed media placements.</h1>
             <label class="pub-filter-label" for="filterSponsorship">Sponsorship</label>
             <select id="filterSponsorship" class="pub-filter-select">
               <option value="all">All Sponsorship Types</option>
-              <option value="no">Non-Sponsored (Editorial)</option>
-              <option value="discrete">Discrete Tag</option>
-              <option value="yes">Sponsored Press Release</option>
+              <option value="yes">Sponsored (Yes)</option>
+              <option value="no">Non-Sponsored (No)</option>
+              <option value="discrete">Discrete</option>
             </select>
           </div>
 
