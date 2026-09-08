@@ -26,10 +26,11 @@
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
   
-  <!-- Figtree Variable Font (Quantum² System) -->
+  <!-- Figtree & Instrument Serif Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- Pre-Paint Entrance State Script -->
   <script>
@@ -39,11 +40,6 @@
       }
     })();
   </script>
-  
-  <!-- Three.js 3D WebGL Engine & 3D Loaders -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body>
 
@@ -52,35 +48,50 @@
   <div class="ambient-glow ambient-glow-2"></div>
   <div class="ambient-glow ambient-glow-3"></div>
 
-  <!-- Hero Section: Quantum² Design System Integration (#viewport > #stage) -->
-  <section id="viewport" class="relative w-full overflow-hidden bg-[#080A19]">
-    <div id="stage">
-      <!-- Black Floating Pill Navigation -->
-      <header class="quantum-nav">
-        <!-- Left Brand Lockup -->
-        <a href="/" class="brand-lockup" aria-label="Digital PRs Home">
-          <div class="brand-logo-mark">D</div>
-          <span class="brand-name">Digital PRs</span>
+  <!-- Hero Section: Nexora Editorial Style (100vh Shell with Fullscreen Video & Dashboard Preview) -->
+  <section id="hero" class="relative w-full h-screen min-h-[640px] max-h-screen overflow-hidden flex flex-col bg-[#050811] text-white">
+    <!-- Fullscreen Video Background (WCAG AA Dark Contrast Overlay) -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <video class="w-full h-full object-cover" autoplay muted loop playsinline poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_125039_45a71f04-36dd-4620-99d8-7526316d439e.png">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_015952_e1deeb12-8fb7-4071-a42a-60779fc64ab6.mp4" type="video/mp4">
+      </video>
+      <!-- Deep dark navy overlay for WCAG AA text contrast -->
+      <div class="absolute inset-0 bg-[#050811]/60 bg-gradient-to-b from-[#050811]/80 via-[#050811]/45 to-[#050811]/95"></div>
+    </div>
+
+    <!-- Floating Apogee Glass Nav -->
+    <header class="relative z-20 w-full pt-4 md:pt-6 px-4 flex justify-center">
+      <nav class="flex items-center justify-between w-full max-w-4xl px-4 py-2.5 rounded-full bg-white/[0.06] backdrop-blur-xl border border-white/10 shadow-lg shadow-black/20">
+        <!-- Brand Lockup -->
+        <a href="/" class="flex items-center gap-2.5 text-white no-underline hover:opacity-90 transition-opacity" aria-label="Digital PRs Home">
+          <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#1ea3c7] to-[#38c6ec] flex items-center justify-center font-bold text-xs text-black shadow-[0_0_12px_rgba(56,198,236,0.4)]">
+            D
+          </div>
+          <span class="font-semibold text-sm tracking-tight text-white font-sans">Digital PRs</span>
         </a>
 
-        <!-- Center Links (Desktop Absolute Offsets: 279 / 386.5 / 483 / 571px) -->
-        <a href="#publications" class="nav-link-item nav-link-1">Publications</a>
-        <a href="#pricing" class="nav-link-item nav-link-2">Pricing</a>
-        <a href="#comparison" class="nav-link-item nav-link-3">Why Us</a>
-        <a href="#faq" class="nav-link-item nav-link-4">FAQ</a>
+        <!-- Center Links (Desktop) -->
+        <div class="hidden md:flex items-center gap-6 text-xs font-medium text-white/70">
+          <a href="#publications" class="hover:text-white transition-colors">Publications</a>
+          <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#comparison" class="hover:text-white transition-colors">Why Us</a>
+          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </div>
 
-        <!-- Right White Pill CTA Button (Absolute left 690px, 172x34px) -->
-        <button class="nav-cta-btn" data-open-modal>
-          Book Strategy Call
-        </button>
+        <!-- Right Action CTA -->
+        <div class="flex items-center gap-3">
+          <button class="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black hover:bg-[#38c6ec] hover:text-black transition-all duration-200 shadow-sm cursor-pointer" data-open-modal>
+            Book Strategy Call
+          </button>
+          <!-- Mobile Hamburger Button -->
+          <button id="quantumBurger" class="md:hidden flex flex-col justify-center gap-1.5 w-8 h-8 p-1.5 rounded-lg bg-white/10 border border-white/10 text-white cursor-pointer" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="quantumDropdown">
+            <span class="w-4 h-0.5 bg-white rounded-full transition-transform"></span>
+            <span class="w-4 h-0.5 bg-white rounded-full transition-transform"></span>
+          </button>
+        </div>
 
-        <!-- Mobile 2-Bar Burger Button -->
-        <button id="quantumBurger" class="quantum-burger" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="quantumDropdown">
-          <span class="quantum-burger-bar bar-top"></span>
-          <span class="quantum-burger-bar bar-bottom"></span>
-        </button>
-
-        <!-- Mobile Black Dropdown Menu -->
+        <!-- Mobile Dropdown Menu -->
         <div id="quantumDropdown" class="quantum-dropdown" aria-hidden="true">
           <a href="#publications">Publications (2,125+)</a>
           <a href="#how-it-works">How We Publish You</a>
@@ -91,83 +102,273 @@
           <a href="#faq">FAQ</a>
           <button class="dropdown-cta cursor-pointer" data-open-modal>Book Strategy Call</button>
         </div>
-      </header>
+      </nav>
+    </header>
 
-      <!-- Hero Headline (Clip-path wipe reveal, pre-line 2-line break) -->
-      <h1 class="quantum-h1">Stop explaining who you are.
-Guaranteed media placements.</h1>
-
-      <!-- Hero Subhead (Pre-line) -->
-      <p class="quantum-sub">The digital PR agency with guaranteed media placements. The digital PR agency that gets you published — 2,125 vetted media outlets. Exact price and go-live date agreed before you pay. Not published, no fee.</p>
-
-      <!-- Primary Gold CTA Pill -->
-      <a href="#publications" class="quantum-cta">
-        Browse Outlets
-      </a>
-
-      <!-- Cyan→Brand-Accent Video Band (CloudFront MP4 + Poster) -->
-      <div class="quantum-band">
-        <video autoplay muted loop playsinline poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_125039_45a71f04-36dd-4620-99d8-7526316d439e.png">
-          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_125119_4963ddd4-c287-4044-b014-b68943cdd8bd.mp4" type="video/mp4">
-        </video>
+    <!-- Hero Content (Centered with Staggered Entrance Animations) -->
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-start pt-6 md:pt-8 px-4 max-w-5xl mx-auto w-full text-center overflow-hidden">
+      
+      <!-- a) Badge (fade up y:10, 0.5s) -->
+      <div class="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#38c6ec]/10 border border-[#38c6ec]/30 text-[#38c6ec] backdrop-blur-md mb-4 sm:mb-6 shadow-[0_0_20px_rgba(56,198,236,0.15)]">
+        <span>Now with placements in 2,125+ vetted outlets ✨</span>
       </div>
 
-      <!-- Placement Tracker Fixed-Geometry Glass Card -->
-      <div class="quantum-card">
-        <div class="card-eyebrow"># Campaign 2026 / Forbes Placement</div>
-        <div class="card-title">Placement Tracker</div>
+      <!-- b) Headline (fade up y:16, 0.6s, delay 0.1s - Instrument Serif with Italic) -->
+      <h1 class="hero-headline font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] leading-[0.95] tracking-tight text-[#fdfdfd] max-w-3xl mb-3 sm:mb-4">
+        The Future of <span class="hero-headline-italic italic font-normal text-white">getting published</span>
+      </h1>
 
-        <!-- Meta Row: 3 Avatars + Live Status -->
-        <div class="card-meta-row">
-          <div class="card-avatars">
-            <div class="card-avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80');"></div>
-            <div class="card-avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80');"></div>
-            <div class="card-avatar" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80');"></div>
-          </div>
-          <div class="card-meta-text">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-500">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span>Live Tue 10:30 a.m. • 94 DA • Indexed</span>
-          </div>
-        </div>
+      <!-- c) Subheadline (fade up y:16, 0.6s, delay 0.2s) -->
+      <p class="hero-subheadline font-sans text-xs sm:text-sm md:text-base text-white/70 max-w-[650px] leading-relaxed mb-5 sm:mb-6">
+        The digital PR agency with guaranteed media placements. Search, filter, and lock in guaranteed direct editorial placements across 2,125+ vetted media outlets with 100% money-back SLAs.
+      </p>
 
-        <!-- Visual Tabs -->
-        <div class="card-tabs">
-          <div class="card-tab active">Outcomes</div>
-          <div class="card-tab">Decisions</div>
-          <div class="card-tab">Action Items</div>
-          <div class="card-tab">Open Questions</div>
-        </div>
+      <!-- d) CTA Row (fade up y:16, 0.6s, delay 0.3s) -->
+      <div class="hero-cta-row flex items-center justify-center gap-3.5 mb-6 sm:mb-8">
+        <a href="#publications" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs md:text-sm font-semibold bg-[#38c6ec] text-black hover:bg-[#7ae0f9] hover:shadow-[0_0_25px_rgba(56,198,236,0.4)] transition-all duration-200">
+          Browse 2,125+ Outlets
+        </a>
+        <a href="#publications" class="hero-play-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md text-white transition-all duration-200 hover:scale-105 shadow-sm" aria-label="Scroll to publications explorer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="translate-x-0.5 text-white">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </a>
+      </div>
 
-        <!-- White Panel with Status Rows -->
-        <div class="card-panel">
-          <div class="panel-heading">Key Outcomes</div>
-
-          <!-- Row 1 (Green Check Dot) -->
-          <div class="panel-row">
-            <div class="status-dot green">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+      <!-- e) DASHBOARD PREVIEW (Centerpiece Coded Command Panel) -->
+      <div class="hero-dashboard-wrapper w-full max-w-5xl rounded-2xl bg-white/[0.08] backdrop-blur-2xl border border-white/[0.12] p-2.5 sm:p-3 md:p-4 text-[11px] font-sans text-white/90 pointer-events-none select-none overflow-hidden" style="box-shadow: var(--shadow-dashboard);">
+        <!-- Dashboard Outer Container -->
+        <div class="w-full bg-[#080c16]/80 rounded-xl border border-white/10 overflow-hidden shadow-2xl flex flex-col text-left">
+          
+          <!-- Top Bar -->
+          <div class="h-10 px-3.5 border-b border-white/10 bg-white/[0.03] flex items-center justify-between gap-4">
+            <!-- Left Brand -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <div class="w-5 h-5 rounded-md bg-gradient-to-tr from-[#1ea3c7] to-[#38c6ec] flex items-center justify-center font-bold text-[10px] text-black">D</div>
+              <span class="font-semibold text-white text-[11px]">Digital PRs</span>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </div>
-            <span class="row-label">Forbes feature approved — final sign-off</span>
-            <span class="row-owner">Owner: Senior Campaign Strategist</span>
+
+            <!-- Center Search Bar -->
+            <div class="flex-1 max-w-xs hidden sm:flex items-center justify-between px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-white/40 text-[10px]">
+              <div class="flex items-center gap-1.5">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <span>Search outlets, campaigns, invoices...</span>
+              </div>
+              <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] text-white/60">⌘K</kbd>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2.5 flex-shrink-0">
+              <button class="px-2.5 py-1 rounded-md bg-[#38c6ec]/20 border border-[#38c6ec]/40 text-[#38c6ec] text-[10px] font-medium flex items-center gap-1">
+                <span>+ New Campaign</span>
+              </button>
+              <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-white/5 border border-white/10 text-white/70">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+              </div>
+              <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 border border-white/20 flex items-center justify-center text-[10px] font-bold text-white">
+                SP
+              </div>
+            </div>
           </div>
 
-          <!-- Row 2 (Amber Question Dot) -->
-          <div class="panel-row">
-            <div class="status-dot amber">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M4.5 4.5C4.5 3.67 5.17 3 6 3C6.83 3 7.5 3.67 7.5 4.5C7.5 5.5 6 5.75 6 7M6 9H6.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="row-label">Bloomberg feature pending editorial review</span>
-            <span class="row-owner">Owner: Editorial Desk</span>
+          <!-- Body: Sidebar + Main Content -->
+          <div class="flex w-full min-h-[300px]">
+            
+            <!-- Sidebar (w-36 hidden md:block) -->
+            <aside class="w-36 sm:w-40 border-r border-white/10 bg-white/[0.02] p-3 flex flex-col justify-between hidden md:flex">
+              <div class="space-y-4">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between px-2 py-1 rounded-md bg-[#38c6ec]/15 text-[#38c6ec] font-medium">
+                    <div class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#38c6ec]"></span>
+                      <span>Overview</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between px-2 py-1 rounded-md text-white/60 hover:text-white">
+                    <div class="flex items-center gap-2">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                      <span>Campaigns</span>
+                    </div>
+                    <span class="px-1.5 py-0.2 rounded-full bg-white/10 text-[9px]">4</span>
+                  </div>
+                  <div class="flex items-center gap-2 px-2 py-1 text-white/60 hover:text-white">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Placements</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2 py-1 text-white/60 hover:text-white">
+                    <div class="flex items-center gap-2">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                      <span>Invoices</span>
+                    </div>
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </div>
+                  <div class="flex items-center gap-2 px-2 py-1 text-white/60 hover:text-white">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Analytics</span>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/5 space-y-1">
+                  <div class="px-2 text-[9px] font-semibold uppercase tracking-wider text-white/40">Workspace</div>
+                  <div class="px-2 py-1 text-white/60">Team</div>
+                  <div class="px-2 py-1 text-white/60">Billing</div>
+                  <div class="px-2 py-1 text-white/60">Integrations</div>
+                  <div class="px-2 py-1 text-white/60">Settings</div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 p-3 sm:p-4 space-y-3 bg-white/[0.03]">
+              <!-- Greeting & Action Pills -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+                <div>
+                  <h3 class="text-xs font-semibold text-white">Welcome back, Sarah</h3>
+                  <p class="text-[10px] text-white/50">All 4 active editorial campaigns on schedule</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-[#38c6ec]/20 text-[#38c6ec] font-medium">+ New Pitch</span>
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Draft</span>
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Distribute</span>
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Report</span>
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Invoice</span>
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/50">+ Customize</span>
+                </div>
+              </div>
+
+              <!-- Two Equal Cards Side by Side -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                
+                <!-- Card 1: Campaign Value & Chart -->
+                <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <div class="w-4 h-4 rounded-full bg-[#10b981]/20 flex items-center justify-center text-[#10b981]">
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </div>
+                      <span class="font-medium text-white/70 text-[10px]">Campaign Value</span>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded bg-[#10b981]/15 text-[#10b981] text-[9px] font-semibold">+12.4K</span>
+                  </div>
+
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-xl font-bold text-white tracking-tight">$58,420</span>
+                    <span class="text-[10px] text-white/40">.00</span>
+                    <span class="text-[9px] text-white/50 ml-2">Last 30 Days</span>
+                  </div>
+
+                  <!-- Hand-crafted SVG area chart with cubic Bézier curve -->
+                  <div class="w-full pt-1">
+                    <svg viewBox="0 0 300 75" class="w-full h-16 overflow-visible" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="cyanChartGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#38c6ec" stop-opacity="0.25"/>
+                          <stop offset="100%" stop-color="#38c6ec" stop-opacity="0.0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,60 C40,55 70,30 110,38 C150,46 180,15 220,24 C260,33 280,8 300,10 L300,75 L0,75 Z" fill="url(#cyanChartGrad)"/>
+                      <path d="M0,60 C40,55 70,30 110,38 C150,46 180,15 220,24 C260,33 280,8 300,10" fill="none" stroke="#38c6ec" stroke-width="1.75" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Card 2: Active Placements -->
+                <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-medium text-white/70 text-[10px]">Active Placements</span>
+                    <div class="flex items-center gap-1 text-white/40">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5 pt-0.5">
+                    <div class="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5">
+                      <div class="flex items-center gap-2">
+                        <span class="font-medium text-white">Forbes</span>
+                        <span class="text-white/40 text-[10px]">$5,040</span>
+                      </div>
+                      <span class="px-1.5 py-0.5 rounded-full bg-[#10b981]/15 text-[#10b981] text-[9px] font-medium flex items-center gap-1">
+                        <span class="w-1 h-1 rounded-full bg-[#10b981]"></span> Live
+                      </span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5">
+                      <div class="flex items-center gap-2">
+                        <span class="font-medium text-white">Vogue</span>
+                        <span class="text-white/40 text-[10px]">$3,800</span>
+                      </div>
+                      <span class="px-1.5 py-0.5 rounded-full bg-[#f59e0b]/15 text-[#f59e0b] text-[9px] font-medium flex items-center gap-1">
+                        <span class="w-1 h-1 rounded-full bg-[#f59e0b]"></span> In Review
+                      </span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5">
+                      <div class="flex items-center gap-2">
+                        <span class="font-medium text-white">TechCrunch</span>
+                        <span class="text-white/40 text-[10px]">$4,080</span>
+                      </div>
+                      <span class="px-1.5 py-0.5 rounded-full bg-white/10 text-white/50 text-[9px] font-medium flex items-center gap-1">
+                        <span class="w-1 h-1 rounded-full bg-white/40"></span> Draft
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Recent Placements Table -->
+              <div class="rounded-lg bg-white/[0.04] border border-white/10 overflow-hidden">
+                <div class="px-3 py-2 border-b border-white/10 flex items-center justify-between">
+                  <span class="font-medium text-white/70 text-[10px]">Recent Placements</span>
+                  <span class="text-[9px] text-[#38c6ec] font-medium">View all 2,125+</span>
+                </div>
+                <div class="divide-y divide-white/5 text-[10px]">
+                  <div class="grid grid-cols-5 px-3 py-1.5 text-white/40 font-medium">
+                    <span>DATE</span>
+                    <span>OUTLET</span>
+                    <span>TYPE</span>
+                    <span>AMOUNT</span>
+                    <span class="text-right">STATUS</span>
+                  </div>
+                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
+                    <span class="text-white/50">Oct 24</span>
+                    <span class="font-medium text-white">Forbes</span>
+                    <span class="text-white/60">Feature</span>
+                    <span class="text-[#10b981] font-medium">+$5,040</span>
+                    <span class="text-right text-[#10b981]">● Live</span>
+                  </div>
+                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
+                    <span class="text-white/50">Oct 22</span>
+                    <span class="font-medium text-white">Bloomberg</span>
+                    <span class="text-white/60">Mention</span>
+                    <span class="text-[#10b981] font-medium">+$2,900</span>
+                    <span class="text-right text-[#10b981]">● Live</span>
+                  </div>
+                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
+                    <span class="text-white/50">Oct 19</span>
+                    <span class="font-medium text-white">Reuters</span>
+                    <span class="text-white/60">Press Release</span>
+                    <span class="text-white font-medium">+$1,738.80</span>
+                    <span class="text-right text-[#f59e0b]">● Pending</span>
+                  </div>
+                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
+                    <span class="text-white/50">Oct 15</span>
+                    <span class="font-medium text-white">Medium</span>
+                    <span class="text-white/60">Article</span>
+                    <span class="text-[#10b981] font-medium">+$20.70</span>
+                    <span class="text-right text-[#10b981]">● Live</span>
+                  </div>
+                </div>
+              </div>
+
+            </main>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 

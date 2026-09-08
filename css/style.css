@@ -1,8 +1,9 @@
 /* ==========================================================================
-   DIGITAL PRs | Quantum² Design System Site-Wide Stylesheet (Light Theme)
+   DIGITAL PRs | Quantum² & Nexora Editorial Stylesheet (Light Theme + Dark Hero)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
 @font-face {
   font-family: 'Figtree';
@@ -13,16 +14,19 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* --- CSS Variables & Quantum² Design Tokens --- */
+/* --- CSS Variables & Design Tokens --- */
 :root {
   /* Fonts */
   --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: 'Figtree', sans-serif;
-  --font-serif: 'Figtree', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-body: 'Figtree', sans-serif;
-  --font-hero: 'Figtree', sans-serif;
+  --font-hero: 'Instrument Serif', Georgia, serif;
 
-  /* Quantum² Light Theme Surfaces */
+  /* Dashboard Shadows */
+  --shadow-dashboard: 0 25px 80px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  /* Light Theme Surfaces for Body & Catalog */
   --bg-page: #ffffff;
   --bg-primary: #ffffff;
   --bg-secondary: #f2f2f2;
@@ -394,8 +398,80 @@ p {
 }
 
 /* ==========================================================================
-   Quantum² Design System — Hero Section Layout & Animation System
+   Nexora Editorial Hero Section Layout & Framer Motion Staggered Entrances
    ========================================================================== */
+
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  max-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #050811;
+  color: #ffffff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* Staggered Entrance Animations */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-y, 16px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-badge {
+  --hero-y: 10px;
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+
+.hero-headline {
+  font-family: var(--font-display) !important;
+  --hero-y: 16px;
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.hero-headline-italic {
+  font-family: var(--font-display) !important;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-subheadline {
+  --hero-y: 16px;
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-cta-row {
+  --hero-y: 16px;
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.hero-dashboard-wrapper {
+  --hero-y: 30px;
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge,
+  .hero-headline,
+  .hero-subheadline,
+  .hero-cta-row,
+  .hero-dashboard-wrapper {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 
 #viewport {
   position: relative;

@@ -27,23 +27,19 @@ files.forEach(f => {
 });
 
 // 2. HTML Sections & Preserved Structure
-console.log('\n--- 2. Required DOM Sections & Quantum² Structure ---');
+console.log('\n--- 2. Required DOM Sections & Nexora Hero Structure ---');
 const html = fs.readFileSync('index.html', 'utf8');
 const sections = [
-  'viewport',
-  'stage',
-  'quantum-nav',
-  'quantum-h1',
-  'quantum-sub',
-  'quantum-cta',
-  'quantum-band',
-  'quantum-card',
-  'card-eyebrow',
-  'card-title',
-  'card-meta-row',
-  'card-tabs',
-  'card-panel',
-  'marquee-wrapper',
+  'hero',
+  'quantumBurger',
+  'quantumDropdown',
+  'hero-badge',
+  'hero-headline',
+  'hero-headline-italic',
+  'hero-subheadline',
+  'hero-cta-row',
+  'hero-play-btn',
+  'hero-dashboard-wrapper',
   'stats-section',
   'how-it-works',
   'goals',
@@ -63,16 +59,17 @@ sections.forEach(sec => {
   assert(html.includes(sec), `Section/Component '${sec}' present in HTML`);
 });
 
-// 3. Digital-PR.ai Copy and Headings Intact
+// 3. Digital-PR.ai Copy and Headings Intact (Nexora Hero + Page Sections)
 console.log('\n--- 3. Digital-PR.ai Headings & Guarantees ---');
 const phrases = [
-  'Stop explaining who you are',
-  'Guaranteed media placements',
-  'The digital PR agency with guaranteed media placements',
-  '2,125 vetted media outlets',
-  'Placement Tracker',
-  'Forbes feature approved',
-  'Bloomberg feature pending editorial review',
+  'The Future of',
+  'getting published',
+  'Now with placements in 2,125+ vetted outlets',
+  'Browse 2,125+ Outlets',
+  'Welcome back, Sarah',
+  'Campaign Value',
+  'Active Placements',
+  'Recent Placements',
   'How We Get You Published',
   'Select Outlet',
   'Approve Angle',
@@ -195,6 +192,40 @@ polishTests.forEach(t => {
   assert(t.test, t.name);
 });
 
+// 7b. Nexora Hero Section Verification (Editorial Serif + Fullscreen Video + Coded Dashboard)
+console.log('\n--- 7b. Nexora Hero Section & Coded Dashboard Specification ---');
+const nexoraTests = [
+  // 1. Layout Shell & Video
+  { test: html.includes('id="hero"') && html.includes('h-screen') && html.includes('overflow-hidden'), name: 'Nexora Hero: 100vh h-screen overflow-hidden layout shell' },
+  { test: html.includes('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_015952_e1deeb12-8fb7-4071-a42a-60779fc64ab6.mp4'), name: 'Nexora Hero: Exact background video URL loaded' },
+  { test: html.includes('autoplay') && html.includes('muted') && html.includes('loop') && html.includes('playsinline'), name: 'Nexora Hero: Video attributes (autoplay, muted, loop, playsinline) configured' },
+  { test: html.includes('from-[#050811]') || html.includes('bg-[#050811]/60'), name: 'Nexora Hero: Dark overlay present for WCAG AA text contrast' },
+
+  // 2. Headline & Instrument Serif Italic Signature
+  { test: html.includes('The Future of') && html.includes('hero-headline-italic') && html.includes('getting published'), name: 'Nexora Hero: Exact headline text "The Future of getting published"' },
+  { test: html.includes('family=Instrument+Serif:ital@0;1') && css.includes('family=Instrument+Serif:ital@0;1'), name: 'Nexora Hero: Instrument Serif (regular + italic) imported via Google Fonts' },
+  { test: css.includes('--font-display:') && css.includes('Instrument Serif'), name: 'Nexora Hero: --font-display token set to Instrument Serif' },
+  { test: css.includes('--shadow-dashboard:'), name: 'Nexora Hero: --shadow-dashboard token defined' },
+  { test: css.includes('.hero-headline-italic') && css.includes('font-style: italic;'), name: 'Nexora Hero: "getting published" rendered with Instrument Serif ITALIC signature effect' },
+
+  // 3. Staggered Animations & Reduced Motion
+  { test: css.includes('.hero-badge') && css.includes('.hero-headline') && css.includes('.hero-subheadline') && css.includes('.hero-cta-row') && css.includes('.hero-dashboard-wrapper'), name: 'Nexora Hero: Staggered entrance animation classes defined' },
+  { test: css.includes('@media (prefers-reduced-motion: reduce)') && css.includes('.hero-dashboard-wrapper'), name: 'Nexora Hero: prefers-reduced-motion override defined' },
+
+  // 4. Frosted Glass Coded Dashboard Internals
+  { test: html.includes('hero-dashboard-wrapper') && html.includes('pointer-events-none') && html.includes('select-none'), name: 'Nexora Hero: Dashboard preview is decorative (pointer-events-none, select-none)' },
+  { test: html.includes('Welcome back, Sarah') && html.includes('+ New Pitch') && html.includes('Distribute') && html.includes('Invoice'), name: 'Nexora Hero: Campaign Command greeting & action pills present' },
+  { test: html.includes('Campaign Value') && html.includes('$58,420') && html.includes('+12.4K'), name: 'Nexora Hero: Campaign Value card with amount $58,420 and +$12.4K stat' },
+  { test: html.includes('cyanChartGrad') && html.includes('<path') && html.includes('C40,55'), name: 'Nexora Hero: Hand-crafted SVG cubic Bézier area chart with cyan gradient (no chart library)' },
+  { test: html.includes('Active Placements') && html.includes('Forbes') && html.includes('TechCrunch'), name: 'Nexora Hero: Active Placements card with status indicators' },
+  { test: html.includes('Recent Placements') && html.includes('Bloomberg') && html.includes('Reuters') && html.includes('Medium'), name: 'Nexora Hero: Recent Placements table present' },
+  { test: html.includes('$5,040') && html.includes('$2,900') && html.includes('$1,738.80') && html.includes('$20.70'), name: 'Nexora Hero: Dashboard displays real current sheet prices (Forbes $5,040, Bloomberg $2,900, Reuters $1,738.80, Medium $20.70)' }
+];
+
+nexoraTests.forEach(t => {
+  assert(t.test, t.name);
+});
+
 // 8. Security Hardening & Audit Verification (20 Checklist Items)
 console.log('\n--- 8. Security Hardening & Audit Verification ---');
 const headersFile = fs.existsSync('_headers') ? fs.readFileSync('_headers', 'utf8') : '';
@@ -275,7 +306,7 @@ const uxTests = [
   { test: js.includes("document.body.style.overflow = shouldOpen ? 'hidden' : ''") && (js.includes("quantumBurger") || js.includes("mobileMenuBtn")) && js.includes("e.key === 'Escape'"), name: 'Item 8: Mobile menu locks body scroll when open, toggles aria-expanded, closes on Escape & link tap' },
 
   // 7. Broken links crawl
-  { test: (html.includes('href="/" class="brand-lockup"') || html.includes('href="/" class="logo-brand"')) && html.includes('href="#publications"') && html.includes('href="#pricing"') && html.includes('href="#faq"'), name: 'Item 7: Internal navigation and logo links mapped to valid targets' },
+  { test: html.includes('href="/"') && html.includes('href="#publications"') && html.includes('href="#pricing"') && html.includes('href="#faq"'), name: 'Item 7: Internal navigation and logo links mapped to valid targets' },
 
   // 6+17. Clickable email, phone & WhatsApp (Official Contact Details)
   { test: html.includes('href="mailto:Infosaqlainseo@gmail.com"') && html.includes('href="tel:+447311127725"') && html.includes('https://wa.me/447311127725'), name: 'Item 6+17: Official email (Infosaqlainseo@gmail.com), phone (+44 7311 127725), and WhatsApp links deployed' },
