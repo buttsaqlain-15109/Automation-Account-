@@ -26,11 +26,10 @@
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
   
-  <!-- Figtree & Instrument Serif Fonts -->
+  <!-- Google Fonts: Inter, Source Serif 4, Cedarville Cursive -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=block" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Figtree:wght@300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- Pre-Paint Entrance State Script -->
   <script>
@@ -43,366 +42,206 @@
 </head>
 <body>
 
-  <!-- Ambient Luxury Background Glows -->
-  <div class="ambient-glow ambient-glow-1"></div>
-  <div class="ambient-glow ambient-glow-2"></div>
-  <div class="ambient-glow ambient-glow-3"></div>
+  <!-- Fixed Top Navbar -->
+  <header class="alwayzz-navbar">
+    <div class="alwayzz-nav-container">
+      <!-- Refined Logo -->
+      <a href="/" class="alwayzz-logo" aria-label="Alwayzz Home">
+        Alwayzz<span class="alwayzz-trademark">®</span>
+      </a>
 
-  <!-- Hero Section: Nexora Editorial Style (100vh Shell with Fullscreen Video & Dashboard Preview) -->
-  <section id="hero" class="relative w-full h-screen min-h-[640px] max-h-screen overflow-hidden flex flex-col bg-[#050811] text-white">
-    <!-- Fullscreen Video Background (WCAG AA Dark Contrast Overlay) -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-      <video class="w-full h-full object-cover" autoplay muted loop playsinline poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_125039_45a71f04-36dd-4620-99d8-7526316d439e.png">
-        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_015952_e1deeb12-8fb7-4071-a42a-60779fc64ab6.mp4" type="video/mp4">
-      </video>
-      <!-- Deep dark navy overlay for WCAG AA text contrast -->
-      <div class="absolute inset-0 bg-[#050811]/60 bg-gradient-to-b from-[#050811]/80 via-[#050811]/45 to-[#050811]/95"></div>
+      <!-- Interactive Menu Button (Black Pill with ChevronUp icon) -->
+      <button id="alwayzzMenuBtn" class="alwayzz-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="alwayzzDrawer">
+        <span id="alwayzzMenuText">Menu</span>
+        <svg class="alwayzz-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
     </div>
+  </header>
 
-    <!-- Floating Apogee Glass Nav -->
-    <header class="relative z-20 w-full pt-4 md:pt-6 px-4 flex justify-center">
-      <nav class="flex items-center justify-between w-full max-w-4xl px-4 py-2.5 rounded-full bg-white/[0.06] backdrop-blur-xl border border-white/10 shadow-lg shadow-black/20">
-        <!-- Brand Lockup -->
-        <a href="/" class="flex items-center gap-2.5 text-white no-underline hover:opacity-90 transition-opacity" aria-label="Digital PRs Home">
-          <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#1ea3c7] to-[#38c6ec] flex items-center justify-center font-bold text-xs text-black shadow-[0_0_12px_rgba(56,198,236,0.4)]">
-            D
-          </div>
-          <span class="font-semibold text-sm tracking-tight text-white font-sans">Digital PRs</span>
-        </a>
-
-        <!-- Center Links (Desktop) -->
-        <div class="hidden md:flex items-center gap-6 text-xs font-medium text-white/70">
-          <a href="#publications" class="hover:text-white transition-colors">Publications</a>
-          <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
-          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
-          <a href="#comparison" class="hover:text-white transition-colors">Why Us</a>
-          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
-        </div>
-
-        <!-- Right Action CTA -->
-        <div class="flex items-center gap-3">
-          <button class="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black hover:bg-[#38c6ec] hover:text-black transition-all duration-200 shadow-sm cursor-pointer" data-open-modal>
-            Book Strategy Call
-          </button>
-          <!-- Mobile Hamburger Button -->
-          <button id="quantumBurger" class="md:hidden flex flex-col justify-center gap-1.5 w-8 h-8 p-1.5 rounded-lg bg-white/10 border border-white/10 text-white cursor-pointer" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="quantumDropdown">
-            <span class="w-4 h-0.5 bg-white rounded-full transition-transform"></span>
-            <span class="w-4 h-0.5 bg-white rounded-full transition-transform"></span>
-          </button>
-        </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="quantumDropdown" class="quantum-dropdown" aria-hidden="true">
-          <a href="#publications">Publications (2,125+)</a>
-          <a href="#how-it-works">How We Publish You</a>
-          <a href="#goals">Strategic Goals</a>
-          <a href="#comparison">Why Choose Us</a>
-          <a href="#roi-calculator">EMV Calculator</a>
-          <a href="#pricing">Guaranteed Pricing</a>
-          <a href="#faq">FAQ</a>
-          <button class="dropdown-cta cursor-pointer" data-open-modal>Book Strategy Call</button>
-        </div>
-      </nav>
-    </header>
-
-    <!-- Hero Content (Centered with Staggered Entrance Animations) -->
-    <div class="relative z-10 flex-1 flex flex-col items-center justify-start pt-6 md:pt-8 px-4 max-w-5xl mx-auto w-full text-center overflow-hidden">
-      
-      <!-- a) Badge (fade up y:10, 0.5s) -->
-      <div class="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#38c6ec]/10 border border-[#38c6ec]/30 text-[#38c6ec] backdrop-blur-md mb-4 sm:mb-6 shadow-[0_0_20px_rgba(56,198,236,0.15)]">
-        <span>Now with placements in 2,125+ vetted outlets ✨</span>
-      </div>
-
-      <!-- b) Headline (fade up y:16, 0.6s, delay 0.1s - Instrument Serif with Italic) -->
-      <h1 class="hero-headline font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] leading-[0.95] tracking-tight text-[#fdfdfd] max-w-3xl mb-3 sm:mb-4">
-        The Future of <span class="hero-headline-italic italic font-normal text-white">getting published</span>
-      </h1>
-
-      <!-- c) Subheadline (fade up y:16, 0.6s, delay 0.2s) -->
-      <p class="hero-subheadline font-sans text-xs sm:text-sm md:text-base text-white/70 max-w-[650px] leading-relaxed mb-5 sm:mb-6">
-        The digital PR agency with guaranteed media placements. Search, filter, and lock in guaranteed direct editorial placements across 2,125+ vetted media outlets with 100% money-back SLAs.
-      </p>
-
-      <!-- d) CTA Row (fade up y:16, 0.6s, delay 0.3s) -->
-      <div class="hero-cta-row flex items-center justify-center gap-3.5 mb-6 sm:mb-8">
-        <a href="#publications" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs md:text-sm font-semibold bg-[#38c6ec] text-black hover:bg-[#7ae0f9] hover:shadow-[0_0_25px_rgba(56,198,236,0.4)] transition-all duration-200">
-          Browse 2,125+ Outlets
-        </a>
-        <a href="#publications" class="hero-play-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md text-white transition-all duration-200 hover:scale-105 shadow-sm" aria-label="Scroll to publications explorer">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="translate-x-0.5 text-white">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-          </svg>
-        </a>
-      </div>
-
-      <!-- e) DASHBOARD PREVIEW (Centerpiece Coded Command Panel) -->
-      <div class="hero-dashboard-wrapper w-full max-w-5xl rounded-2xl bg-white/[0.08] backdrop-blur-2xl border border-white/[0.12] p-2.5 sm:p-3 md:p-4 text-[11px] font-sans text-white/90 pointer-events-none select-none overflow-hidden" style="box-shadow: var(--shadow-dashboard);">
-        <!-- Dashboard Outer Container -->
-        <div class="w-full bg-[#080c16]/80 rounded-xl border border-white/10 overflow-hidden shadow-2xl flex flex-col text-left">
-          
-          <!-- Top Bar -->
-          <div class="h-10 px-3.5 border-b border-white/10 bg-white/[0.03] flex items-center justify-between gap-4">
-            <!-- Left Brand -->
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <div class="w-5 h-5 rounded-md bg-gradient-to-tr from-[#1ea3c7] to-[#38c6ec] flex items-center justify-center font-bold text-[10px] text-black">D</div>
-              <span class="font-semibold text-white text-[11px]">Digital PRs</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </div>
-
-            <!-- Center Search Bar -->
-            <div class="flex-1 max-w-xs hidden sm:flex items-center justify-between px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-white/40 text-[10px]">
-              <div class="flex items-center gap-1.5">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <span>Search outlets, campaigns, invoices...</span>
-              </div>
-              <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] text-white/60">⌘K</kbd>
-            </div>
-
-            <!-- Right Actions -->
-            <div class="flex items-center gap-2.5 flex-shrink-0">
-              <button class="px-2.5 py-1 rounded-md bg-[#38c6ec]/20 border border-[#38c6ec]/40 text-[#38c6ec] text-[10px] font-medium flex items-center gap-1">
-                <span>+ New Campaign</span>
-              </button>
-              <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-white/5 border border-white/10 text-white/70">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-                <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
-              </div>
-              <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 border border-white/20 flex items-center justify-center text-[10px] font-bold text-white">
-                SP
-              </div>
-            </div>
-          </div>
-
-          <!-- Body: Sidebar + Main Content -->
-          <div class="flex w-full min-h-[300px]">
-            
-            <!-- Sidebar (w-36 hidden md:block) -->
-            <aside class="w-36 sm:w-40 border-r border-white/10 bg-white/[0.02] p-3 flex flex-col justify-between hidden md:flex">
-              <div class="space-y-4">
-                <div class="space-y-1">
-                  <div class="flex items-center justify-between px-2 py-1 rounded-md bg-[#38c6ec]/15 text-[#38c6ec] font-medium">
-                    <div class="flex items-center gap-2">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#38c6ec]"></span>
-                      <span>Overview</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center justify-between px-2 py-1 rounded-md text-white/60 hover:text-white">
-                    <div class="flex items-center gap-2">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                      <span>Campaigns</span>
-                    </div>
-                    <span class="px-1.5 py-0.2 rounded-full bg-white/10 text-[9px]">4</span>
-                  </div>
-                  <div class="flex items-center gap-2 px-2 py-1 text-white/60 hover:text-white">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                    <span>Placements</span>
-                  </div>
-                  <div class="flex items-center justify-between px-2 py-1 text-white/60 hover:text-white">
-                    <div class="flex items-center gap-2">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                      <span>Invoices</span>
-                    </div>
-                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                  </div>
-                  <div class="flex items-center gap-2 px-2 py-1 text-white/60 hover:text-white">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                    <span>Analytics</span>
-                  </div>
-                </div>
-
-                <div class="pt-2 border-t border-white/5 space-y-1">
-                  <div class="px-2 text-[9px] font-semibold uppercase tracking-wider text-white/40">Workspace</div>
-                  <div class="px-2 py-1 text-white/60">Team</div>
-                  <div class="px-2 py-1 text-white/60">Billing</div>
-                  <div class="px-2 py-1 text-white/60">Integrations</div>
-                  <div class="px-2 py-1 text-white/60">Settings</div>
-                </div>
-              </div>
-            </aside>
-
-            <!-- Main Content -->
-            <main class="flex-1 p-3 sm:p-4 space-y-3 bg-white/[0.03]">
-              <!-- Greeting & Action Pills -->
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
-                <div>
-                  <h3 class="text-xs font-semibold text-white">Welcome back, Sarah</h3>
-                  <p class="text-[10px] text-white/50">All 4 active editorial campaigns on schedule</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
-                  <span class="px-2 py-0.5 rounded bg-[#38c6ec]/20 text-[#38c6ec] font-medium">+ New Pitch</span>
-                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Draft</span>
-                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Distribute</span>
-                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Report</span>
-                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">Invoice</span>
-                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/50">+ Customize</span>
-                </div>
-              </div>
-
-              <!-- Two Equal Cards Side by Side -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                
-                <!-- Card 1: Campaign Value & Chart -->
-                <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10 space-y-2">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-1.5">
-                      <div class="w-4 h-4 rounded-full bg-[#10b981]/20 flex items-center justify-center text-[#10b981]">
-                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                      </div>
-                      <span class="font-medium text-white/70 text-[10px]">Campaign Value</span>
-                    </div>
-                    <span class="px-1.5 py-0.5 rounded bg-[#10b981]/15 text-[#10b981] text-[9px] font-semibold">+12.4K</span>
-                  </div>
-
-                  <div class="flex items-baseline gap-1">
-                    <span class="text-xl font-bold text-white tracking-tight">$58,420</span>
-                    <span class="text-[10px] text-white/40">.00</span>
-                    <span class="text-[9px] text-white/50 ml-2">Last 30 Days</span>
-                  </div>
-
-                  <!-- Hand-crafted SVG area chart with cubic Bézier curve -->
-                  <div class="w-full pt-1">
-                    <svg viewBox="0 0 300 75" class="w-full h-16 overflow-visible" preserveAspectRatio="none">
-                      <defs>
-                        <linearGradient id="cyanChartGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#38c6ec" stop-opacity="0.25"/>
-                          <stop offset="100%" stop-color="#38c6ec" stop-opacity="0.0"/>
-                        </linearGradient>
-                      </defs>
-                      <path d="M0,60 C40,55 70,30 110,38 C150,46 180,15 220,24 C260,33 280,8 300,10 L300,75 L0,75 Z" fill="url(#cyanChartGrad)"/>
-                      <path d="M0,60 C40,55 70,30 110,38 C150,46 180,15 220,24 C260,33 280,8 300,10" fill="none" stroke="#38c6ec" stroke-width="1.75" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- Card 2: Active Placements -->
-                <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10 space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="font-medium text-white/70 text-[10px]">Active Placements</span>
-                    <div class="flex items-center gap-1 text-white/40">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-                    </div>
-                  </div>
-
-                  <div class="space-y-1.5 pt-0.5">
-                    <div class="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5">
-                      <div class="flex items-center gap-2">
-                        <span class="font-medium text-white">Forbes</span>
-                        <span class="text-white/40 text-[10px]">$5,040</span>
-                      </div>
-                      <span class="px-1.5 py-0.5 rounded-full bg-[#10b981]/15 text-[#10b981] text-[9px] font-medium flex items-center gap-1">
-                        <span class="w-1 h-1 rounded-full bg-[#10b981]"></span> Live
-                      </span>
-                    </div>
-
-                    <div class="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5">
-                      <div class="flex items-center gap-2">
-                        <span class="font-medium text-white">Vogue</span>
-                        <span class="text-white/40 text-[10px]">$3,800</span>
-                      </div>
-                      <span class="px-1.5 py-0.5 rounded-full bg-[#f59e0b]/15 text-[#f59e0b] text-[9px] font-medium flex items-center gap-1">
-                        <span class="w-1 h-1 rounded-full bg-[#f59e0b]"></span> In Review
-                      </span>
-                    </div>
-
-                    <div class="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5">
-                      <div class="flex items-center gap-2">
-                        <span class="font-medium text-white">TechCrunch</span>
-                        <span class="text-white/40 text-[10px]">$4,080</span>
-                      </div>
-                      <span class="px-1.5 py-0.5 rounded-full bg-white/10 text-white/50 text-[9px] font-medium flex items-center gap-1">
-                        <span class="w-1 h-1 rounded-full bg-white/40"></span> Draft
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-
-              <!-- Recent Placements Table -->
-              <div class="rounded-lg bg-white/[0.04] border border-white/10 overflow-hidden">
-                <div class="px-3 py-2 border-b border-white/10 flex items-center justify-between">
-                  <span class="font-medium text-white/70 text-[10px]">Recent Placements</span>
-                  <span class="text-[9px] text-[#38c6ec] font-medium">View all 2,125+</span>
-                </div>
-                <div class="divide-y divide-white/5 text-[10px]">
-                  <div class="grid grid-cols-5 px-3 py-1.5 text-white/40 font-medium">
-                    <span>DATE</span>
-                    <span>OUTLET</span>
-                    <span>TYPE</span>
-                    <span>AMOUNT</span>
-                    <span class="text-right">STATUS</span>
-                  </div>
-                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
-                    <span class="text-white/50">Oct 24</span>
-                    <span class="font-medium text-white">Forbes</span>
-                    <span class="text-white/60">Feature</span>
-                    <span class="text-[#10b981] font-medium">+$5,040</span>
-                    <span class="text-right text-[#10b981]">● Live</span>
-                  </div>
-                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
-                    <span class="text-white/50">Oct 22</span>
-                    <span class="font-medium text-white">Bloomberg</span>
-                    <span class="text-white/60">Mention</span>
-                    <span class="text-[#10b981] font-medium">+$2,900</span>
-                    <span class="text-right text-[#10b981]">● Live</span>
-                  </div>
-                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
-                    <span class="text-white/50">Oct 19</span>
-                    <span class="font-medium text-white">Reuters</span>
-                    <span class="text-white/60">Press Release</span>
-                    <span class="text-white font-medium">+$1,738.80</span>
-                    <span class="text-right text-[#f59e0b]">● Pending</span>
-                  </div>
-                  <div class="grid grid-cols-5 px-3 py-1.5 items-center text-white/80">
-                    <span class="text-white/50">Oct 15</span>
-                    <span class="font-medium text-white">Medium</span>
-                    <span class="text-white/60">Article</span>
-                    <span class="text-[#10b981] font-medium">+$20.70</span>
-                    <span class="text-right text-[#10b981]">● Live</span>
-                  </div>
-                </div>
-              </div>
-
-            </main>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- Infinite Masthead Marquee -->
-  <div class="marquee-wrapper">
-    <div class="marquee-track">
-      <div class="marquee-item">FORBES <span class="dot"></span></div>
-      <div class="marquee-item">BUSINESS INSIDER <span class="dot"></span></div>
-      <div class="marquee-item">BLOOMBERG <span class="dot"></span></div>
-      <div class="marquee-item">VOGUE <span class="dot"></span></div>
-      <div class="marquee-item">TECHCRUNCH <span class="dot"></span></div>
-      <div class="marquee-item">VANITY FAIR <span class="dot"></span></div>
-      <div class="marquee-item">REUTERS <span class="dot"></span></div>
-      <div class="marquee-item">ASSOCIATED PRESS <span class="dot"></span></div>
-      <div class="marquee-item">ENTREPRENEUR <span class="dot"></span></div>
-      <div class="marquee-item">YAHOO FINANCE <span class="dot"></span></div>
-      <div class="marquee-item">INC. MAGAZINE <span class="dot"></span></div>
-      <div class="marquee-item">WALL STREET JOURNAL <span class="dot"></span></div>
-      <!-- Duplicate for infinite seamless scroll -->
-      <div class="marquee-item">FORBES <span class="dot"></span></div>
-      <div class="marquee-item">BUSINESS INSIDER <span class="dot"></span></div>
-      <div class="marquee-item">BLOOMBERG <span class="dot"></span></div>
-      <div class="marquee-item">VOGUE <span class="dot"></span></div>
-      <div class="marquee-item">TECHCRUNCH <span class="dot"></span></div>
-      <div class="marquee-item">VANITY FAIR <span class="dot"></span></div>
-      <div class="marquee-item">REUTERS <span class="dot"></span></div>
-      <div class="marquee-item">ASSOCIATED PRESS <span class="dot"></span></div>
-      <div class="marquee-item">ENTREPRENEUR <span class="dot"></span></div>
-      <div class="marquee-item">YAHOO FINANCE <span class="dot"></span></div>
-      <div class="marquee-item">INC. MAGAZINE <span class="dot"></span></div>
-      <div class="marquee-item">WALL STREET JOURNAL <span class="dot"></span></div>
+  <!-- Full-Screen Menu Drawer Overlay -->
+  <div id="alwayzzDrawer" class="alwayzz-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full-Screen Navigation Menu">
+    <div style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: flex-end;"></div>
+    <nav class="alwayzz-drawer-nav">
+      <a href="#publications" class="alwayzz-drawer-link">Projects</a>
+      <a href="#pricing" class="alwayzz-drawer-link">Plans</a>
+      <a href="#how-it-works" class="alwayzz-drawer-link">Team</a>
+      <a href="#faq" class="alwayzz-drawer-link">FAQs</a>
+      <a href="#consultationModal" class="alwayzz-drawer-link" data-open-modal>Get in Touch</a>
+    </nav>
+    <div class="alwayzz-drawer-footer">
+      <p>© 2026 Alwayzz Agency. All rights reserved.</p>
     </div>
   </div>
+
+  <!-- Hero Section: Alwayzz Creative Agency Editorial Style -->
+  <section id="hero" class="alwayzz-hero-section">
+    <!-- Decorative Animated Curved Lines -->
+    <div class="alwayzz-lines-wrapper" aria-hidden="true">
+      <!-- Desktop Left (20 Lines, 60px to 250px) -->
+      <div class="alwayzz-lines-left">
+        <div class="alwayzz-line-left" style="width: 60px; animation-delay: 0s;"></div>
+        <div class="alwayzz-line-left" style="width: 70px; animation-delay: 0.25s;"></div>
+        <div class="alwayzz-line-left" style="width: 80px; animation-delay: 0.5s;"></div>
+        <div class="alwayzz-line-left" style="width: 90px; animation-delay: 0.75s;"></div>
+        <div class="alwayzz-line-left" style="width: 100px; animation-delay: 1s;"></div>
+        <div class="alwayzz-line-left" style="width: 110px; animation-delay: 1.25s;"></div>
+        <div class="alwayzz-line-left" style="width: 120px; animation-delay: 1.5s;"></div>
+        <div class="alwayzz-line-left" style="width: 130px; animation-delay: 1.75s;"></div>
+        <div class="alwayzz-line-left" style="width: 140px; animation-delay: 2s;"></div>
+        <div class="alwayzz-line-left" style="width: 150px; animation-delay: 2.25s;"></div>
+        <div class="alwayzz-line-left" style="width: 160px; animation-delay: 2.5s;"></div>
+        <div class="alwayzz-line-left" style="width: 170px; animation-delay: 2.75s;"></div>
+        <div class="alwayzz-line-left" style="width: 180px; animation-delay: 3s;"></div>
+        <div class="alwayzz-line-left" style="width: 190px; animation-delay: 3.25s;"></div>
+        <div class="alwayzz-line-left" style="width: 200px; animation-delay: 3.5s;"></div>
+        <div class="alwayzz-line-left" style="width: 210px; animation-delay: 3.75s;"></div>
+        <div class="alwayzz-line-left" style="width: 220px; animation-delay: 4s;"></div>
+        <div class="alwayzz-line-left" style="width: 230px; animation-delay: 4.25s;"></div>
+        <div class="alwayzz-line-left" style="width: 240px; animation-delay: 4.5s;"></div>
+        <div class="alwayzz-line-left" style="width: 250px; animation-delay: 4.75s;"></div>
+      </div>
+      <!-- Desktop Right (20 Lines, 60px to 250px) -->
+      <div class="alwayzz-lines-right">
+        <div class="alwayzz-line-right" style="width: 60px; animation-delay: 0s;"></div>
+        <div class="alwayzz-line-right" style="width: 70px; animation-delay: 0.25s;"></div>
+        <div class="alwayzz-line-right" style="width: 80px; animation-delay: 0.5s;"></div>
+        <div class="alwayzz-line-right" style="width: 90px; animation-delay: 0.75s;"></div>
+        <div class="alwayzz-line-right" style="width: 100px; animation-delay: 1s;"></div>
+        <div class="alwayzz-line-right" style="width: 110px; animation-delay: 1.25s;"></div>
+        <div class="alwayzz-line-right" style="width: 120px; animation-delay: 1.5s;"></div>
+        <div class="alwayzz-line-right" style="width: 130px; animation-delay: 1.75s;"></div>
+        <div class="alwayzz-line-right" style="width: 140px; animation-delay: 2s;"></div>
+        <div class="alwayzz-line-right" style="width: 150px; animation-delay: 2.25s;"></div>
+        <div class="alwayzz-line-right" style="width: 160px; animation-delay: 2.5s;"></div>
+        <div class="alwayzz-line-right" style="width: 170px; animation-delay: 2.75s;"></div>
+        <div class="alwayzz-line-right" style="width: 180px; animation-delay: 3s;"></div>
+        <div class="alwayzz-line-right" style="width: 190px; animation-delay: 3.25s;"></div>
+        <div class="alwayzz-line-right" style="width: 200px; animation-delay: 3.5s;"></div>
+        <div class="alwayzz-line-right" style="width: 210px; animation-delay: 3.75s;"></div>
+        <div class="alwayzz-line-right" style="width: 220px; animation-delay: 4s;"></div>
+        <div class="alwayzz-line-right" style="width: 230px; animation-delay: 4.25s;"></div>
+        <div class="alwayzz-line-right" style="width: 240px; animation-delay: 4.5s;"></div>
+        <div class="alwayzz-line-right" style="width: 250px; animation-delay: 4.75s;"></div>
+      </div>
+      <!-- Mobile Top (<810px) -->
+      <div class="alwayzz-lines-top-mobile">
+        <div class="alwayzz-line-top" style="width: 120px; height: 40px; animation-delay: 0s;"></div>
+        <div class="alwayzz-line-top" style="width: 150px; height: 55px; animation-delay: 0.25s;"></div>
+        <div class="alwayzz-line-top" style="width: 180px; height: 70px; animation-delay: 0.5s;"></div>
+        <div class="alwayzz-line-top" style="width: 210px; height: 85px; animation-delay: 0.75s;"></div>
+        <div class="alwayzz-line-top" style="width: 240px; height: 100px; animation-delay: 1s;"></div>
+        <div class="alwayzz-line-top" style="width: 270px; height: 115px; animation-delay: 1.25s;"></div>
+        <div class="alwayzz-line-top" style="width: 300px; height: 130px; animation-delay: 1.5s;"></div>
+        <div class="alwayzz-line-top" style="width: 330px; height: 145px; animation-delay: 1.75s;"></div>
+        <div class="alwayzz-line-top" style="width: 360px; height: 160px; animation-delay: 2s;"></div>
+        <div class="alwayzz-line-top" style="width: 390px; height: 175px; animation-delay: 2.25s;"></div>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="alwayzz-hero-content">
+      <!-- Ticker (Continuous Marquee with 4x Seamless Duplication) -->
+      <div class="alwayzz-ticker-container" aria-label="Creative Capabilities">
+        <div class="alwayzz-ticker-track">
+          <div class="alwayzz-ticker-group">
+            <span class="alwayzz-ticker-pill">Brand Identity</span>
+            <span class="alwayzz-ticker-pill">App Development</span>
+            <span class="alwayzz-ticker-pill">Visual Design</span>
+            <span class="alwayzz-ticker-pill">Creative Video</span>
+            <span class="alwayzz-ticker-pill">Iconography</span>
+          </div>
+          <div class="alwayzz-ticker-group" aria-hidden="true">
+            <span class="alwayzz-ticker-pill">Brand Identity</span>
+            <span class="alwayzz-ticker-pill">App Development</span>
+            <span class="alwayzz-ticker-pill">Visual Design</span>
+            <span class="alwayzz-ticker-pill">Creative Video</span>
+            <span class="alwayzz-ticker-pill">Iconography</span>
+          </div>
+          <div class="alwayzz-ticker-group" aria-hidden="true">
+            <span class="alwayzz-ticker-pill">Brand Identity</span>
+            <span class="alwayzz-ticker-pill">App Development</span>
+            <span class="alwayzz-ticker-pill">Visual Design</span>
+            <span class="alwayzz-ticker-pill">Creative Video</span>
+            <span class="alwayzz-ticker-pill">Iconography</span>
+          </div>
+          <div class="alwayzz-ticker-group" aria-hidden="true">
+            <span class="alwayzz-ticker-pill">Brand Identity</span>
+            <span class="alwayzz-ticker-pill">App Development</span>
+            <span class="alwayzz-ticker-pill">Visual Design</span>
+            <span class="alwayzz-ticker-pill">Creative Video</span>
+            <span class="alwayzz-ticker-pill">Iconography</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Title (Exact Copy with Serif Italic 'alwayzz') -->
+      <h1 class="alwayzz-title">
+        Premium creative <span class="alwayzz-title-serif">alwayzz</span><span class="alwayzz-title-trademark">®</span> on demand.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="alwayzz-subtitle">
+        A flexible design partnership for founders, brands, and agencies who want top craft delivered on their timeline.
+      </p>
+
+      <!-- Dual CTA Row -->
+      <div class="alwayzz-cta-row">
+        <a href="#pricing" class="alwayzz-btn-primary">
+          View Plans
+        </a>
+        <button class="alwayzz-btn-chat" data-open-modal aria-label="Book a 15-minute strategy call">
+          <img src="https://framerusercontent.com/images/hfneFL6CHBi5BnNvCeOaqU9HqE4.png" alt="Strategy Advisor" class="alwayzz-avatar-img" width="40" height="40" loading="eager">
+          <div class="alwayzz-chat-text-stack">
+            <span class="alwayzz-chat-primary-text">Chat for 15 minutes</span>
+            <span class="alwayzz-chat-secondary-text">
+              <span class="alwayzz-green-dot" aria-hidden="true"></span>
+              Pick a slot
+            </span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Progressive Blur -->
+    <div class="alwayzz-bottom-blur" aria-hidden="true"></div>
+  </section>
+
+  <!-- Trusted By Section -->
+  <section class="alwayzz-trusted-section" aria-label="Trusted by Global Brands">
+    <div class="alwayzz-trusted-label">
+      Partnered with top-tier companies globally
+    </div>
+    <div class="alwayzz-trusted-marquee-wrap">
+      <div class="alwayzz-trusted-track">
+        <div class="alwayzz-trusted-group">
+          <span class="alwayzz-brand-item alwayzz-brand-airbnb">Airbnb</span>
+          <span class="alwayzz-brand-item alwayzz-brand-shopify">Shopify</span>
+          <span class="alwayzz-brand-item alwayzz-brand-notion">Notion</span>
+          <span class="alwayzz-brand-item alwayzz-brand-linear">Linear</span>
+          <span class="alwayzz-brand-item alwayzz-brand-webflow">Webflow</span>
+          <span class="alwayzz-brand-item alwayzz-brand-figma">Figma</span>
+          <span class="alwayzz-brand-item alwayzz-brand-slack">Slack</span>
+          <span class="alwayzz-brand-item alwayzz-brand-stripe">Stripe</span>
+          <span class="alwayzz-brand-item alwayzz-brand-vercel">Vercel</span>
+          <span class="alwayzz-brand-item alwayzz-brand-framer">Framer</span>
+        </div>
+        <div class="alwayzz-trusted-group" aria-hidden="true">
+          <span class="alwayzz-brand-item alwayzz-brand-airbnb">Airbnb</span>
+          <span class="alwayzz-brand-item alwayzz-brand-shopify">Shopify</span>
+          <span class="alwayzz-brand-item alwayzz-brand-notion">Notion</span>
+          <span class="alwayzz-brand-item alwayzz-brand-linear">Linear</span>
+          <span class="alwayzz-brand-item alwayzz-brand-webflow">Webflow</span>
+          <span class="alwayzz-brand-item alwayzz-brand-figma">Figma</span>
+          <span class="alwayzz-brand-item alwayzz-brand-slack">Slack</span>
+          <span class="alwayzz-brand-item alwayzz-brand-stripe">Stripe</span>
+          <span class="alwayzz-brand-item alwayzz-brand-vercel">Vercel</span>
+          <span class="alwayzz-brand-item alwayzz-brand-framer">Framer</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Stats Counter Section -->
   <section class="stats-section quantum-reveal">

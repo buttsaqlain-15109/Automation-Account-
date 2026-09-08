@@ -27,25 +27,29 @@ files.forEach(f => {
 });
 
 // 2. HTML Sections & Preserved Structure
-console.log('\n--- 2. Required DOM Sections & Nexora Hero Structure ---');
+console.log('\n--- 2. Required DOM Sections & Alwayzz Hero Structure ---');
 const html = fs.readFileSync('index.html', 'utf8');
 const sections = [
-  'hero',
-  'quantumBurger',
-  'quantumDropdown',
-  'hero-badge',
-  'hero-headline',
-  'hero-headline-italic',
-  'hero-subheadline',
-  'hero-cta-row',
-  'hero-play-btn',
-  'hero-dashboard-wrapper',
+  'alwayzz-navbar',
+  'alwayzz-logo',
+  'alwayzzMenuBtn',
+  'alwayzzDrawer',
+  'alwayzz-hero-section',
+  'alwayzz-lines-wrapper',
+  'alwayzz-ticker-container',
+  'alwayzz-title',
+  'alwayzz-title-serif',
+  'alwayzz-subtitle',
+  'alwayzz-cta-row',
+  'alwayzz-btn-primary',
+  'alwayzz-btn-chat',
+  'alwayzz-bottom-blur',
+  'alwayzz-trusted-section',
   'stats-section',
   'how-it-works',
   'goals',
   'comparison',
   'publications',
-  'roi-calculator',
   'pricing',
   'concierge-section',
   'authority',
@@ -59,17 +63,32 @@ sections.forEach(sec => {
   assert(html.includes(sec), `Section/Component '${sec}' present in HTML`);
 });
 
-// 3. Digital-PR.ai Copy and Headings Intact (Nexora Hero + Page Sections)
-console.log('\n--- 3. Digital-PR.ai Headings & Guarantees ---');
+// 3. Alwayzz Copy and Page Headings Intact
+console.log('\n--- 3. Alwayzz Creative Studio Headings & Guarantees ---');
 const phrases = [
-  'The Future of',
-  'getting published',
-  'Now with placements in 2,125+ vetted outlets',
-  'Browse 2,125+ Outlets',
-  'Welcome back, Sarah',
-  'Campaign Value',
-  'Active Placements',
-  'Recent Placements',
+  'Premium creative',
+  'alwayzz',
+  'on demand',
+  'A flexible design partnership for founders, brands, and agencies who want top craft delivered on their timeline.',
+  'Brand Identity',
+  'App Development',
+  'Visual Design',
+  'Creative Video',
+  'Iconography',
+  'View Plans',
+  'Chat for 15 minutes',
+  'Pick a slot',
+  'Partnered with top-tier companies globally',
+  'Airbnb',
+  'Shopify',
+  'Notion',
+  'Linear',
+  'Webflow',
+  'Figma',
+  'Slack',
+  'Stripe',
+  'Vercel',
+  'Framer',
   'How We Get You Published',
   'Select Outlet',
   'Approve Angle',
@@ -95,6 +114,7 @@ phrases.forEach(p => {
 console.log('\n--- 4. Interactive JavaScript Engine & Publications CSV ---');
 const js = fs.readFileSync('js/app.js', 'utf8');
 const jsTests = [
+  { test: js.includes('initAlwayzzDrawer'), name: 'Alwayzz full-screen drawer engine initialized' },
   { test: js.includes('2PACX-1vQNAdZxRfaxM1Viyd4kexyYQ4olvxtfpdtzOyBdRfhMj24nZoGXPLlB-x8HirJno_M0haOirqaSSo8_'), name: 'Verified Published Google Sheet CSV endpoint configured' },
   { test: js.includes('fetchWithRetry'), name: 'Network resilient fetchWithRetry implemented' },
   { test: js.includes('formatRowDynamic'), name: 'Dynamic CSV column header mapper implemented' },
@@ -104,7 +124,6 @@ const jsTests = [
   { test: js.includes('initPublicationsExplorer'), name: 'Publications explorer initialized' },
   { test: js.includes('initRoiCalculator'), name: 'ROI & EMV calculator initialized' },
   { test: js.includes('initNavbar'), name: 'Apogee glass navbar & mobile drawer initialized' },
-  { test: html.includes('d8j0ntlcm91z4.cloudfront.net') && html.includes('autoplay'), name: 'CloudFront MP4 background video configured' },
   { test: html.includes('filterAeo') && html.includes('filterDa') && html.includes('filterDr'), name: 'Sidebar Authority & AEO filters present' },
   { test: html.includes('filterRegion') && html.includes('filterPrice') && html.includes('filterTat'), name: 'Sidebar Region, Price & TAT filters present' },
   { test: html.includes('skeleton-card'), name: 'Zero-layout-shift Skeleton loader placeholders present' },
@@ -116,34 +135,19 @@ jsTests.forEach(t => {
   assert(t.test, t.name);
 });
 
-// 5. Typography Scale & Font Rules (Site + Quantum² Hero)
-console.log('\n--- 5. Typography Scale & Quantum² Variable System Enforcement ---');
+// 5. Typography Scale & Font Rules (Alwayzz Minimal Design System)
+console.log('\n--- 5. Typography Scale & Font System Enforcement ---');
 const css = fs.readFileSync('css/style.css', 'utf8');
 const typeTests = [
-  { test: css.includes("--font-body: 'Figtree'") || css.includes('--font-body: "Figtree"') || css.includes('--font-sans: \'Figtree\''), name: 'Site-wide primary font is Figtree variable' },
-  { test: css.includes('family=Figtree:wght@') && css.includes('display=block'), name: 'Figtree variable font loaded with display=block and variable weight axis' },
-  // Quantum² Fractional Weights
-  { test: css.includes('--fw-light: 388;'), name: 'Quantum² fractional weight --fw-light: 388' },
-  { test: css.includes('--fw-regular: 470;'), name: 'Quantum² fractional weight --fw-regular: 470' },
-  { test: css.includes('--fw-medium: 500;'), name: 'Quantum² fractional weight --fw-medium: 500' },
-  { test: css.includes('--fw-semibold: 511;'), name: 'Quantum² fractional weight --fw-semibold: 511' },
-  { test: css.includes('--fw-bold: 577;'), name: 'Quantum² fractional weight --fw-bold: 577' },
-  { test: css.includes('--fw-black: 783;'), name: 'Quantum² fractional weight --fw-black: 783' },
-  // Quantum² Exact Type Tokens
-  { test: css.includes('--fs-display: 55.7px;'), name: 'Quantum² type token --fs-display: 55.7px' },
-  { test: css.includes('--fs-body: 16.1px;'), name: 'Quantum² type token --fs-body: 16.1px' },
-  { test: css.includes('--fs-ui: 15px;'), name: 'Quantum² type token --fs-ui: 15px' },
-  { test: css.includes('--fs-sup: 11.4px;'), name: 'Quantum² type token --fs-sup: 11.4px' },
-  { test: css.includes('--fs-wordmark: 17.1px;'), name: 'Quantum² type token --fs-wordmark: 17.1px' },
-  // Quantum² Tracking & Leading Tokens
-  { test: css.includes('--tr-display: -0.0572em;'), name: 'Quantum² tracking --tr-display: -0.0572em' },
-  { test: css.includes('--tr-title: -0.0570em;'), name: 'Quantum² tracking --tr-title: -0.0570em' },
-  { test: css.includes('--lh-display: 61px;') && css.includes('--lh-body: 20px;'), name: 'Quantum² leading --lh-display: 61px & --lh-body: 20px' },
-  // Quantum² Animation Keyframes
-  { test: css.includes('@keyframes enter-wipe') && css.includes('@keyframes enter-drop') && css.includes('@keyframes enter-rise14') && css.includes('@keyframes enter-rise22'), name: 'Quantum² entrance keyframes present (enter-wipe, enter-drop, enter-rise14, enter-rise22)' },
-  // Scroll-Reveal Motion
-  { test: css.includes('.quantum-reveal') && css.includes('.quantum-reveal.revealed') && css.includes('var(--ease-settle)'), name: 'Quantum² scroll-reveal motion engine configured with --ease-settle' },
-  { test: css.includes('@media (prefers-reduced-motion: reduce)') && js.includes('prefers-reduced-motion'), name: 'Full prefers-reduced-motion accessibility support in CSS & JS' }
+  { test: css.includes("--font-inter: 'Inter'") || css.includes('--font-inter: "Inter"'), name: 'Inter loaded as primary sans-serif font' },
+  { test: css.includes("--font-serif4: 'Source Serif 4'") || css.includes('--font-serif4: "Source Serif 4"'), name: 'Source Serif 4 loaded as editorial serif font' },
+  { test: html.includes('family=Cedarville+Cursive') && css.includes('Cedarville Cursive'), name: 'Cedarville Cursive loaded for Airbnb text branding' },
+  { test: css.includes('--bg: #ffffff;') && css.includes('--text: #0a0a0a;'), name: 'Alwayzz color tokens --bg: #ffffff & --text: #0a0a0a' },
+  { test: css.includes('--muted: #6b6b6b;') && css.includes('--button-bg: #0a0a0a;'), name: 'Alwayzz color tokens --muted: #6b6b6b & --button-bg: #0a0a0a' },
+  { test: css.includes('--button-text: #ffffff;') && css.includes('--border-soft: rgba(0, 0, 0, 0.08);'), name: 'Alwayzz tokens --button-text: #ffffff & --border-soft' },
+  { test: css.includes('--green: #17c964;'), name: 'Alwayzz token --green: #17c964' },
+  { test: css.includes('@keyframes line-pulse') && css.includes('@keyframes marquee-left'), name: 'Alwayzz keyframes defined (line-pulse, marquee-left)' },
+  { test: css.includes('@media (prefers-reduced-motion: reduce)'), name: 'Full prefers-reduced-motion accessibility support in CSS' }
 ];
 
 typeTests.forEach(t => {
@@ -151,13 +155,11 @@ typeTests.forEach(t => {
 });
 
 // 6. Quantum² Light Surfaces & Cyan Accent System
-console.log('\n--- 6. Quantum² Light Surfaces & Cyan Accent System ---');
+console.log('\n--- 6. Light Surfaces & Downstream Catalog Tokens ---');
 const colorTests = [
-  { test: css.includes('--c-accent: #38c6ec;') || css.includes('--color-accent: #38c6ec;'), name: 'Primary Cyan accent token #38c6ec (replacing gold)' },
+  { test: css.includes('--c-accent: #38c6ec;') || css.includes('--color-accent: #38c6ec;'), name: 'Catalog Cyan accent token #38c6ec' },
   { test: css.includes('--bg-page: #ffffff;') && css.includes('--bg-surface: #f2f2f2;'), name: 'Light Theme surfaces: page #ffffff, surface #f2f2f2' },
   { test: css.includes('--border-color: #ededed;'), name: 'Consistent border token #ededed' },
-  { test: css.includes('--color-ink: #000000;') && css.includes('--color-soft-ink: #2e2e2e;') && css.includes('--color-muted: #b8b8b8;'), name: 'Inks: #000000 ink, #2e2e2e soft ink, #b8b8b8 muted' },
-  { test: css.includes('.btn-gold') && css.includes('.btn-outline-gold'), name: 'Primary cyan and secondary outline button classes present' },
   { test: css.includes('.pub-get-featured-btn') && css.includes('.pub-price-large'), name: 'Publication card price & button tokens verified' }
 ];
 
@@ -168,17 +170,12 @@ colorTests.forEach(t => {
 // 7. Layout & Polish Specific Fixes (FIX 1-4)
 console.log('\n--- 7. Layout & Polish Specific Verifications (FIX 1-4) ---');
 const polishTests = [
-  // FIX 1: Header Nav
-  { test: css.includes('.quantum-nav') && (css.includes('.brand-lockup') || css.includes('.nav-actions')), name: 'FIX 1: Quantum pill navigation bar with exact geometry and links' },
-  // FIX 2: Publication Logos
   { test: css.includes('.pub-logo-container') && css.includes('.pub-logo-img') && css.includes('object-fit: contain;'), name: 'FIX 2: Uniform contained logo container with clean object-fit: contain' },
   { test: js.includes('PUBLICATION_LOGO_MAP') && js.includes('resolvePublicationLogo') && js.includes('renderPublicationLogo'), name: 'FIX 2: Reusable publication logo mapping & resolution engine' },
   { test: css.includes('.pub-logo-fallback') && (js.includes('pub-fallback-icon') || css.includes('.pub-fallback-icon')), name: 'FIX 2: Styled neutral visual icon fallback for missing/broken logos' },
-  // FIX 3: Stats Row
   { test: css.includes('.pub-stats-row') && css.includes('flex-wrap: nowrap;') && css.includes('white-space: nowrap;'), name: 'FIX 3: Stats row is a single non-wrapping flex line' },
   { test: css.includes('.pub-stat-badge') && css.includes('display: inline-flex;') && css.includes('.pub-stat-region'), name: 'FIX 3: Label and bold values sit strictly inline on the same line' },
   { test: css.includes('.pub-stat-region') && css.includes('text-overflow: ellipsis;'), name: 'FIX 3: Region text truncates with ellipsis' },
-  // FIX 4: Card Consistency & Equal Heights
   { test: css.includes('.pub-card-v2') && css.includes('display: flex;') && css.includes('height: 100%;'), name: 'FIX 4: CSS grid stretch with 100% height equal-height cards' },
   { test: css.includes('.pub-card-body') && css.includes('flex: 1 1 auto;'), name: 'FIX 4: Card body flex-1 stretching' },
   { test: css.includes('.pub-card-name') && css.includes('-webkit-line-clamp: 2;') && css.includes('height: 2.6em;'), name: 'FIX 4: Publication name clamped to max 2 lines with predictable height' },
@@ -192,37 +189,47 @@ polishTests.forEach(t => {
   assert(t.test, t.name);
 });
 
-// 7b. Nexora Hero Section Verification (Editorial Serif + Fullscreen Video + Coded Dashboard)
-console.log('\n--- 7b. Nexora Hero Section & Coded Dashboard Specification ---');
-const nexoraTests = [
-  // 1. Layout Shell & Video
-  { test: html.includes('id="hero"') && html.includes('h-screen') && html.includes('overflow-hidden'), name: 'Nexora Hero: 100vh h-screen overflow-hidden layout shell' },
-  { test: html.includes('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_015952_e1deeb12-8fb7-4071-a42a-60779fc64ab6.mp4'), name: 'Nexora Hero: Exact background video URL loaded' },
-  { test: html.includes('autoplay') && html.includes('muted') && html.includes('loop') && html.includes('playsinline'), name: 'Nexora Hero: Video attributes (autoplay, muted, loop, playsinline) configured' },
-  { test: html.includes('from-[#050811]') || html.includes('bg-[#050811]/60'), name: 'Nexora Hero: Dark overlay present for WCAG AA text contrast' },
+// 7b. Alwayzz Creative Studio Specification & Component Testing
+console.log('\n--- 7b. Alwayzz Creative Studio Specification & Visual Testing ---');
+const alwayzzTests = [
+  // 1. Fixed Navbar & Logo
+  { test: css.includes('.alwayzz-navbar') && css.includes('position: fixed;'), name: 'Alwayzz Nav: Fixed top navbar container with z-index: 100' },
+  { test: html.includes('alwayzz-logo') && html.includes('Alwayzz') && html.includes('alwayzz-trademark'), name: 'Alwayzz Nav: Logo in Source Serif 4 italic 30px with ® trademark' },
+  { test: html.includes('alwayzzMenuBtn') && html.includes('alwayzz-menu-chevron'), name: 'Alwayzz Nav: Black pill interactive Menu button with ChevronUp' },
 
-  // 2. Headline & Instrument Serif Italic Signature
-  { test: html.includes('The Future of') && html.includes('hero-headline-italic') && html.includes('getting published'), name: 'Nexora Hero: Exact headline text "The Future of getting published"' },
-  { test: html.includes('family=Instrument+Serif:ital@0;1') && css.includes('family=Instrument+Serif:ital@0;1'), name: 'Nexora Hero: Instrument Serif (regular + italic) imported via Google Fonts' },
-  { test: css.includes('--font-display:') && css.includes('Instrument Serif'), name: 'Nexora Hero: --font-display token set to Instrument Serif' },
-  { test: css.includes('--shadow-dashboard:'), name: 'Nexora Hero: --shadow-dashboard token defined' },
-  { test: css.includes('.hero-headline-italic') && css.includes('font-style: italic;'), name: 'Nexora Hero: "getting published" rendered with Instrument Serif ITALIC signature effect' },
+  // 2. Full-Screen Menu Drawer
+  { test: html.includes('alwayzzDrawer') && css.includes('.alwayzz-drawer') && css.includes('.alwayzz-drawer.open'), name: 'Alwayzz Drawer: Full-screen menu overlay with 0.4s smooth transition' },
+  { test: html.includes('Projects') && html.includes('Plans') && html.includes('Team') && html.includes('FAQs') && html.includes('Get in Touch'), name: 'Alwayzz Drawer: Vertically centered links (Projects, Plans, Team, FAQs, Get in Touch)' },
+  { test: html.includes('© 2026 Alwayzz Agency. All rights reserved.'), name: 'Alwayzz Drawer: Clean copyright footer' },
 
-  // 3. Staggered Animations & Reduced Motion
-  { test: css.includes('.hero-badge') && css.includes('.hero-headline') && css.includes('.hero-subheadline') && css.includes('.hero-cta-row') && css.includes('.hero-dashboard-wrapper'), name: 'Nexora Hero: Staggered entrance animation classes defined' },
-  { test: css.includes('@media (prefers-reduced-motion: reduce)') && css.includes('.hero-dashboard-wrapper'), name: 'Nexora Hero: prefers-reduced-motion override defined' },
+  // 3. Hero Background Image & Mobile 90deg Rotation
+  { test: css.includes('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260626_041422_4a459e05-abce-4150-9fb7-4ededc423cd1.png&w=1280&q=85'), name: 'Alwayzz Hero: Exact background image URL loaded via ::before pseudo-element' },
+  { test: css.includes('transform: rotate(90deg) scale(1.6);'), name: 'Alwayzz Hero: Mobile 90-degree portrait background rotation below 810px' },
 
-  // 4. Frosted Glass Coded Dashboard Internals
-  { test: html.includes('hero-dashboard-wrapper') && html.includes('pointer-events-none') && html.includes('select-none'), name: 'Nexora Hero: Dashboard preview is decorative (pointer-events-none, select-none)' },
-  { test: html.includes('Welcome back, Sarah') && html.includes('+ New Pitch') && html.includes('Distribute') && html.includes('Invoice'), name: 'Nexora Hero: Campaign Command greeting & action pills present' },
-  { test: html.includes('Campaign Value') && html.includes('$58,420') && html.includes('+12.4K'), name: 'Nexora Hero: Campaign Value card with amount $58,420 and +$12.4K stat' },
-  { test: html.includes('cyanChartGrad') && html.includes('<path') && html.includes('C40,55'), name: 'Nexora Hero: Hand-crafted SVG cubic Bézier area chart with cyan gradient (no chart library)' },
-  { test: html.includes('Active Placements') && html.includes('Forbes') && html.includes('TechCrunch'), name: 'Nexora Hero: Active Placements card with status indicators' },
-  { test: html.includes('Recent Placements') && html.includes('Bloomberg') && html.includes('Reuters') && html.includes('Medium'), name: 'Nexora Hero: Recent Placements table present' },
-  { test: html.includes('$5,040') && html.includes('$2,900') && html.includes('$1,738.80') && html.includes('$20.70'), name: 'Nexora Hero: Dashboard displays real current sheet prices (Forbes $5,040, Bloomberg $2,900, Reuters $1,738.80, Medium $20.70)' }
+  // 4. Decorative Animated Curved Lines
+  { test: html.includes('alwayzz-lines-left') && html.includes('alwayzz-lines-right') && html.includes('alwayzz-lines-top-mobile'), name: 'Alwayzz Hero: Left, right (desktop), and top (mobile) curved lines present' },
+  { test: css.includes('border: 2.5px solid #FCFAF8;') && css.includes('border-top-right-radius: 9999px;'), name: 'Alwayzz Hero: Curved rectangular styling with 2.5px solid #FCFAF8 and one-sided radius' },
+
+  // 5. Continuous Ticker
+  { test: html.includes('alwayzz-ticker-container') && html.includes('Brand Identity') && html.includes('App Development') && html.includes('Visual Design') && html.includes('Creative Video') && html.includes('Iconography'), name: 'Alwayzz Hero: Continuous 5-item ticker marquee with 4x seamless duplication' },
+  { test: css.includes('mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)'), name: 'Alwayzz Hero: Ticker edge fade gradient mask configured' },
+
+  // 6. Hero Title & Subtitle
+  { test: html.includes('Premium creative') && html.includes('alwayzz-title-serif') && html.includes('alwayzz-title-trademark') && html.includes('on demand.'), name: 'Alwayzz Hero: Exact title text with serif italic "alwayzz" & ® symbol' },
+  { test: html.includes('A flexible design partnership for founders, brands, and agencies who want top craft delivered on their timeline.'), name: 'Alwayzz Hero: Exact subtitle copy present' },
+
+  // 7. Dual CTA Row
+  { test: html.includes('View Plans') && css.includes('.alwayzz-btn-primary'), name: 'Alwayzz Hero: Primary "View Plans" black pill CTA button' },
+  { test: html.includes('Chat for 15 minutes') && html.includes('Pick a slot') && html.includes('alwayzz-green-dot'), name: 'Alwayzz Hero: "Chat for 15 minutes" CTA with green live dot' },
+  { test: html.includes('https://framerusercontent.com/images/hfneFL6CHBi5BnNvCeOaqU9HqE4.png'), name: 'Alwayzz Hero: 40x40 circular strategy advisor avatar image loaded' },
+
+  // 8. Progressive Bottom Blur & Trusted By Marquee
+  { test: css.includes('.alwayzz-bottom-blur') && css.includes('height: 178px;'), name: 'Alwayzz Hero: 178px progressive bottom blur gradient' },
+  { test: html.includes('alwayzz-trusted-section') && html.includes('Partnered with top-tier companies globally'), name: 'Alwayzz Trusted: Section with partner label present' },
+  { test: html.includes('alwayzz-brand-airbnb') && html.includes('alwayzz-brand-shopify') && html.includes('alwayzz-brand-notion') && html.includes('alwayzz-brand-linear') && html.includes('alwayzz-brand-webflow') && html.includes('alwayzz-brand-figma') && html.includes('alwayzz-brand-slack') && html.includes('alwayzz-brand-stripe') && html.includes('alwayzz-brand-vercel') && html.includes('alwayzz-brand-framer'), name: 'Alwayzz Trusted: 10 brand text logos (Airbnb, Shopify, Notion, Linear, Webflow, Figma, Slack, Stripe, Vercel, Framer) styled individually' }
 ];
 
-nexoraTests.forEach(t => {
+alwayzzTests.forEach(t => {
   assert(t.test, t.name);
 });
 

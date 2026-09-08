@@ -2,8 +2,7 @@
    DIGITAL PRs | Quantum² & Nexora Editorial Stylesheet (Light Theme + Dark Hero)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=block');
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Figtree:wght@300..900&family=Instrument+Serif:ital@0;1&display=swap');
 
 @font-face {
   font-family: 'Figtree';
@@ -14,14 +13,25 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* --- CSS Variables & Design Tokens --- */
+/* --- Alwayzz Design System & CSS Variables --- */
 :root {
-  /* Fonts */
-  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Figtree', sans-serif;
-  --font-hero: 'Instrument Serif', Georgia, serif;
+  /* Alwayzz Core Tokens */
+  --bg: #ffffff;
+  --text: #0a0a0a;
+  --muted: #6b6b6b;
+  --button-bg: #0a0a0a;
+  --button-text: #ffffff;
+  --border-soft: rgba(0, 0, 0, 0.08);
+  --green: #17c964;
+
+  /* Typography */
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif4: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Inter', 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Source Serif 4', 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', 'Figtree', sans-serif;
+  --font-hero: 'Source Serif 4', 'Instrument Serif', Georgia, serif;
 
   /* Dashboard Shadows */
   --shadow-dashboard: 0 25px 80px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -417,59 +427,695 @@ p {
   text-rendering: geometricPrecision;
 }
 
-/* Staggered Entrance Animations */
-@keyframes heroFadeUp {
-  from {
+/* ==========================================================================
+   ALWAYZZ | Creative Agency Minimal Editorial Design System
+   ========================================================================== */
+
+/* --- 1. Fixed Top Navbar --- */
+.alwayzz-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  background: transparent;
+}
+
+.alwayzz-nav-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 19px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.alwayzz-logo {
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-serif4);
+  font-size: 30px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  transition: opacity 0.2s ease;
+  user-select: none;
+}
+
+.alwayzz-logo:hover {
+  opacity: 0.75;
+}
+
+.alwayzz-trademark {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+.alwayzz-menu-btn {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  padding: 8px 18px 8px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.alwayzz-menu-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.alwayzz-menu-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.alwayzz-menu-btn.active .alwayzz-menu-chevron {
+  transform: rotate(180deg);
+}
+
+/* --- 2. Full-Screen Menu Drawer --- */
+.alwayzz-drawer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 95;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 100px 36px 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.alwayzz-drawer.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.alwayzz-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 20px;
+}
+
+.alwayzz-drawer-link {
+  font-family: var(--font-inter);
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-decoration: none;
+  position: relative;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  line-height: 1.2;
+}
+
+.alwayzz-drawer-link:hover {
+  opacity: 0.45;
+  transform: translateY(-2px);
+}
+
+.alwayzz-drawer-footer {
+  text-align: center;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+/* --- 3. Hero Section & Background Treatment --- */
+.alwayzz-hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 850px;
+  padding: 160px 36px 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #ffffff;
+  color: var(--text);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.alwayzz-hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260626_041422_4a459e05-abce-4150-9fb7-4ededc423cd1.png&w=1280&q=85');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+  transition: transform 0.4s ease;
+}
+
+.alwayzz-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* --- 4. Decorative Animated Curved Lines --- */
+@keyframes line-pulse {
+  0% {
     opacity: 0;
-    transform: translateY(var(--hero-y, 16px));
+    transform: scale(1);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.alwayzz-lines-wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.alwayzz-lines-left,
+.alwayzz-lines-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 620px;
+  width: 250px;
+}
+
+.alwayzz-lines-left {
+  left: 0;
+}
+
+.alwayzz-lines-right {
+  right: 0;
+}
+
+.alwayzz-line-left {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 100%;
+  border: 2.5px solid #FCFAF8;
+  border-left: none;
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+  animation: line-pulse 5s ease-in-out infinite;
+}
+
+.alwayzz-line-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  height: 100%;
+  border: 2.5px solid #FCFAF8;
+  border-right: none;
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+  animation: line-pulse 5s ease-in-out infinite;
+}
+
+.alwayzz-lines-top-mobile {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 240px;
+}
+
+.alwayzz-line-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2.5px solid #FCFAF8;
+  border-top: none;
+  border-bottom-left-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+  animation: line-pulse 5s ease-in-out infinite;
+}
+
+/* --- 5. Continuous Ticker --- */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateX(-50%);
   }
 }
 
-.hero-badge {
-  --hero-y: 10px;
-  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+.alwayzz-ticker-container {
+  width: 100%;
+  max-width: 500px;
+  height: 36px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 28px;
+  mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
 }
 
-.hero-headline {
-  font-family: var(--font-display) !important;
-  --hero-y: 16px;
-  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+.alwayzz-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
 }
 
-.hero-headline-italic {
-  font-family: var(--font-display) !important;
+.alwayzz-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.alwayzz-ticker-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgb(251, 251, 251);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+/* --- 6. Hero Title & Subtitle --- */
+.alwayzz-title {
+  max-width: 550px;
+  font-family: var(--font-inter);
+  font-size: 82px;
+  line-height: 1.03;
+  letter-spacing: -0.07em;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.alwayzz-title-serif {
+  font-family: var(--font-serif4);
   font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.08em;
+}
+
+.alwayzz-title-trademark {
+  font-family: var(--font-inter);
+  font-size: 24px;
+  font-weight: 600;
+  font-style: normal;
+  vertical-align: super;
+  letter-spacing: -0.02em;
+}
+
+.alwayzz-subtitle {
+  max-width: 476px;
+  font-family: var(--font-inter);
+  font-size: 17px;
+  line-height: 1.45;
   font-weight: 400;
+  color: var(--muted);
+  margin: 24px auto 36px;
+  text-align: center;
+  letter-spacing: -0.01em;
 }
 
-.hero-subheadline {
-  --hero-y: 16px;
-  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+/* --- 7. Dual CTA Row --- */
+.alwayzz-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
 }
 
-.hero-cta-row {
-  --hero-y: 16px;
-  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+.alwayzz-btn-primary {
+  height: 56px;
+  padding: 18px 30px;
+  border-radius: 999px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-family: var(--font-inter);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+  box-sizing: border-box;
 }
 
-.hero-dashboard-wrapper {
-  --hero-y: 30px;
-  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+.alwayzz-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 
+.alwayzz-btn-chat {
+  height: 56px;
+  background: #ffffff;
+  border: 4px solid rgb(248, 248, 248);
+  border-radius: 999px;
+  padding: 8px 24px 8px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  box-sizing: border-box;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alwayzz-btn-chat:hover {
+  transform: translateY(-1px);
+  border-color: rgb(238, 238, 238);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.alwayzz-avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.alwayzz-chat-text-stack {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.alwayzz-chat-primary-text {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.alwayzz-chat-secondary-text {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(152, 152, 152);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: -0.01em;
+  margin-top: 2px;
+}
+
+.alwayzz-green-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(29, 204, 93);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* --- 8. Bottom Progressive Blur --- */
+.alwayzz-bottom-blur {
+  position: absolute;
+  width: 100%;
+  height: 178px;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.4) 40%, #ffffff 100%);
+}
+
+/* --- 9. Trusted By Section --- */
+.alwayzz-trusted-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  position: relative;
+  z-index: 6;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.alwayzz-trusted-label {
+  max-width: 163px;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+
+.alwayzz-trusted-marquee-wrap {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.alwayzz-trusted-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+
+.alwayzz-trusted-group {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+}
+
+.alwayzz-brand-item {
+  font-size: 16px;
+  color: var(--text);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.alwayzz-brand-airbnb {
+  font-family: 'Cedarville Cursive', cursive;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.alwayzz-brand-shopify {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.alwayzz-brand-notion {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.alwayzz-brand-linear {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.alwayzz-brand-webflow {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.alwayzz-brand-figma {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+
+.alwayzz-brand-slack {
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.alwayzz-brand-stripe {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.alwayzz-brand-vercel {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.alwayzz-brand-framer {
+  font-family: var(--font-serif4);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* --- 10. Responsive Design --- */
+@media (max-width: 1199.98px) {
+  .alwayzz-nav-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .alwayzz-hero-section {
+    padding: 140px 32px 120px;
+  }
+  .alwayzz-title {
+    font-size: clamp(60px, 8vw, 72px);
+  }
+  .alwayzz-drawer-link {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .alwayzz-nav-container {
+    padding: 20px;
+  }
+  .alwayzz-hero-section {
+    min-height: 760px;
+    padding: 120px 24px 96px;
+  }
+  .alwayzz-hero-section::before {
+    transform: rotate(90deg) scale(1.6);
+    transform-origin: center;
+  }
+  .alwayzz-lines-left,
+  .alwayzz-lines-right {
+    display: none;
+  }
+  .alwayzz-lines-top-mobile {
+    display: block;
+  }
+  .alwayzz-title {
+    font-size: clamp(44px, 13vw, 52px);
+    line-height: 1.05;
+  }
+  .alwayzz-subtitle {
+    font-size: 15px;
+    margin: 18px auto 28px;
+  }
+  .alwayzz-cta-row {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+  .alwayzz-btn-primary,
+  .alwayzz-btn-chat {
+    width: 100%;
+    justify-content: center;
+  }
+  .alwayzz-drawer-link {
+    font-size: 32px;
+  }
+  .alwayzz-trusted-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 20px;
+  }
+  .alwayzz-trusted-label {
+    max-width: 100%;
+  }
+  .alwayzz-trusted-marquee-wrap {
+    width: 100%;
+  }
+}
+
+/* Prefers Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .hero-badge,
-  .hero-headline,
-  .hero-subheadline,
-  .hero-cta-row,
-  .hero-dashboard-wrapper {
+  .alwayzz-ticker-track,
+  .alwayzz-trusted-track {
     animation: none !important;
-    opacity: 1 !important;
     transform: none !important;
+  }
+  .alwayzz-line-left,
+  .alwayzz-line-right,
+  .alwayzz-line-top {
+    animation: none !important;
+    opacity: 0.5 !important;
+    transform: translateY(-50%) !important;
+  }
+  .alwayzz-line-top {
+    transform: translateX(-50%) !important;
   }
 }
 

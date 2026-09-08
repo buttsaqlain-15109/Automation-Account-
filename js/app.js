@@ -3,6 +3,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAlwayzzDrawer();
   initQuantumStage();
   initEntranceAnimation();
   initQuantumNav();
@@ -17,6 +18,47 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
 });
 
+/* ==========================================================================
+   0. Alwayzz Full-Screen Menu Drawer Engine
+   ========================================================================== */
+function initAlwayzzDrawer() {
+  const menuBtn = document.getElementById('alwayzzMenuBtn');
+  const drawer = document.getElementById('alwayzzDrawer');
+  const menuText = document.getElementById('alwayzzMenuText');
+  if (!menuBtn || !drawer) return;
+
+  function toggleDrawer(open) {
+    const isOpen = drawer.classList.contains('open');
+    const shouldOpen = open !== undefined ? open : !isOpen;
+
+    menuBtn.classList.toggle('active', shouldOpen);
+    menuBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    drawer.classList.toggle('open', shouldOpen);
+    drawer.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+    if (menuText) {
+      menuText.textContent = shouldOpen ? 'Close' : 'Menu';
+    }
+
+    document.body.style.overflow = shouldOpen ? 'hidden' : '';
+  }
+
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleDrawer();
+  });
+
+  drawer.querySelectorAll('.alwayzz-drawer-link').forEach(link => {
+    link.addEventListener('click', () => {
+      toggleDrawer(false);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      toggleDrawer(false);
+    }
+  });
+}
 
 /* ==========================================================================
    1. Quantum² Stage Fit-Scaling Engine & Layout
