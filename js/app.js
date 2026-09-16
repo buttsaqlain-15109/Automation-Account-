@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounter();
   initWorldClocks();
   initScrollReveal();
+  initCookieConsentAndAnalytics();
+  initDarkMode();
 });
 
 /* ==========================================================================
@@ -1577,7 +1579,19 @@ function initConsultationModal() {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+      const emailVal = document.getElementById('modalEmailInput')?.value || '';
+      const honeypot = document.getElementById('modalHoneypotInput')?.value;
       const refCode = 'BB-' + Math.floor(100000 + Math.random() * 900000);
+
+      if (honeypot) {
+        console.warn('Spam detected.');
+        return;
+      }
+      
+      if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+        alert('Please provide a valid corporate/executive email address.');
+        return;
+      }
 
       if (modalStepIndicator) modalStepIndicator.style.display = 'none';
       if (modalFooter) modalFooter.style.display = 'none';
@@ -2046,5 +2060,242 @@ function initScrollReveal() {
   });
 }
 
+/* ==========================================================================
+   10. Cookie Consent Banner & Analytics Placeholder
+   ========================================================================== */
+function initCookieConsentAndAnalytics() {
+  const cookieBanner = document.createElement('div');
+  cookieBanner.id = 'cookieConsentBanner';
+  cookieBanner.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;background:#0a0a0a;color:#fff;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;z-index:9999;box-shadow:0 -2px 10px rgba(0,0,0,0.1);font-family:var(--font-body, "Inter", sans-serif);font-size:14px;';
+  cookieBanner.innerHTML = `
+    <div style="margin-bottom:8px;">We use cookies to improve your experience. <a href="/privacy.html" style="color:#17c964;text-decoration:underline;">Learn more</a>.</div>
+    <div style="display:flex;gap:12px;">
+      <button id="acceptCookiesBtn" style="background:#fff;color:#0a0a0a;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;">Accept</button>
+      <button id="declineCookiesBtn" style="background:transparent;color:#fff;border:1px solid #6b6b6b;padding:8px 16px;border-radius:6px;cursor:pointer;">Decline</button>
+    </div>
+  `;
+  
+  if (!localStorage.getItem('cookieConsent')) {
+    document.body.appendChild(cookieBanner);
+    document.getElementById('acceptCookiesBtn').addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'accepted');
+      cookieBanner.remove();
+      loadAnalytics();
+    });
+    document.getElementById('declineCookiesBtn').addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'declined');
+      cookieBanner.remove();
+    });
+  } else if (localStorage.getItem('cookieConsent') === 'accepted') {
+    loadAnalytics();
+  }
+}
+
+function loadAnalytics() {
+  console.log("Analytics is configured only if credentials are available. Waiting for valid provider ID.");
+}
+
+function initDarkMode() {
+  const toggleBtn = document.getElementById('darkModeToggle');
+  if (!toggleBtn) return;
+  
+  // Check local storage for preference
+  const isDark = localStorage.getItem('theme') === 'dark';
+  if (isDark) {
+    document.documentElement.classList.add('dark-mode');
+  }
+  
+  toggleBtn.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark-mode');
+    if (document.documentElement.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+}
+
+// Targo Video Autoplay Robustness
+const targoVideos = document.querySelectorAll('.targo-bg-vid');
+if (targoVideos.length > 0) {
+  // Interval retry
+  setInterval(() => {
+    targoVideos.forEach(vid => {
+      if (vid.paused) {
+        vid.play().catch(e => { /* silence unhandled promise rejections */ });
+      }
+    });
+  }, 2000);
+
+  // User interaction trigger
+  const playVideosOnInteraction = () => {
+    targoVideos.forEach(vid => {
+      if (vid.paused) {
+        vid.play().catch(e => {});
+      }
+    });
+  };
+  
+  window.addEventListener('click', playVideosOnInteraction, { passive: true });
+  window.addEventListener('touchstart', playVideosOnInteraction, { passive: true });
+}
+
+// Targo Mobile Menu Toggle
+const targoHamburger = document.getElementById('targoHamburger');
+const targoMobileMenu = document.getElementById('targoMobileMenu');
+if (targoHamburger && targoMobileMenu) {
+  targoHamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    targoMobileMenu.classList.toggle('open');
+  });
+  
+  // Close when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!targoHamburger.contains(e.target) && !targoMobileMenu.contains(e.target)) {
+      targoMobileMenu.classList.remove('open');
+    }
+  });
+
+  // Close when clicking a link
+  const targoMobileLinks = targoMobileMenu.querySelectorAll('.targo-mobile-link');
+  targoMobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      targoMobileMenu.classList.remove('open');
+    });
+  });
+}
 
 
+/* ==========================================================================
+   Creative Footer Gaze Scrubbing Logic
+   ========================================================================== */
+function initCreativeFooter() {
+  const footerVideo = document.querySelector('.creative-video');
+  if (!footerVideo) return;
+
+  let gazeFrames = [];
+  let isMobile = window.matchMedia('(max-width: 700px)').matches;
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  let currentTargetTime = 0;
+  let seekInProgress = false;
+  let animationFrameId = null;
+
+  // Eye Coordinates & Video Size
+  const EYE_X = 948;
+  const EYE_Y = 418;
+  const VID_W = 1920;
+  const VID_H = 1080;
+
+  // Load coordinates generated from gaze-frames.json
+  fetch('public/gaze-frames.json')
+    .then(res => res.json())
+    .then(data => {
+      gazeFrames = data;
+      setupVideoPlayback();
+    })
+    .catch(err => console.error('Failed to load gaze frames', err));
+
+  function setupVideoPlayback() {
+    if (isMobile) {
+      document.removeEventListener('mousemove', onMouseMove);
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+      if (!reducedMotion) {
+        footerVideo.loop = true;
+        footerVideo.muted = true;
+        footerVideo.play().catch(e => console.log('Autoplay blocked', e));
+      } else {
+        footerVideo.pause();
+      }
+    } else {
+      footerVideo.pause();
+      footerVideo.loop = false;
+      document.addEventListener('mousemove', onMouseMove, { passive: true });
+    }
+  }
+
+  function onMouseMove(e) {
+    if (isMobile || gazeFrames.length === 0 || footerVideo.readyState < 2) return;
+    
+    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    animationFrameId = requestAnimationFrame(() => processPointer(e.clientX, e.clientY));
+  }
+
+  function processPointer(clientX, clientY) {
+    const rect = footerVideo.getBoundingClientRect();
+    const scale = Math.max(rect.width / VID_W, rect.height / VID_H);
+    
+    // Calculate eye screen position
+    const eyeScreenX = rect.left + rect.width / 2 + (EYE_X - 960) * scale;
+    const eyeScreenY = rect.top + rect.height / 2 + (EYE_Y - 540) * scale;
+
+    const dx = clientX - eyeScreenX;
+    const dy = clientY - eyeScreenY;
+
+    // Ignore movement within 8px
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+
+    // Calculate angle and normalize to [0, 2pi)
+    let rad = Math.atan2(dy, dx);
+    if (rad < 0) rad += 2 * Math.PI;
+
+    // Find closest frame using circular angular difference
+    let bestFrame = gazeFrames[0];
+    let minDiff = Infinity;
+    
+    for (let i = 0; i < gazeFrames.length; i++) {
+      const f = gazeFrames[i];
+      let diff = Math.abs(rad - f.rad);
+      let circDiff = Math.min(diff, 2 * Math.PI - diff);
+      if (circDiff < minDiff) {
+        minDiff = circDiff;
+        bestFrame = f;
+      }
+    }
+
+    // Offset required by spec
+    let matchedTime = bestFrame.time + (1 / 240);
+    
+    // Clamp to max duration
+    const maxTime = footerVideo.duration ? footerVideo.duration - (1 / 24) : 0;
+    if (maxTime > 0 && matchedTime > maxTime) matchedTime = maxTime;
+
+    currentTargetTime = matchedTime;
+
+    applySeek();
+  }
+
+  function applySeek() {
+    if (seekInProgress) return;
+    
+    // Only seek if difference is > 1/48s
+    if (Math.abs(footerVideo.currentTime - currentTargetTime) > (1 / 48)) {
+      seekInProgress = true;
+      footerVideo.currentTime = currentTargetTime;
+    }
+  }
+
+  footerVideo.addEventListener('seeked', () => {
+    seekInProgress = false;
+    applySeek(); // apply newest target if changed
+  });
+
+  // Handle breakpoint and motion preference changes
+  const mqlMobile = window.matchMedia('(max-width: 700px)');
+  const mqlMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  mqlMobile.addEventListener('change', (e) => {
+    isMobile = e.matches;
+    setupVideoPlayback();
+  });
+
+  mqlMotion.addEventListener('change', (e) => {
+    reducedMotion = e.matches;
+    if (isMobile) setupVideoPlayback();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initCreativeFooter);
