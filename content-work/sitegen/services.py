@@ -46,8 +46,8 @@ def add(slug, title, desc, h1, lead, body, faqs=GENERIC_FAQ, crumb=('Services', 
 
 
 # ---------- core offers ----------
-add('featured-articles', 'Featured Articles in 2,400+ Publications, Every Price Shown | GrokXSEO',
-    'Get a featured article about you in a publication your customers read. 2,400+ titles, each with its price, authority and turnaround.',
+add('featured-articles', 'Featured Articles in 2,200+ Publications, Every Price Shown | GrokXSEO',
+    'Get a featured article about you in a publication your customers read. 2,200+ titles, each with its price, authority and turnaround.',
     'Featured articles, with the price next to every title',
     'A featured article is a story about you or your business, published on a real news or magazine site. Choose the title, see the price, approve the draft, and it goes live.',
     lambda: stats([(len(features()), 'feature listings'), (frm(features()), 'lowest price'), ('Yes', 'you approve the draft')]) +

@@ -131,7 +131,7 @@ def build():
             f'It goes live on {E(name)} within the turnaround shown, and we send you the link.',
             'If it is not published, we refund you.']))
         body += section('Similar titles', cards([
-            ('Featured articles', '2,400+ publications with a price beside each one.', '/featured-articles/', 'Browse features'),
+            ('Featured articles', '2,200+ publications with a price beside each one.', '/featured-articles/', 'Browse features'),
             ('Press releases', 'Fast, low-cost announcements on news sites.', '/guaranteed-press-release-distribution-premium-media-marketplace/', 'See press releases'),
             ('Guides', f'How to get featured, step by step.', '/insights/', 'Read the guides')]))
         faqs = [

@@ -64,6 +64,7 @@ def build():
         rows = fn()
         state = is_state(slug)
         n = len(rows)
+        u = len({r['name'] for r in rows})  # distinct publications; n counts listings
         if n:
             prices = sorted(r['price'] for r in rows)
             cheapest = min(rows, key=lambda r: r['price'])
@@ -72,27 +73,27 @@ def build():
             days = [r['tat_days'] for r in rows if r['tat_days']]
             med = int(statistics.median(days)) if days else None
             names = ', '.join(list(dict.fromkeys(r['name'] for r in sorted(rows, key=lambda r: -r['da'])))[:4])
-            title = f'{short} Digital PR: {n} Local Outlet{"s" if n != 1 else ""} From {money(prices[0])} | GrokXSEO'
-            desc = f'Get featured in {n} publication{"s" if n != 1 else ""} read in {place}, from {money(prices[0])}. Every price shown upfront. Published, or your money back.'
+            title = f'{short} Digital PR: {u:,} Local Outlet{"s" if u != 1 else ""} From {money(prices[0])} | GrokXSEO'
+            desc = f'Get featured in {u:,} publication{"s" if u != 1 else ""} read in {place}, from {money(prices[0])}. Every price shown upfront. Published, or your money back.'
             h1 = pick(slug, [f'Get featured where {place} reads the news', f'Digital PR for {place}, priced outlet by outlet',
                              f'Coverage in {place} without a retainer'])
             lead = pick(slug + 'l', [
-                f'We list {n} publication{"s" if n != 1 else ""} for {place}, from {E(cheapest["name"])} at {money(cheapest["price"])} up to {E(top["name"])} (DA {top["da"]}). Pick one, see the price, and we handle the rest.',
-                f'Choose from {n} outlet{"s" if n != 1 else ""} covering {place}. Prices start at {money(prices[0])}, and you only pay for coverage that actually goes live.',
-                f'{n} news site{"s" if n != 1 else ""} that people in {place} read, each with its price and turnaround on the page. No retainer and no guesswork.'])
-            body = stats([(n, 'publications listed'), (money(prices[0]), 'lowest price'), (money(int(statistics.median(prices))), 'typical price'),
+                f'We list {u:,} publication{"s" if u != 1 else ""} for {place}, from {E(cheapest["name"])} at {money(cheapest["price"])} up to {E(top["name"])} (DA {top["da"]}). Pick one, see the price, and we handle the rest.',
+                f'Choose from {u:,} outlet{"s" if u != 1 else ""} covering {place}. Prices start at {money(prices[0])}, and you only pay for coverage that actually goes live.',
+                f'{u:,} news site{"s" if u != 1 else ""} that people in {place} read, each with its price and turnaround on the page. No retainer and no guesswork.'])
+            body = stats([(f'{u:,}', 'publications listed'), (money(prices[0]), 'lowest price'), (money(int(statistics.median(prices))), 'typical price'),
                           (f'{med} days' if med else 'Varies', 'typical turnaround'), (f'{round(100 * dof / n)}%', 'carry a dofollow link')])
             body += section(f'Why local coverage in {place} matters', paras(
                 pick(slug + 'a', [
                     f'People trust the papers and sites they already read. A story in a title such as {E(names.split(", ")[0])} reaches readers who know the area, and it gives you a page you can link to from your own site and sales material.',
                     f'Local and regional titles carry weight with customers, partners and journalists in {place}. Unlike an advert, an article stays online and keeps turning up when someone searches your name.',
                     f'A national headline is great, but local coverage is what customers in {place} recognise. It also gives search engines a clear signal about where you operate.']),
-                f'Titles on this page include {E(names)}. {dof} of the {n} listings include a dofollow link, which helps with SEO, and turnaround is shown for each one.'))
-            body += section(f'Publications in {place}', outlets_table(rows, 60, f'Showing the {min(n, 60)} highest-authority titles of {n}. Prices include writing and publication.'))
+                f'Titles on this page include {E(names)}. {dof} of the {n:,} listings include a dofollow link, which helps with SEO, and turnaround is shown for each one.'))
+            body += section(f'Publications in {place}', outlets_table(rows, 60, f'Showing the {min(n, 60)} highest-authority listings of {n:,}. Prices include writing and publication.'))
             if n < 8:
                 body += section('Add international reach', paras(f'With only a few local titles in {place}, most clients pair one of them with an international site. These are the highest-authority options.') + outlets_table(GLOBAL_TOP[:15], 15))
             if n > 60:
-                body += paras(f'See all {n} in the <a href="/#publications" style="text-decoration:underline">full publication list</a> and filter by region.')
+                body += paras(f'See all {n:,} listings in the <a href="/#publications" style="text-decoration:underline">full publication list</a> and filter by region.')
         else:
             g = GLOBAL_TOP[:30]
             title = f'{short} Digital PR: Global Titles Your Audience Reads | GrokXSEO'

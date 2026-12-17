@@ -1240,7 +1240,7 @@ function initPublicationsExplorer() {
       if (displayLimit < total) {
         loadMoreContainer.style.display = 'flex';
         if (loadMoreProgress) {
-          loadMoreProgress.textContent = `Showing ${Math.min(displayLimit, total).toLocaleString()} of ${total.toLocaleString()} filtered publications (${allPublications.length.toLocaleString()} total catalog)`;
+          loadMoreProgress.textContent = `Showing ${Math.min(displayLimit, total).toLocaleString()} of ${total.toLocaleString()} filtered listings (${allPublications.length.toLocaleString()} in the catalogue)`;
         }
       } else {
         loadMoreContainer.style.display = 'none';
