@@ -284,9 +284,9 @@ function initNavbar() {
    2. Interactive Publications Directory (2,700+ listings)
    ========================================================================== */
 
-const GOOGLE_SHEET_CSV_URL = 'data/publications.csv?v=2'; // same-origin full catalogue (no external sheet)
-const CACHE_KEY_DATA = 'grokxseo_pub_cache_data_v6';
-const CACHE_KEY_TIME = 'grokxseo_pub_cache_time_v6';
+const GOOGLE_SHEET_CSV_URL = 'data/publications.csv?v=3'; // same-origin full catalogue (no external sheet)
+const CACHE_KEY_DATA = 'grokxseo_pub_cache_data_v7';
+const CACHE_KEY_TIME = 'grokxseo_pub_cache_time_v7';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes revalidation
 
 // Curated official and verified high-res masthead logo mappings

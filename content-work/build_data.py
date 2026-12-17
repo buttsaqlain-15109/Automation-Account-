@@ -2,7 +2,9 @@
 Run: python3 -I content-work/build_data.py   (needs content-work/inv.json, a copy of the sample endpoint response)"""
 import json, csv, math, collections
 inv = json.load(open('content-work/inv.json'))['data']
-def ours(p): return int(math.floor(p * 1.15 / 5 + 0.5) * 5)
+def ours(p):
+    from decimal import Decimal, ROUND_HALF_UP
+    return int((Decimal(str(p)) * Decimal('1.15') / 5).quantize(Decimal('1'), rounding=ROUND_HALF_UP) * 5)
 def tat(n):
     if not str(n).isdigit(): return 'On request'
     n = int(n)

@@ -264,7 +264,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 409,Distractify,Feature,799.0,920,yes
 1298,Family Handyman,Feature,2399.0,2760,yes
 1908,Oneindia,Feature,399.0,460,yes
-1912,Oneindia Hindi,Feature,350.0,400,yes
+1912,Oneindia Hindi,Feature,350.0,405,yes
 1804,Times Now,Feature,999.0,1150,yes
 1920,The Free Press Journal,Feature,299.0,345,yes
 1414,Make Use Of,Feature,8799.0,10120,yes
@@ -287,11 +287,11 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 345,Mid-Day,Feature,599.0,690,yes
 1452,ADVFN,Feature,199.0,230,yes
 1910,Oneindia Bengali,Feature,399.0,460,yes
-1911,Oneindia Gujarati,Feature,350.0,400,yes
-1913,Oneindia Kannada,Feature,350.0,400,yes
-1914,Oneindia Malayalam,Feature,350.0,400,yes
-1915,Oneindia Odia,Feature,350.0,400,yes
-1916,Oneindia Tamil,Feature,350.0,400,yes
+1911,Oneindia Gujarati,Feature,350.0,405,yes
+1913,Oneindia Kannada,Feature,350.0,405,yes
+1914,Oneindia Malayalam,Feature,350.0,405,yes
+1915,Oneindia Odia,Feature,350.0,405,yes
+1916,Oneindia Tamil,Feature,350.0,405,yes
 1808,Times Now Bengali,Feature,999.0,1150,yes
 1809,Times Now Telugu,Feature,999.0,1150,yes
 1810,Times Now Auto,Feature,999.0,1150,yes
@@ -487,7 +487,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 760,FXStreet,Feature,1299.0,1495,yes
 1325,Clash Music,Feature,2799.0,3220,yes
 1897,PTI News,Feature,399.0,460,yes
-1918,Daily Excelsior,Feature,350.0,400,yes
+1918,Daily Excelsior,Feature,350.0,405,yes
 1255,Security Boulevard (Syndicated),"Feature, Syndicated",2399.0,2760,yes
 2158,Great Falls Tribune,Feature,1099.0,1265,yes
 1418,Carbuzz,Feature,8799.0,10120,yes
@@ -556,7 +556,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 531,Green Matters (Syndicates to Apple News),"Feature, Syndicated",999.0,1150,yes
 572,OC Weekly,Feature,999.0,1150,yes
 1371,Saudia Gazette,Feature,5099.0,5865,yes
-1131,Ledger Enquirer,Feature,1450.0,1665,yes
+1131,Ledger Enquirer,Feature,1450.0,1670,yes
 1716,Lancashire Telegraph,Feature,1199.0,1380,yes
 711,Waterloo-Cedar Falls Courier,Feature,1039.0,1195,yes
 1709,York Press,Feature,1199.0,1380,yes
@@ -976,7 +976,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 1960,Punjab News Express,Feature,150.0,175,yes
 1461,CEO.CA,Feature,19.0,20,yes
 1818,India Blooms,Feature,799.0,920,yes
-1919,OfficeChai,Feature,350.0,400,yes
+1919,OfficeChai,Feature,350.0,405,yes
 1800,Sakal,Feature,999.0,1150,yes
 1873,CAclubindia,Feature,499.0,575,yes
 1411,Vogue (Ukraine),Feature,7499.0,8625,yes
@@ -1068,7 +1068,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 578,Arroyo,Feature,999.0,1150,yes
 419,Considerable.com,Feature,899.0,1035,yes
 1043,CoinCodex,Feature,1199.0,1380,yes
-1917,North East Now,Feature,350.0,400,yes
+1917,North East Now,Feature,350.0,405,yes
 1819,Indulge Express,Feature,799.0,920,yes
 624,Colorado Community Media,Feature,999.0,1150,yes
 299,Anglotopia,Feature,399.0,460,yes
@@ -1461,7 +1461,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 1550,USA Weekly,Feature,399.0,460,yes
 103,Beautyation,Feature,299.0,345,yes
 154,Technology Companies,Feature,299.0,345,yes
-1830,Nagpur Today (Casino),Feature,750.0,860,yes
+1830,Nagpur Today (Casino),Feature,750.0,865,yes
 377,Sheboygan Sun,Feature,599.0,690,yes
 644,Marana News,Feature,999.0,1150,yes
 619,The Entertainer! Magazine,Feature,999.0,1150,yes
@@ -1697,7 +1697,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 26,The Bragging Mommy,Feature,299.0,345,yes
 1064,Coin Edition,Feature,1199.0,1380,yes
 458,Strategy Eye,Feature,899.0,1035,yes
-1474,Monsters Game,Feature,50.0,55,yes
+1474,Monsters Game,Feature,50.0,60,yes
 18,Cali Weekly,Feature,299.0,345,yes
 439,Debt Discipline,Feature,899.0,1035,yes
 938,Lexington Clipper-Herald,Feature,1039.0,1195,yes
@@ -1712,8 +1712,8 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 1283,Hotel and Catering,Feature,2399.0,2760,yes
 2090,Transit Tomorrow,"Listicle, Staff-written",799.0,920,yes
 1892,Dekh News,Feature,399.0,460,yes
-1478,Food Future,Feature,50.0,55,yes
-2002,Stokes,Feature,50.0,55,yes
+1478,Food Future,Feature,50.0,60,yes
+2002,Stokes,Feature,50.0,60,yes
 1947,CIO Insider India,Feature,199.0,230,yes
 182,Coin Review News,"Feature, Staff-written, Listicle available",299.0,345,yes
 21,Elite Music News,Feature,299.0,345,yes
@@ -1813,7 +1813,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 320,The Coaching Magazine,Feature,499.0,575,yes
 634,SanTan Sun News,Feature,999.0,1150,yes
 566,Muswell Brook Chronicle,Feature,999.0,1150,yes
-1479,Covmedia,Feature,50.0,55,yes
+1479,Covmedia,Feature,50.0,60,yes
 1103,Bet Mentor,Feature,1519.0,1745,yes
 357,Adapt Press,Feature,599.0,690,yes
 502,Hunter Valley News,Feature,999.0,1150,yes
@@ -1907,7 +1907,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 1500,commuterclub.co.uk,Feature,75.0,85,yes
 1485,EU Affairs,Feature,20.0,25,yes
 392,Pulse.sn,Feature,999.0,1150,yes
-1480,CHATEAUXHOTELS,Feature,50.0,55,yes
+1480,CHATEAUXHOTELS,Feature,50.0,60,yes
 1468,Pad Magazine,Feature,109.0,125,yes
 473,Scone Advocate,Feature,999.0,1150,yes
 2165,Husker Extra,Feature,699.0,805,yes
@@ -1918,7 +1918,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 339,Money Times,Feature,599.0,690,yes
 509,Junee Southern Cross,Feature,999.0,1150,yes
 1501,socialequality.org.uk,Feature,75.0,85,yes
-1469,BDS,Feature,50.0,55,yes
+1469,BDS,Feature,50.0,60,yes
 210,The Luxe Insider,Feature,299.0,345,yes
 842,Aledo Times Record,Feature,1039.0,1195,yes
 1513,investmentguide.co.uk,Feature,99.0,115,yes
@@ -1937,11 +1937,11 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 1535,introducinglive.co.uk,Feature,40.0,45,yes
 195,Luxury LA Mag,"Feature, Staff-written, Listicle available",299.0,345,yes
 1521,activenewcastle.co.uk,Feature,40.0,45,yes
-1473,Calibre,Feature,50.0,55,yes
+1473,Calibre,Feature,50.0,60,yes
 2102,Pharmatech News,"Listicle, Staff-written",799.0,920,yes
 985,Focus Magazine (Netherlands),Feature,1199.0,1380,yes
 1288,Business Today,Feature,2399.0,2760,yes
-1482,City Futures,Feature,50.0,55,yes
+1482,City Futures,Feature,50.0,60,yes
 164,Fairmont Post,Feature,299.0,345,yes
 88,Crewlogout,Feature,299.0,345,yes
 112,Hangry Pants,Feature,299.0,345,yes
@@ -1963,8 +1963,8 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 397,PulseSports.ug,Feature,699.0,805,yes
 955,Jimboomba Times,Feature,1199.0,1380,yes
 67,Scotland B2B,Feature,299.0,345,yes
-1481,Nepal Monitor,Feature,50.0,55,yes
-1471,Lesotho London,Feature,50.0,55,yes
+1481,Nepal Monitor,Feature,50.0,60,yes
+1471,Lesotho London,Feature,50.0,60,yes
 1508,popcard.org.uk,Feature,75.0,85,yes
 1074,Los Angeles Daily News,Feature,1399.0,1610,yes
 1687,Jackson County Herald-Tribune,Feature,999.0,1150,yes
@@ -2018,7 +2018,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 191,Novabach.com,Feature,299.0,345,yes
 1027,The Virginian-Pilot,Feature,1399.0,1610,yes
 1834,afaqs!,Feature,699.0,805,yes
-1483,Circle Partnership,Feature,50.0,55,yes
+1483,Circle Partnership,Feature,50.0,60,yes
 2094,Luxury LA Mag,"Listicle, Staff-written",799.0,920,yes
 2003,Tamar Bridge,Feature,99.0,115,yes
 2097,High Net Worth Magazine,"Listicle, Staff-written",799.0,920,yes
@@ -2034,7 +2034,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 57,American CEO,Feature,299.0,345,yes
 1686,Groesbeck Journal,Feature,999.0,1150,yes
 314,Business Insight,Feature,299.0,345,yes
-1472,MNU Trailblazer,Feature,50.0,55,yes
+1472,MNU Trailblazer,Feature,50.0,60,yes
 73,Who Design Today,Feature,299.0,345,yes
 116,New Jersey Independent,Feature,299.0,345,yes
 1488,GCAH,Feature,20.0,25,yes
@@ -2099,7 +2099,7 @@ srno,publication,category,sample_price_usd,our_price_usd,published_on_site
 958,Loveland Reporter Herald,Feature,1199.0,1380,yes
 970,Saratogian,Feature,1199.0,1380,yes
 603,Douglas County Newspress,Feature,999.0,1150,yes
-1475,Globe,Feature,50.0,55,yes
+1475,Globe,Feature,50.0,60,yes
 943,IB Times (UAE),Feature,1039.0,1195,yes
 960,Whittier Daily News,Feature,1399.0,1610,yes
 1030,Morning Journal,Feature,1199.0,1380,yes
