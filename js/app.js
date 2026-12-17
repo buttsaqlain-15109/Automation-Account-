@@ -281,12 +281,12 @@ function initNavbar() {
 
 
 /* ==========================================================================
-   2. Interactive Publications Directory (380+ listings)
+   2. Interactive Publications Directory (2,700+ listings)
    ========================================================================== */
 
-const GOOGLE_SHEET_CSV_URL = 'data/publications.csv?v=1'; // same-origin trimmed catalogue (no external sheet)
-const CACHE_KEY_DATA = 'grokxseo_pub_cache_data_v5';
-const CACHE_KEY_TIME = 'grokxseo_pub_cache_time_v5';
+const GOOGLE_SHEET_CSV_URL = 'data/publications.csv?v=2'; // same-origin full catalogue (no external sheet)
+const CACHE_KEY_DATA = 'grokxseo_pub_cache_data_v6';
+const CACHE_KEY_TIME = 'grokxseo_pub_cache_time_v6';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes revalidation
 
 // Curated official and verified high-res masthead logo mappings
@@ -690,6 +690,7 @@ function initPublicationsExplorer() {
   // Dynamic live-by date calculation based on turnaround string
   function calculateLiveByDate(tatStr) {
     const s = (tatStr || '').toLowerCase();
+    if (!s || s.includes('request')) return 'Ask us';
     let daysToAdd = 3; // default 3 days
     if (s.includes('1 day') || s.includes('24h') || s.includes('24-48')) {
       daysToAdd = 2;
@@ -789,7 +790,10 @@ function initPublicationsExplorer() {
     }
     const notes = noteItems.join(', ');
 
-    const aeo = da >= 80 || dr >= 80 || name.toLowerCase().includes('forbes') || name.toLowerCase().includes('bloomberg') || name.toLowerCase().includes('reuters');
+    // Use the catalogue's own AI-cited flag when it has one; otherwise fall back to authority
+    const aeo = (colMap.aiIdx >= 0)
+      ? String(r[colMap.aiIdx] || '').trim().toLowerCase() === 'yes'
+      : (da >= 80 || dr >= 80 || name.toLowerCase().includes('forbes') || name.toLowerCase().includes('bloomberg') || name.toLowerCase().includes('reuters'));
     const liveByDate = calculateLiveByDate(tat);
 
     const id = `pub_${index}_${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
@@ -917,6 +921,7 @@ function initPublicationsExplorer() {
         let sponsorIdx = headerRow.findIndex(h => h.includes('sponsor') || h.includes('type') || h.includes('editorial'));
         let dofollowIdx = headerRow.findIndex(h => h.includes('follow') || h.includes('link type') || h.includes('dofollow'));
         let notesIdx = headerRow.findIndex(h => h.includes('note') || h.includes('comment') || h.includes('detail') || h.includes('extra'));
+        const aiIdx = headerRow.findIndex(h => h === 'ai' || h.includes('ai cited') || h === 'llm');
 
         // Resilient defaults for new schema: Name(0), URL(1), Price(2), DA(3), DR(4), TAT(5), Region(6), Sponsored(7), DoFollow(8), Notes(9)
         if (nameIdx === -1) nameIdx = 0;
@@ -930,7 +935,7 @@ function initPublicationsExplorer() {
         if (dofollowIdx === -1) dofollowIdx = 8;
         if (notesIdx === -1) notesIdx = 9;
 
-        const colMap = { nameIdx, urlIdx, priceIdx, daIdx, drIdx, tatIdx, regionIdx, sponsorIdx, dofollowIdx, notesIdx };
+        const colMap = { nameIdx, urlIdx, priceIdx, daIdx, drIdx, tatIdx, regionIdx, sponsorIdx, dofollowIdx, notesIdx, aiIdx };
 
         // Transform rows
         allPublications = [];
@@ -1315,21 +1320,26 @@ function initPublicationsExplorer() {
   }
 
   // External goal filtering hook
-  window.filterByGoal = function(category, searchTerm) {
+  // Goal cards: each one applies the filter its card describes
+  window.filterByGoal = function(goal, searchTerm) {
+    if (goal === 'removal' || goal === 'print') {
+      const opener = document.querySelector('[data-open-modal]');
+      const outlet = document.getElementById('modalOutletInput');
+      if (opener) opener.click();
+      if (outlet) outlet.value = goal === 'print' ? 'Print magazine (title / page, spread or cover)' : 'Removal: link to the article or review';
+      return;
+    }
+
     const pubSection = document.getElementById('publications');
     if (pubSection) pubSection.scrollIntoView({ behavior: 'smooth' });
 
     if (resetFiltersBtn) resetFiltersBtn.click();
 
-    if (searchTerm && searchInput) {
-      searchInput.value = searchTerm;
-    }
-
-    if (category === 'wires' && filterLinkType) {
-      // Example goal mapping
-    } else if (category === 'luxury' && filterPrice) {
-      filterPrice.value = '3000+';
-    }
+    if (goal === 'big' && filterDa) filterDa.value = '90';
+    else if (goal === 'dofollow' && filterLinkType) filterLinkType.value = 'yes';
+    else if (goal === 'ai' && filterAeo) filterAeo.value = 'ai-cited';
+    else if (goal === 'editorial' && filterSponsorship) filterSponsorship.value = 'no';
+    if (searchTerm && searchInput) searchInput.value = searchTerm;
 
     displayLimit = PAGE_SIZE;
     applyFiltersAndRender();
