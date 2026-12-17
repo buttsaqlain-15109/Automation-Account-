@@ -1594,6 +1594,23 @@ function initConsultationModal() {
         return;
       }
 
+      // No server behind this form: hand the enquiry to WhatsApp (or email) so it actually reaches the team.
+      const val = (id) => (document.getElementById(id)?.value || '').trim();
+      const lines = [
+        'New placement enquiry (' + refCode + ')',
+        'Goal: ' + val('modalGoalInput'),
+        'Publications: ' + (val('modalOutletInput') || '-'),
+        'Timeline: ' + (val('modalTimelineSelect') || '-'),
+        'Name: ' + val('modalNameInput'),
+        'Email: ' + emailVal,
+        'Company/website: ' + (val('modalCompanyInput') || '-'),
+        'Phone: ' + (val('modalPhoneInput') || '-')
+      ];
+      const msg = encodeURIComponent(lines.join('\n'));
+      const waUrl = 'https://wa.me/447311127725?text=' + msg;
+      const mailUrl = 'mailto:Infosaqlainseo@gmail.com?subject=' + encodeURIComponent('Placement enquiry ' + refCode) + '&body=' + msg;
+      window.open(waUrl, '_blank', 'noopener');
+
       if (modalStepIndicator) modalStepIndicator.style.display = 'none';
       if (modalFooter) modalFooter.style.display = 'none';
 
@@ -1605,12 +1622,12 @@ function initConsultationModal() {
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </div>
-          <h4>Strategy Session Reserved</h4>
-          <p>Thank you, <strong>${safeNameVal}</strong>. A member of the GrokXSEO team will reply with your prices and dates.</p>
+          <h4>One last step: press send</h4>
+          <p>Thank you, <strong>${safeNameVal}</strong>. We opened WhatsApp with your details filled in. Press send there and a member of the GrokXSEO team will reply with prices and dates.</p>
           <div style="background: rgba(56,198,236,0.1); border: 1px dashed var(--color-accent); border-radius: 8px; padding: 14px; margin: 20px 0; font-family: monospace; font-size: 14px; color: #024869;">
-            Booking Confirmation Ref: <strong>${refCode}</strong>
+            Your reference: <strong>${refCode}</strong>
           </div>
-          <p style="font-size: 13px; color: var(--color-muted);">A calendar invite and editorial onboarding brief have been dispatched to your email. We look forward to securing your guaranteed coverage.</p>
+          <p style="font-size: 13px; color: var(--color-muted);">WhatsApp didn't open? <a href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp</a> or <a href="${mailUrl}">send it by email</a> instead.</p>
           <button class="btn btn-gold" style="margin-top: 24px;" onclick="document.getElementById('consultationModal').classList.remove('open'); document.body.style.overflow = '';">Done</button>
         </div>
       `;
