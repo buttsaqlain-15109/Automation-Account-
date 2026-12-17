@@ -2092,7 +2092,7 @@ function initCookieConsentAndAnalytics() {
   cookieBanner.id = 'cookieConsentBanner';
   cookieBanner.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#09090b;padding:14px 24px calc(14px + env(safe-area-inset-bottom, 0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;z-index:9999;box-shadow:0 -4px 24px rgba(0,0,0,0.06);border-top:1px solid rgba(0,0,0,0.08);font-family:var(--font-body, "Inter", sans-serif);font-size:14px;';
   cookieBanner.innerHTML = `
-    <div style="margin-bottom:8px;font-weight:500;">We use cookies to improve your experience. <a href="/privacy.html" style="color:var(--color-accent-text, #0369a1);text-decoration:underline;">Learn more</a>.</div>
+    <div style="margin-bottom:8px;font-weight:500;">We use cookies to improve your experience. <a href="/privacy" style="color:var(--color-accent-text, #0369a1);text-decoration:underline;">Learn more</a>.</div>
     <div style="display:flex;gap:10px;">
       <button id="acceptCookiesBtn" style="background:#09090b;color:#fff;border:none;padding:7px 18px;border-radius:99px;cursor:pointer;font-weight:600;font-size:13px;">Accept</button>
       <button id="declineCookiesBtn" style="background:transparent;color:#52525b;border:1px solid #d4d4d8;padding:7px 18px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:500;">Decline</button>
