@@ -17,3 +17,7 @@
 /.agents/* / 302
 /.gemini/* / 302
 /.gsd/* / 302
+
+# Merged into the longer blog post on the same topic
+/eb1a-published-material-about-you-explained/ /blog/eb1a-criterion-3-published-material-explained/ 301
+/eb1a-published-material-about-you-explained /blog/eb1a-criterion-3-published-material-explained/ 301

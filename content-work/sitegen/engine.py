@@ -139,23 +139,24 @@ CSS = '''
 
 FONT = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Figtree:wght@300..900&display=swap'
 
-NAV = [('/#publications', 'Publications'), ('/regions/', 'Regions'), ('/services/', 'Services'), ('/insights/', 'Guides'), ('/contact/', 'Contact')]
+NAV = [('/#publications', 'Publications'), ('/regions/', 'Regions'), ('/services/', 'Services'), ('/insights/', 'Guides'), ('/blog/', 'Blog'), ('/contact/', 'Contact')]
 
 
 def footer():
     return f'''<footer class="pg-foot"><div class="pg-foot-in">
 <div><a href="/" class="alwayzz-logo" style="font-size:1.4rem">GrokXSEO<span class="alwayzz-trademark">®</span></a><p style="margin-top:10px">Press releases and featured articles on real news sites, priced before you pay. Published, or your money back.</p></div>
 <div><h3>Popular</h3><ul><li><a href="/yahoo-finance-press-release/">Yahoo Finance press release</a></li><li><a href="/usa-today-feature-article/">USA Today feature</a></li><li><a href="/google-news-indexed-package/">Google News packages</a></li><li><a href="/eb1a-o1-visa-media-coverage/">EB-1A / O-1 coverage</a></li><li><a href="/dofollow-backlinks-for-seo/">Dofollow links for SEO</a></li></ul></div>
-<div><h3>Browse</h3><ul><li><a href="/#publications">All publications</a></li><li><a href="/regions/">PR by region</a></li><li><a href="/services/">Services</a></li><li><a href="/insights/">Guides</a></li><li><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></li></ul></div>
+<div><h3>Browse</h3><ul><li><a href="/#publications">All publications</a></li><li><a href="/regions/">PR by region</a></li><li><a href="/services/">Services</a></li><li><a href="/insights/">Guides</a></li><li><a href="/blog/">Blog</a></li><li><a href="/shop/">Shop</a></li><li><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></li></ul></div>
 <div><h3>Talk to us</h3><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp +44 7311 127725</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>&copy; 2026 GrokXSEO</li></ul></div>
 </div></footer>'''
 
 
-def page(slug, title, desc, h1, lead, body, faqs=(), crumbs=None, schema_extra=None):
+def page(slug, title, desc, h1, lead, body, faqs=(), crumbs=None, schema_extra=None, noindex=False, canonical=None, page_type='WebPage', show_cta=True):
     url = f'{SITE}/{slug}/'
+    canon = canonical or url
     crumbs = crumbs or []
     crumb_html = '<a href="/">Home</a>' + ''.join(f' / <a href="{E(h)}">{E(t)}</a>' for t, h in crumbs) + f' / {E(h1 if len(h1) < 60 else title.split("|")[0].strip())}'
-    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "description": desc,
+    ld = [{"@context": "https://schema.org", "@type": page_type, "name": title, "url": url, "description": desc,
            "publisher": {"@type": "Organization", "name": "GrokXSEO", "url": SITE + '/'}}]
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -163,6 +164,7 @@ def page(slug, title, desc, h1, lead, body, faqs=(), crumbs=None, schema_extra=N
     if schema_extra:
         ld.extend(schema_extra)
     nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)
+    robots = '\n<meta name="robots" content="noindex,follow">' if noindex else ''
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -170,7 +172,7 @@ def page(slug, title, desc, h1, lead, body, faqs=(), crumbs=None, schema_extra=N
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{canon}">{robots}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="GrokXSEO">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#ffffff">
@@ -188,7 +190,7 @@ def page(slug, title, desc, h1, lead, body, faqs=(), crumbs=None, schema_extra=N
 <div class="pg-hero"><h1>{E(h1)}</h1><p class="pg-lead">{lead}</p></div>
 {body}
 {faq_html(faqs)}
-{cta()}
+{cta() if show_cta else ''}
 </main>
 {footer()}
 </body>
@@ -204,3 +206,13 @@ def pick(seed, options):
     """Stable choice between wording variants so similar pages don't read the same."""
     h = int(hashlib.md5(seed.encode()).hexdigest(), 16)
     return options[h % len(options)]
+
+
+NOINDEX = set()
+
+
+def page_ni(slug, *a, **k):
+    """Same as page(), and records whether it was noindexed so the sitemap can leave it out."""
+    if k.get('noindex'):
+        NOINDEX.add(slug)
+    return page(slug, *a, **k)

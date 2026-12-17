@@ -89,14 +89,8 @@ guide('media-coverage-for-o1-visa', 'Media Coverage for the O-1 Visa: How It Hel
        section('Getting it', paras(f'We place features about you in recognised titles; editorial features start at {money(min(r["price"] for r in CAT if not r["sponsored"] and "Feature" in r["tags"]))}. {link("/eb1a-o1-visa-media-coverage/", "See visa coverage")}. Always check with your attorney.'))],
       [('Do you give legal advice?', 'No. Your immigration attorney decides how coverage is used in your petition.')])
 
-guide('eb1a-published-material-about-you-explained', 'EB-1A "Published Material About You", Explained | GrokXSEO',
-      'What the EB-1A published-material criterion asks for, and how to gather evidence that fits it.',
-      'EB-1A published material about you, explained',
-      'This is one of the ten EB-1A criteria, and one of the most misunderstood. In plain words, it asks for coverage that is about you.',
-      [section('The plain-English version', paras('You need articles in professional, trade or major media that focus on you and your work. Each one should show the title, date and author, and you should be able to explain the publication\'s reach.')),
-       section('Checklist', bullets(['Is the article mainly about me?', 'Is the publication recognised in my field or nationally?', 'Can I show who wrote it and when?', 'Can I show the publication\'s audience?'])),
-       section('Next step', paras(link('/eb1a-o1-visa-media-coverage/', 'See EB-1A and O-1 coverage') + '. Check every plan with your attorney.'))],
-      [('Does a press release count?', 'Usually not, because it is written by you rather than about you.')])
+# The published-material guide now lives at /blog/eb1a-criterion-3-published-material-explained/ (301 in _redirects).
+
 
 
 def build():
@@ -110,7 +104,7 @@ def build():
         items.append((h1, desc, f'/{slug}/', 'Read the guide'))
     made.append(page('insights', 'Guides: How to Get Featured, Costs and Tips | GrokXSEO',
                      'Practical guides on getting featured in Forbes, Yahoo Finance, USA Today and more, plus visa evidence and link removal.',
-                     'Guides', 'Straight answers on getting featured, what it costs and what to prepare.', section('All guides', cards(items))))
+                     'Guides', 'Straight answers on getting featured, what it costs and what to prepare.', section('All guides', cards(items)) + section('More reading', cards([('Blog', 'Longer articles on visa evidence, link removal, Yahoo Finance, fundraising PR and buying PR well.', '/blog/', 'Read the blog'), ('Shop', 'Fixed-price placements, press release packages and PR bundles.', '/shop/', 'Open the shop')]))))
     return made
 
 
