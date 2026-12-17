@@ -72,7 +72,8 @@ def build():
         else:
             offer = []
         if rows:
-            low = min(rows, key=lambda r: r['price'])
+            kind_rows = [r for r in rows if ('Press Release' if kind == 'Press release' else 'Feature') in r['tags']] or rows
+            low = min(kind_rows, key=lambda r: r['price'])
             price_txt = money(low['price'])
             da, dr, tat = low['da'], low['dr'], low['tat']
         else:
@@ -82,11 +83,12 @@ def build():
         if offer:
             price_txt = offer[0][1]
         verb = 'Publish your press release on' if kind == 'Press release' else 'Get featured in'
-        title = f'{verb} {name}: {price_txt}, Priced Upfront | GrokXSEO'
+        many = bool(rows) and not offer and len(kind_rows) > 1
+        title = f'{verb} {name}: {"From " if many else ""}{price_txt}, Priced Upfront | GrokXSEO'
         desc = f'{kind} on {name} for {price_txt}. You approve the draft first, and if it is not published you get your money back.'
         h1 = f'{verb} {name}'
         lead = f'{E(about)} We write the piece, you approve it, and it goes live on {E(name)} for <strong>{price_txt}</strong>.'
-        st = [(price_txt, 'price, all in'), (kind, 'what you get')]
+        st = [(price_txt, 'starting price' if (rows and not offer and len(kind_rows) > 1) else 'price, all in'), (kind, 'what you get')]
         if da: st += [(da, 'domain authority'), (dr, 'domain rating')]
         st.append((tat, 'turnaround'))
         body = stats(st)
