@@ -1,0 +1,382 @@
+Name,URL,Price,DA,DR,TAT,Region,Sponsored,DoFollow,Notes
+Yahoo Finance,finance.yahoo.com,175,93,94,2-3 Days,USA,Yes,No,Press Release
+Forbes,forbes.com,12420,94,94,1 Week,United States,No,No,Feature
+Reuters,reuters.com,1655,94,93,2-3 Days,United States,Yes,No,Press Release
+USA Today,https://www.usatoday.com,135,94,92,1 Day,United States,Yes,No,Press Release
+Yahoo Finance / AP News / Benzinga,markets.businessinsider.com,575,94,92,3-5 Days,United States,Yes,No,Press Release
+Business Insider Africa,africa.businessinsider.com,920,94,92,1 Week,Africa,No,Yes,Feature
+USA Today,usatoday.com,3680,94,92,1 Week,Global,No,No,Feature
+Mashable (NL),nl.mashable.com,345,93,91,2-3 Days,Netherlands,No,Yes,Feature
+Mashable (NL),nl.mashable.com,2300,93,91,1-2 Weeks,Netherlands,No,Yes,Listicle
+AP News,apnews.com,205,92,92,2-3 Days,Global,Yes,No,Press Release
+TechCrunch,techcrunch.com,10580,92,92,2-4 Weeks,United States,No,Yes,Feature
+Entrepreneur (UK),uk.entrepreneur.com,2875,92,91,1 Week,UK,No,Yes,"Feature, Staff-written"
+Digital Trends,digitaltrends.com,3220,92,89,1-2 Weeks,United States,No,Yes,Feature
+Digital Trends,digitaltrends.com,7760,92,89,1-2 Weeks,Global,No,Yes,"Feature, Includes Social Post"
+Hollywood Life,hollywoodlife.com,1725,90,78,2-3 Days,United States,No,Yes,"Feature, Staff-written"
+Hollywood Life,hollywoodlife.com,3450,90,78,2-3 Days,United States,No,Yes,"Listicle, Staff-written"
+OK! Magazine,okmagazine.com,1725,81,76,2-3 Days,United States,No,Yes,"Feature, Staff-written"
+OK! Magazine,okmagazine.com,2300,81,76,2-3 Days,United States,No,Yes,"Listicle, Staff-written"
+Apple News (Syndication from Grit Daily),apple.com/apple-news,1035,99,97,2-3 Days,United States,No,No,"Feature, Syndicated"
+Apple News (Syndication from Grit Daily),apple.com/apple-news,2300,99,97,3-5 Days,United States,No,No,"Listicle, Syndicated"
+Medium,medium.com,345,95,94,1 Day,Global,No,No,Feature
+Business Insider (Markets),https://markets.businessinsider.com,170,94,92,2-3 Days,United States,Yes,No,Press Release
+Business Insider,businessinsider.com,345,94,92,2-3 Days,United States,No,No,Press Release
+Business Insider (Markets),https://markets.businessinsider.com,345,94,92,2-3 Days,United States,Yes,Yes,Press Release
+MSN,msn.com,575,94,92,2-3 Days,United States,No,Yes,Feature
+Navbharat Times,https://navbharattimes.indiatimes.com,2300,94,92,1 Week,India,Yes,No,Feature
+ET Auto,https://auto.economictimes.indiatimes.com,2300,94,92,1 Week,India,Yes,No,Feature
+ET RealEstate,https://realty.economictimes.indiatimes.com,2300,94,92,1 Week,India,Yes,No,Feature
+ET BrandEquity,https://brandequity.economictimes.indiatimes.com,2300,94,92,1 Week,India,Yes,No,Feature
+ET Retail,https://retail.economictimes.indiatimes.com,2300,94,92,1 Week,India,Yes,No,Feature
+ET HealthWorld,https://health.economictimes.indiatimes.com,2300,94,92,1 Week,India,Yes,No,Feature
+Indiatimes,https://www.indiatimes.com,2300,94,92,1 Week,India,Yes,No,Feature
+Time.com (Africa),africa.time.com,2760,94,92,1-2 Weeks,Africa,No,Yes,Feature
+ET Telecom,https://telecom.economictimes.indiatimes.com,3450,94,92,1 Week,India,Yes,No,Feature
+ET HRWorld,https://hr.economictimes.indiatimes.com,3450,94,92,1 Week,India,Yes,No,Feature
+ET EnergyWorld,https://energy.economictimes.indiatimes.com,3450,94,92,1 Week,India,Yes,No,Feature
+ET CISO,https://ciso.economictimes.indiatimes.com,3450,94,92,1 Week,India,Yes,No,Feature
+ET CFO,https://cfo.economictimes.indiatimes.com,3450,94,92,1 Week,India,Yes,No,Feature
+ET CIO,https://cio.economictimes.indiatimes.com,3450,94,92,1 Week,India,Yes,No,Feature
+Business Insider (Contributor Content),businessinsider.com,4255,94,92,2-4 Weeks,United States,No,No,Feature
+Time Magazine (Time.com),time.com,5060,94,92,1-2 Weeks,United States,No,Yes,Feature
+USA Today Top 5,usatoday.com,6325,94,92,2-4 Weeks,United States,No,No,Feature
+USA Today Top 10,usatoday.com,10925,94,92,2-4 Weeks,United States,No,No,Feature
+Independent.co.uk,independent.co.uk,2760,94,91,1-2 Weeks,UK,No,No,Feature
+The Sun (UK),https://www.thesun.co.uk,11730,94,89,1-2 Weeks,UK,Discrete,No,Feature
+Amazon AWS,s3.amazonaws.com,100,93,95,1 Day,United States,No,Yes,Feature
+Yahoo!,Finance.yahoo.com,460,93,94,2-3 Days,USA,Yes,No,Press Release
+LA Times (Los Angeles Times),latimes.com,2760,93,92,1-2 Weeks,United States,Yes,No,Feature
+SourceForge,sourceforge.net,4255,93,92,1-2 Weeks,United States,No,Yes,"Feature, Includes Social Post"
+LA Times (Los Angeles Times),latimes.com,5060,93,92,1-2 Weeks,United States,Yes,No,Listicle
+Wall Street Journal,wsj.com,131975,93,92,2-4 Weeks,United States,Yes,No,"Feature, 500,000 Impressions"
+NY Post (New York Post),nypost.com,4670,93,91,1-2 Weeks,United States,No,No,"Feature, Includes Social Post"
+NY Post (New York Post),nypost.com,10095,93,91,1-2 Weeks,United States,No,No,"Feature, 250,000 Impressions, Includes Social Post"
+Variety,variety.com,15525,93,91,1-2 Weeks,Global,No,No,"Feature, 400,000 Impressions"
+Variety,variety.com,25300,93,91,1-2 Weeks,Global,No,No,"Listicle, 400,000 Impressions"
+The Hollywood Reporter,hollywoodreporter.com,17940,93,90,1-2 Weeks,United States,No,No,Feature
+HT Tech,https://tech.hindustantimes.com,1265,93,89,1 Week,India,Yes,No,Feature
+Hindustan Times Kannada,https://kannada.hindustantimes.com,1265,93,89,1 Week,India,Yes,No,Feature
+Hindustan Times Bangla,https://bangla.hindustantimes.com,1265,93,89,1 Week,India,Yes,No,Feature
+Hindustan Times Tamil,https://tamil.hindustantimes.com,1265,93,89,1 Week,India,Yes,No,Feature
+Hindustan Times Telugu,https://telugu.hindustantimes.com,1265,93,89,1 Week,India,Yes,No,Feature
+Hindustan Times Marathi,https://marathi.hindustantimes.com,1265,93,89,1 Week,India,Yes,No,Feature
+HT Auto,https://auto.hindustantimes.com,1265,93,89,1 Week,India,Yes,No,Feature
+Hindustan Times,https://www.hindustantimes.com,1610,93,89,1 Week,India,Yes,No,Feature
+Evening Standard,standard.co.uk,2760,93,89,1-2 Weeks,UK,No,No,Feature
+NY Daily News,nydailynews.com,1610,93,88,3-5 Days,United States,Yes,No,Feature
+IGN (Germany),de.ign.com,3680,93,88,1-2 Weeks,Europe,Yes,Yes,Feature
+SAPO,sapo.pt,5405,93,87,1 Week,Portugal,No,Yes,Feature
+Reddit,reddit.com,115,92,95,2-3 Days,United States,Yes,Yes,"Feature, Contributor"
+WIRED UK,wired.co.uk,48645,92,92,1 Week,UK,No,Yes,Feature
+Fortune,fortune.com,1285,92,91,2-3 Days,United States,Yes,No,Press Release
+Entrepreneur (India),india.entrepreneur.com,2530,92,91,1-2 Weeks,India,No,Yes,Feature
+Entrepreneur (Middle East),mena.entrepreneur.com,2760,92,91,1 Week,UAE,No,Yes,"Feature, Staff-written"
+Entrepreneur (India),india.entrepreneur.com,3450,92,91,1-2 Weeks,India,No,Yes,"Feature, Byline"
+Entrepreneur.com (USA),https://entrepreneur.com,3680,92,91,1-2 Weeks,United States,No,No,Feature
+Adweek,https://www.adweek.com,3795,92,91,3-5 Days,United States,No,Yes,Feature
+Entrepreneur (Asia Pacific),apac.entrepreneur.com,4255,92,91,1-2 Weeks,Asia Pacific,No,Yes,Feature
+Business Journal Washington DC (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal Dallas (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal Silicon Valley (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal Seattle (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal Honolulu (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal New York (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal Los Angeles (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal Chicago (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal Miami (bizjournal.com),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal (National),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal (Atlanta),bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+Business Journal San Francisco (bizjournal.com),https://www.bizjournals.com,4255,92,91,1-2 Weeks,United States,No,No,Feature
+The Times,https://www.thetimes.com,12535,92,91,1-2 Weeks,UK,Discrete,Yes,Feature
+Globe and Mail,theglobeandmail.com,265,92,90,2-3 Days,Canada,No,No,Press Release
+SF Gate,sfgate.com,805,92,90,1-2 Weeks,United States,Yes,No,Feature
+Rolling Stone (MENA),mena.rollingstone.com,1380,92,90,1-2 Weeks,Africa,No,Yes,Feature
+Billboard (Africa),africa.billboard.com,1380,92,90,1-2 Weeks,Africa,No,Yes,Feature
+Chicago Tribune,chicagotribune.com,1610,92,90,1-2 Weeks,United States,Yes,No,Feature
+Rolling Stone (MENA),mena.rollingstone.com,2530,92,90,1-2 Weeks,Africa,No,Yes,Listicle
+Rolling Stone,rollingstone.com,19410,92,90,1-2 Weeks,United States,Discrete,No,"Feature, 400,000 Impressions"
+Euronews,euronews.com,33465,92,90,3-5 Days,Europe,No,Yes,"Feature, Press Release"
+Time Out,timeout.com,59915,92,90,3-5 Days,Global,No,No,"Feature, Press Release"
+"Digital Trends + 50,000 Page Views",digitaltrends.com,7590,92,89,1-2 Weeks,United States,No,Yes,"Feature, Guaranteed Impressions"
+Digital Trends + 1 Week Homepage,digitaltrends.com,10120,92,89,1-2 Weeks,Global,No,Yes,Feature
+"Digital Trends + 100,000 Page Views",digitaltrends.com,10120,92,89,1-2 Weeks,United States,No,Yes,"Feature, Guaranteed Impressions"
+"Digital Trends + 250,000 Page Views",digitaltrends.com,19435,92,89,1-2 Weeks,United States,No,Yes,"Feature, Guaranteed Impressions"
+IGN (Nordic),nordic.ign.com,2760,92,88,3-5 Days,Europe,Discrete,Yes,Feature
+International Business Times (IB Times NA),ibtimes.com,2760,92,85,2-3 Days,United States,No,No,Feature
+International Business Times,ibtimes.com,2875,92,85,2-3 Days,United States,No,No,Feature
+XDA Developers,xda-developers.com,10120,92,84,1 Week,United States,Yes,No,Feature
+University of Chicago (Professional Education),professional.uchicago.edu,400,91,91,3-5 Days,United States,No,Yes,"EDU, Feature"
+Trading View,tradingview.com,415,91,91,2-3 Days,United States,No,No,Feature
+Venture Beat,venturebeat.com,3680,91,91,1 Week,Global,No,Yes,Feature
+Venture Beat,venturebeat.com,6785,91,91,1 Week,Global,No,Yes,Listicle
+TechRadar,techradar.com,13455,91,91,1 Week,United States,No,No,Feature
+The Economist,economist.com,56350,91,91,1 Week,UK,No,Yes,Feature
+Patch.com,patch.com,460,91,90,1-2 Weeks,United States,Yes,No,Feature
+ELLE,elle.com,10235,91,90,3-5 Days,United States,No,No,"Feature, Press Release"
+Coindesk,coindesk.com,15640,91,90,1-2 Weeks,Global,Yes,No,Feature
+Investing.com,https://www.investing.com,345,91,89,1 Day,United States,Yes,No,Press Release
+The Hindu,https://www.thehindu.com,1035,91,89,1 Week,India,Yes,No,Feature
+Sportstar,https://sportstar.thehindu.com,1035,91,89,1 Week,India,Yes,No,Feature
+The Next Web,thenextweb.com,2070,91,89,2-3 Days,United States,No,No,Feature
+HowToGeek,howtogeek.com,10120,91,89,1 Week,United States,Yes,No,Feature
+Live Mint,livemint.com,1265,91,88,1 Week,India,Yes,No,Feature
+Bustle,bustle.com,1840,91,88,1 Week,United States,No,Yes,Feature
+Bustle,bustle.com,3450,91,88,1 Week,United States,No,Yes,Listicle
+Outlook India,outlookindia.com,1035,91,87,1 Week,India,No,No,Feature
+Mercury News,mercurynews.com,1610,91,87,3-5 Days,United States,Yes,No,Feature
+Slashdot,slashdot.org,4255,91,87,1-2 Weeks,United States,No,Yes,"Feature, Includes Social Post"
+Make Use Of,makeuseof.com,10120,91,87,1 Week,United States,Yes,No,Feature
+The Jerusalem Post (JPost),jpost.com,1150,91,86,1 Week,Israel,Discrete,Yes,Feature
+Reader's Digest,rd.com,2760,91,86,1-2 Weeks,United States,No,No,Feature
+Times of Israel,timesofisrael.com,2990,91,86,3-5 Days,Israel,Yes,No,Feature
+Polygon.com,polygon.com,38870,91,86,1 Week,United States,Yes,No,Feature
+Detroit Free Press,https://freep.com/press-release,115,91,85,2-3 Days,United States,Yes,No,Press Release
+Detroit Free Press,freep.com,230,91,85,1-2 Weeks,United States,No,No,Feature
+Android Police,androidpolice.com,10120,91,83,1 Week,United States,Yes,No,Feature
+Hello! Canada,https://hellomagazine.com/ca,2760,91,81,1-2 Weeks,Canada,No,Yes,Feature
+Globenewswire.com,globenewswire.com,415,90,92,3-5 Days,Global,No,No,Feature
+The Balance,thebalancemoney.com,10350,90,90,1 Week,United States,No,Yes,Feature
+The Hill,thehill.com,16215,90,90,1 Week,United States,No,No,Feature
+Investing.com,investing.com,2760,90,89,1-2 Weeks,United States,No,No,Feature
+Investing.com (Australia),au.investing.com,2760,90,89,1-2 Weeks,Australia,No,No,Feature
+Investing.com (China),cn.investing.com,2760,90,89,1-2 Weeks,China,No,No,Feature
+Investing.com (Canada),ca.investing.com,2760,90,89,1-2 Weeks,Canada,No,No,Feature
+Investing.com (Hong Kong),hk.investing.com,2760,90,89,1-2 Weeks,Hong Kong,No,No,Feature
+Investing.com (United Kingdom),uk.investing.com,2760,90,89,1-2 Weeks,UK,No,No,Feature
+Harper's BAZAAR,harpersbazaar.com,8855,90,89,3-5 Days,United States,No,No,"Feature, Press Release"
+Cosmopolitan,cosmopolitan.com,28175,90,89,3-5 Days,United States,No,No,"Feature, Press Release"
+GQ,gq.com,19435,90,88,2-4 Weeks,United States,No,No,Feature
+Miami Herald,miamiherald.com,170,90,87,2-3 Days,United States,Yes,No,Press Release
+Arizona Central,https://azcentral.com/press-release,115,90,86,2-3 Days,United States,Yes,No,Press Release
+Arizona Central,azcentral.com,230,90,86,1-2 Weeks,United States,No,No,Feature
+India Today Malayalam,https://malayalam.indiatoday.in,690,90,86,1 Week,India,Yes,No,Feature
+India Today,https://www.indiatoday.in,1035,90,86,1 Week,India,Yes,No,Feature
+Baltimore Sun,baltimoresun.com,1610,90,86,3-5 Days,United States,Yes,No,Feature
+Miami Herald,miamiherald.com,1840,90,86,1 Week,United States,No,Yes,Feature
+Glamour,glamour.com,7820,90,86,2-4 Weeks,United States,No,No,Feature
+Glamour,glamour.com,10925,90,86,2-4 Weeks,United States,No,No,Listicle
+Foreign Policy,foreignpolicy.com,34615,90,86,3-5 Days,United States,No,Yes,"Feature, Press Release"
+National Post,nationalpost.com,3450,90,85,2-4 Weeks,Canada,Yes,No,Feature
+Gulf News,gulfnews.com,3795,90,85,1-2 Weeks,UAE,No,Yes,Press Release
+US Weekly,usmagazine.com,6325,90,84,1-2 Weeks,United States,No,Yes,Feature
+US Weekly,usmagazine.com,7820,90,84,1-2 Weeks,United States,No,Yes,Listicle
+Page Six,pagesix.com,3885,90,83,1-2 Weeks,United States,No,No,"Feature, Includes Social Post"
+Zee News,https://zeenews.india.com,575,90,82,1 Week,India,Yes,Yes,Feature
+Zee News Hindi,https://zeenews.india.com/hindi,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Marathi,https://zeenews.india.com/marathi,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Gujarati,https://zeenews.india.com/gujarati,575,90,82,1 Week,India,Yes,No,Feature
+India.com,https://www.india.com,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Bengali,https://zeenews.india.com/bengali,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Tamil,https://zeenews.india.com/tamil,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Malayalam,https://zeenews.india.com/malayalam,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Telugu,https://zeenews.india.com/telugu,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Kannada,https://zeenews.india.com/kannada,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Odia,https://zeenews.india.com/hindi/zeeodisha,575,90,82,1 Week,India,Yes,No,Feature
+Zee News Punjabi,https://zeenews.india.com/hindi/zeephh,575,90,82,1 Week,India,Yes,No,Feature
+IB Times (UK),ibtimes.co.uk,1470,90,82,2-3 Days,UK,No,No,Feature
+Decider,decider.com,4255,90,77,1-2 Weeks,United States,No,No,Feature
+Cointelegraph,cointelegraph.com,400,89,89,3-5 Days,United States,No,Yes,"Feature, Press Release"
+Business Standard,https://www.business-standard.com,460,89,89,1 Week,India,Yes,No,"Feature, No Link"
+Business Standard,https://www.business-standard.com,805,89,89,1 Week,India,Yes,No,Feature
+The Irish Times,irishtimes.com,10350,89,89,3-5 Days,Ireland,No,No,"Feature, Press Release"
+Dezeen,dezeen.com,23230,89,89,1 Week,UK,No,Yes,Feature
+New Scientist,newscientist.com,28060,89,89,1 Week,UK,No,No,Feature
+Daily Mail,dailymail.co.uk,32775,89,89,1 Week,UK,No,No,Feature
+Digital Journal,https://www.digitaljournal.com,265,89,86,2-3 Days,Global,Yes,No,Press Release
+Moneycontrol,https://www.moneycontrol.com,2300,89,86,1 Week,India,Yes,No,Feature
+Complex.com,https://complex.com,3680,89,86,1-2 Weeks,United States,No,Yes,Feature
+Milwaukee Journal Sentinel,https://jsonline.com/press-release,115,89,84,2-3 Days,United States,Yes,No,Press Release
+Inquirer,usa.inquirer.net,1150,89,84,3-5 Days,United States,Discrete,No,Feature
+Milwaukee Journal Sentinel,jsonline.com,1195,89,84,1-2 Weeks,United States,No,Yes,Feature
+OC Register,ocregister.com,1610,89,84,1-2 Weeks,United States,Discrete,No,Feature
+Digital Photography Review,dpreview.com,3450,89,83,1 Week,United States,No,Yes,Feature
+The Epoch Times,theepochtimes.com,5865,89,83,1-2 Weeks,United States,Yes,No,Feature
+Forbes Mexico,forbes.com.mx,2760,89,82,1-2 Weeks,Mexico,Discrete,No,Feature
+Forbes Mexico,forbes.com.mx,6095,89,82,1-2 Weeks,Mexico,Discrete,No,Listicle
+HuffPost France,huffingtonpost.fr,30590,89,82,3-5 Days,France,No,No,"Feature, Press Release"
+Estado de Minas,em.com.br,1035,89,80,1 Week,Brazil,No,Yes,Feature
+Liverpool Echo,liverpoolecho.co.uk,5060,89,80,1 Week,UK,No,No,Feature
+CBR,cbr.com,10120,89,80,1 Week,United States,Yes,No,Feature
+PCWorld,pcworld.com,10580,88,88,2-4 Weeks,United States,No,Yes,Feature
+The Daily Beast,thedailybeast.com,11960,88,88,1 Week,United States,No,No,Feature
+Daily Express,express.co.uk,13110,88,88,1 Week,UK,No,No,Feature
+Metro,metro.co.uk,19550,88,88,1 Week,UK,No,Yes,Feature
+The Hacker News,https://thehackernews.com,4600,88,87,1-2 Weeks,United States,No,Yes,Feature
+Benzinga,https://www.benzinga.com,265,88,86,2-3 Days,United States,Yes,No,Press Release
+Benzinga,benzinga.com,1150,88,86,1-2 Weeks,United States,No,No,"Feature, Contributor"
+Hypebeast,hypebeast.com,57040,88,86,1 Week,United States,No,Yes,Feature
+Bitcoin.com,news.bitcoin.com,2760,88,85,2-3 Days,Global,Discrete,No,Press Release
+Financial Post,financialpost.com,3450,88,85,2-4 Weeks,Canada,Yes,No,Feature
+Geekwire,geekwire.com,3680,88,85,1-2 Weeks,Global,Discrete,No,Feature
+Geekwire,geekwire.com,3795,88,85,1-2 Weeks,Global,Discrete,No,Listicle
+Bitcoin.com,bitcoin.com,3885,88,85,2-3 Days,Global,Yes,Yes,Feature
+Screenrant,screenrant.com,15640,88,85,1 Week,United States,Yes,No,Feature
+The Detroit News,https://www.detroitnews.com/press-release,115,88,84,2-3 Days,United States,Yes,No,Press Release
+Sun Sentinel,sun-sentinel.com,1610,88,83,1-2 Weeks,United States,Discrete,No,Feature
+La Croix,la-croix.com,4600,88,83,1 Week,France,No,Yes,Feature
+Collider,collider.com,10120,88,83,1 Week,United States,Yes,No,Feature
+Elite Daily,elitedaily.com,1840,88,82,1 Week,United States,No,Yes,Feature
+Elite Daily,elitedaily.com,3450,88,82,1 Week,United States,No,Yes,Listicle
+DNA India,https://www.dnaindia.com,575,88,81,1 Week,India,Yes,Yes,Feature
+Daily Caller,dailycaller.com,1565,88,81,3-5 Days,Global,No,Yes,Feature
+Toronto Sun,torontosun.com,3450,88,81,2-4 Weeks,Canada,Yes,No,Feature
+talkSPORT,https://talksport.com,9430,88,79,1-2 Weeks,UK,Discrete,No,Feature
+Pocket-lint,pocket-lint.com,10120,88,79,1 Week,United States,Yes,No,Feature
+O Tempo,otempo.com.br,1150,88,78,1 Week,Brazil,No,Yes,Feature
+Perez Hilton,perezhilton.com,2760,88,75,1 Week,United States,No,Yes,Feature
+DualShockers,dualshockers.com,10120,88,72,1 Week,United States,Yes,No,Feature
+San Francisco Chronicle,sfchronicle.com,805,87,89,1-2 Weeks,United States,Yes,No,Feature
+CIO,cio.com,3680,87,89,3-5 Days,United States,No,No,Feature
+CIO,cio.com,4255,87,89,2-4 Weeks,United States,No,Yes,Feature
+WWD,wwd.com,7130,87,88,1-2 Weeks,United States,Discrete,No,Feature
+WWD,wwd.com,7590,87,88,1-2 Weeks,United States,Discrete,No,Listicle
+HackerNoon,hackernoon.com,805,87,87,1 Week,Global,No,No,Feature
+TheStreet.com,thestreet.com,1840,87,87,2-3 Days,United States,Yes,No,Feature
+Estadão,estadao.com.br,3105,87,87,1 Week,Brazil,No,Yes,Feature
+TheStreet.com,thestreet.com,3450,87,87,2-3 Days,United States,Yes,No,Listicle
+Neue Zürcher Zeitung,nzz.ch,9085,87,87,3-5 Days,Switzerland,No,No,"Feature, Press Release"
+Tom's Guide,tomsguide.com,14720,87,87,1 Week,United States,No,No,Feature
+Digital Journal,digitaljournal.com,745,87,86,3-5 Days,Global,No,Yes,"Feature, Contributor"
+designboom,designboom.com,3680,87,85,1 Week,United States,No,Yes,Feature
+The Detroit News,detroitnews.com,2300,87,84,1-2 Weeks,United States,No,No,Feature
+Orlando Sentinel,orlandosentinel.com,1610,87,83,1-2 Weeks,United States,Discrete,No,Feature
+Khaleej Times,https://www.khaleejtimes.com,2300,87,83,1 Week,UAE,No,Yes,Feature
+The Charlotte Observer,charlotteobserver.com,170,87,82,2-3 Days,United States,Yes,No,Press Release
+The Tribune India,tribuneindia.com,460,87,82,2-3 Days,India,No,No,Feature
+Herald Scotland,https://www.heraldscotland.com,1380,87,82,1-2 Weeks,UK,Discrete,No,Feature
+Charlotte Observer,charlotteobserver.com,1840,87,82,3-5 Days,United States,No,Yes,Feature
+AV Club,avclub.com,2115,87,82,1-2 Weeks,United States,No,Yes,Feature
+Wisconsin State Journal,madison.com,1195,87,80,1 Week,United States,No,Yes,Feature
+Wisconsin State Journal,madison.com,1265,87,80,1 Week,United States,No,No,Feature
+The Canberra Times,canberratimes.com.au,2760,87,80,1 Week,Australia,No,Yes,Feature
+Distractify,distractify.com,920,87,76,3-5 Days,United States,No,Yes,Feature
+MorningStar,morningstar.com,345,86,89,2-3 Days,United States,Yes,Yes,Press Release
+Broadway World,broadwayworld.com,1035,86,88,1 Day,United States,No,No,Feature
+San Diego Union Tribune,sandiegouniontribune.com,1610,86,86,1-2 Weeks,United States,Discrete,No,Feature
+Irish Independent,independent.ie,12420,86,86,3-5 Days,Ireland,No,Yes,"Feature, Press Release"
+The Hindu BusinessLine,https://www.thehindubusinessline.com,1035,86,85,1 Week,India,Yes,No,Feature
+The Sacramento Bee,sacbee.com,170,86,84,2-3 Days,United States,Yes,No,Press Release
+The New Indian Express,https://www.newindianexpress.com,2300,86,84,1 Week,India,Yes,No,Feature
+STL Today,stltoday.com,1195,86,83,1 Week,United States,No,Yes,Feature
+STL Today,stltoday.com,1265,86,83,1 Week,United States,No,No,Feature
+Vancouver Sun,vancouversun.com,3450,86,83,2-4 Weeks,Canada,Yes,No,Feature
+The Kansas City Star,kansascity.com,170,86,82,2-3 Days,United States,Yes,No,Press Release
+Paste Magazine,pastemagazine.com,2115,86,82,1-2 Weeks,United States,No,Yes,Feature
+Palm Beach Post,https://palmbeachpost.com/press-release,115,86,81,2-3 Days,United States,Yes,No,Press Release
+GameRant,gamerant.com,10925,86,81,1 Week,United States,Yes,No,Feature
+MovieWeb,movieweb.com,10120,86,78,1 Week,United States,Yes,No,Feature
+IB Times (India),ibtimes.co.in,805,86,73,3-5 Days,India,No,No,Feature
+GizBot,http://www.gizbot.com,460,86,65,1 Week,India,No,No,Feature
+elDiario.es,eldiario.es,2760,85,85,1 Week,Spain,No,Yes,Feature
+The Sacramento Bee,sacbee.com,1840,85,84,3-5 Days,United States,No,Yes,Feature
+The Tennessean,https://tennessean.com/press-release,115,85,83,2-3 Days,United States,Yes,No,Press Release
+Podomatic,podomatic.com,100,85,82,1 Day,United States,No,Yes,Feature
+Cincinnati News,https://cincinnati.com/press-release,115,85,82,2-3 Days,United States,Yes,No,Press Release
+The Des Moines Register,https://desmoinesregister.com/press-release,115,85,82,2-3 Days,United States,Yes,No,Press Release
+Village Voice,villagevoice.com,1150,85,82,1 Day,United States,No,No,Feature
+Kansas City Star,kansascity.com,1840,85,82,3-5 Days,United States,No,Yes,Feature
+Mic,mic.com,1840,85,82,1 Week,United States,No,Yes,Feature
+Village Voice,villagevoice.com,3220,85,82,1 Day,United States,No,Yes,Feature
+Mic,mic.com,3450,85,82,1 Week,United States,No,Yes,Listicle
+Sporting News,sportingnews.com,5060,85,82,1 Week,United States,No,Yes,Feature
+Vogue France,vogue.fr,65550,85,82,3-5 Days,France,No,No,"Feature, Press Release"
+Palm Beach Post,palmbeachpost.com,230,85,81,1-2 Weeks,United States,No,No,Feature
+Boston Herald,bostonherald.com,1610,85,81,1-2 Weeks,United States,Discrete,No,Feature
+Macleans,https://macleans.ca,2760,85,81,1-2 Weeks,Canada,No,Yes,Feature
+Calgary Herald,calgaryherald.com,3450,85,81,2-4 Weeks,Canada,Yes,No,Feature
+Le Journal de Montréal,journaldemontreal.com,7475,85,81,3-5 Days,Canada,No,Yes,"Feature, Press Release"
+Mid-Day,mid-day.com,690,85,80,2-3 Days,United States,Yes,No,Feature
+Mid-Day,mid-day.com,1035,85,80,2-3 Days,United States,Yes,Yes,Feature
+Medical Daily,medicaldaily.com,2300,85,80,1-2 Weeks,Global,No,No,Feature
+Arabian Business,arabianbusiness.com,2760,85,80,2-4 Weeks,UAE,No,No,Feature
+Ottawa Citizen,ottawacitizen.com,3450,85,80,2-4 Weeks,Canada,Yes,No,Feature
+Footwear News,footwearnews.com,19320,85,80,1 Week,United States,No,Yes,Feature
+SlashFilm,slashfilm.com,10925,85,79,1 Week,United States,No,Yes,Feature
+Spin Magazine,spinmagazine.com,1610,85,78,1 Week,United States,No,Yes,Feature
+Chatelaine,https://chatelaine.com,2760,85,77,1-2 Weeks,Canada,No,Yes,Feature
+Chatelaine FR,https://fr.chatelaine.com,2760,85,77,1-2 Weeks,Canada,No,Yes,Feature
+Maxim Full Feature,maxim.com,4255,85,77,2-4 Weeks,United States,No,No,Feature
+Maxim Full Feature,maxim.com,7590,85,77,2-4 Weeks,United States,No,No,Listicle
+Pulse.ng,pulse.ng,1150,85,74,2-3 Days,Nigeria,No,No,Feature
+The Times of India,timesofindia.com,2300,84,92,1 Week,India,Yes,No,Feature
+Family Handyman,familyhandyman.com,2760,84,85,1-2 Weeks,United States,No,No,Feature
+Taste of Home,tasteofhome.com,2760,84,85,1-2 Weeks,United States,No,No,Feature
+Marie Claire France,marieclaire.fr,4945,84,84,3-5 Days,France,No,Yes,"Feature, Press Release"
+AppleInsider,appleinsider.com,22310,84,84,1 Week,United States,No,Yes,Feature
+The Week,theweek.com,22425,84,84,1 Week,United States,No,No,Feature
+North Jersey News,https://northjersey.com/press-release,115,84,82,2-3 Days,United States,Yes,No,Press Release
+Cincinnati News,cincinnati.com,230,84,82,1-2 Weeks,United States,No,Yes,Feature
+Jezebel.com,jezebel.com,2115,84,82,1-2 Weeks,United States,No,Yes,Feature
+The Oklahoman,https://oklahoman.com/press-release,115,84,81,2-3 Days,United States,Yes,No,Press Release
+Fort Worth Star-Telegram,star-telegram.com,170,84,80,2-3 Days,United States,Yes,No,Press Release
+Montreal Gazette,montrealgazette.com,3450,84,80,2-4 Weeks,Canada,Yes,No,Feature
+Asbury Park Press,https://app.com/press-release,115,84,79,2-3 Days,United States,Yes,No,Press Release
+Ask Men (Profile Post Only),askmen.com,2760,84,79,1-2 Weeks,United States,Yes,No,Feature
+Lexington Herald-Leader,kentucky.com,170,84,78,2-3 Days,United States,Yes,No,Press Release
+Knox News,knoxnews.com,230,84,78,1-2 Weeks,United States,No,Yes,Feature
+Lexington Herald-Leader,kentucky.com,1840,84,78,3-5 Days,United States,No,Yes,Feature
+Edmonton Journal,edmontonjournal.com,2760,84,78,2-4 Weeks,Canada,Yes,No,Feature
+GialloZafferano,giallozafferano.it,1265,84,77,1 Week,Italy,No,Yes,Feature
+Muscle & Fitness,muscleandfitness.com,2760,84,76,1-2 Weeks,United States,No,Yes,"Feature, Includes Social Post"
+Muscle & Fitness,muscleandfitness.com,4600,84,76,1-2 Weeks,United States,Yes,Yes,"Listicle, Includes Social Post"
+Oneindia Hindi,https://hindi.oneindia.com,400,84,75,1 Week,India,No,No,Feature
+Oneindia Gujarati,https://gujarati.oneindia.com,400,84,75,1 Week,India,No,No,Feature
+Oneindia Kannada,https://kannada.oneindia.com,400,84,75,1 Week,India,No,No,Feature
+Oneindia Malayalam,https://malayalam.oneindia.com,400,84,75,1 Week,India,No,No,Feature
+Oneindia Odia,https://odia.oneindia.com,400,84,75,1 Week,India,No,No,Feature
+Oneindia Tamil,https://tamil.oneindia.com,400,84,75,1 Week,India,No,No,Feature
+Oneindia,https://www.oneindia.com,460,84,75,1 Week,India,No,No,Feature
+Oneindia Bengali,https://bengali.oneindia.com,460,84,75,1 Week,India,No,No,Feature
+NRC,nrc.nl,4715,83,86,3-5 Days,Netherlands,No,Yes,"Feature, Press Release"
+Robb Report (Africa),africa.robbreport.com,1380,83,85,1-2 Weeks,Africa,No,Yes,Feature
+New Statesman,https://newstatesman.com,7590,83,84,1-2 Weeks,UK,Yes,Yes,Feature
+The Tennessean,tennessean.com,230,83,83,1-2 Weeks,United States,No,No,Feature
+Deccan Herald,https://www.deccanherald.com,460,83,83,1 Week,India,Yes,No,Feature
+Inverse,inverse.com,1840,83,83,1 Week,United States,No,Yes,Feature
+La Voix du Nord,lavoixdunord.fr,1840,83,83,1 Week,France,No,Yes,Feature
+Kurier,kurier.at,2645,83,83,3-5 Days,Austria,No,Yes,"Feature, Press Release"
+Inverse,inverse.com,3450,83,83,1 Week,United States,No,Yes,Listicle
+Le Temps,letemps.ch,4255,83,83,3-5 Days,Switzerland,No,No,"Feature, Press Release"
+Autonews,autonews.com,6785,83,83,1 Week,United States,No,Yes,Feature
+Irish Examiner,irishexaminer.com,10350,83,83,3-5 Days,Ireland,No,No,"Feature, Press Release"
+Blick,blick.ch,10810,83,83,3-5 Days,Switzerland,No,No,"Feature, Press Release"
+City A.M.,cityam.com,12190,83,83,1 Week,UK,No,Yes,Feature
+ELLE France,elle.fr,15870,83,83,3-5 Days,France,No,No,"Feature, Press Release"
+Indianapolis Star,https://indystar.com/press-release,115,83,82,2-3 Days,United States,Yes,No,Press Release
+The News & Observer,newsobserver.com,170,83,82,2-3 Days,United States,Yes,No,Press Release
+Indianapolis Star,indystar.com,230,83,82,1-2 Weeks,United States,No,Yes,Feature
+Tech Times,techtimes.com,1380,83,82,2-3 Days,Global,No,Yes,Feature
+Hartford Courant,courant.com,1610,83,82,3-5 Days,United States,Discrete,No,Feature
+Louisville News,https://courier-journal.com/press-release,115,83,81,2-3 Days,United States,Yes,No,Press Release
+Golf Digest,https://www.golfdigest.com,5060,83,81,1-2 Weeks,United States,Discrete,Yes,Feature
+Seattle Pi,seattlepi.com,805,83,80,1-2 Weeks,United States,Yes,No,Feature
+Jagran English,https://english.jagran.com,805,83,80,1 Week,India,Yes,No,Feature
+LA Magazine (LA Mag),lamag.com,1565,83,80,1-2 Weeks,United States,No,Yes,Feature
+Fort Worth Star-Telegram,star-telegram.com,1840,83,80,3-5 Days,United States,No,Yes,Feature
+Street Insider,streetinsider.com,35,83,79,1 Day,United States,No,No,Feature
+Deccan Chronicle,https://www.deccanchronicle.com,690,83,79,1 Week,India,Yes,Yes,Feature
+Canada.com,canada.com,2760,83,79,2-4 Weeks,Canada,Yes,No,Feature
+IPS News,ipsnews.net,35,83,78,1 Day,Global,No,Yes,Feature
+Knox News,https://knoxnews.com/press-release,115,83,78,2-3 Days,United States,Yes,No,Press Release
+The Journal News,https://lohud.com/press-release,115,83,78,2-3 Days,United States,Yes,No,Press Release
+India TV News,https://www.indiatvnews.com,920,83,78,1 Week,India,Yes,No,Feature
+Mediaite,mediaite.com,2185,83,78,1-2 Weeks,United States,Discrete,No,Feature
+The Clarion-Ledger,https://clarionledger.com/press-release,115,83,77,2-3 Days,United States,Yes,No,Press Release
+The Quint,https://www.thequint.com,690,83,77,1 Week,India,Yes,No,Feature
+Worcester Telegram,https://telegram.com/press-release,115,82,87,2-3 Days,United States,Yes,No,Press Release
+The Columbus Dispatch,https://dispatch.com/press-release,115,82,83,2-3 Days,United States,Yes,No,Press Release
+The Des Moines Register,desmoinesregister.com,1195,82,82,1-2 Weeks,United States,No,Yes,Feature
+The News & Observer,newsobserver.com,1840,82,82,3-5 Days,United States,No,Yes,Feature
+El Economista,eleconomista.com.mx,1840,82,82,1 Week,Mexico,No,Yes,Feature
+National Geographic España,nationalgeographic.com.es,3220,82,82,1 Week,Spain,No,Yes,Feature
+El Universal,eluniversal.com.mx,3565,82,82,1 Week,Mexico,No,Yes,Feature
+Manchester Evening News,manchestereveningnews.co.uk,7475,82,82,1 Week,UK,No,No,Feature
+WalesOnline,walesonline.co.uk,7475,82,82,1 Week,UK,No,No,Feature
+Daily Star,dailystar.co.uk,12995,82,82,1 Week,UK,No,No,Feature
+Crain's New York Business,crainsnewyork.com,26795,82,82,1 Week,United States,No,Yes,Feature
+The Oklahoman,oklahoman.com,230,82,81,1-2 Weeks,United States,No,No,Feature
+Times Now,https://www.timesnownews.com,1150,82,81,1 Week,India,No,No,Feature
+Times Now Bengali,https://bengali.timesnownews.com,1150,82,81,1 Week,India,No,No,Feature
+Times Now Telugu,https://telugu.timesnownews.com,1150,82,81,1 Week,India,No,No,Feature
+Times Now Auto,https://www.timesnownews.com/auto,1150,82,81,1 Week,India,No,No,Feature

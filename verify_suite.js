@@ -297,7 +297,7 @@ const uxTests = [
   { test: css.includes('font-size: 16px !important;') && css.includes('.form-input,'), name: 'Item 12+10: Mobile input font size >=16px to prevent iOS Safari auto-zoom' },
 
   // 2. Meta description (150-160 chars, sales-focused)
-  { test: metaDesc.length >= 140 && metaDesc.length <= 165 && metaDesc.includes('Guaranteed media placements') && metaDesc.includes('2,125+'), name: `Item 2: Sales-focused meta description within 150-160 chars (actual: ${metaDesc.length} chars)` },
+  { test: metaDesc.length >= 140 && metaDesc.length <= 165 && metaDesc.includes('Guaranteed media placements') && metaDesc.includes('1,700+'), name: `Item 2: Sales-focused meta description within 150-160 chars (actual: ${metaDesc.length} chars)` },
 
   // 4. Page titles (<=60 chars, format "Page Purpose — Digital PRs")
   { test: pageTitle.length <= 60 && pageTitle.includes('— Digital PRs') && pageTitle.includes('Guaranteed'), name: `Item 4: Unique page title formatted 'Page Purpose — Digital PRs' <=60 chars (actual: "${pageTitle}", ${pageTitle.length} chars)` },

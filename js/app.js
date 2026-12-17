@@ -1,5 +1,5 @@
 /**
- * DIGITAL PRs | Luxury Guaranteed PR Agency Interactive Engine
+ * GrokXSEO | Interactive Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initCookieConsentAndAnalytics();
   initDarkMode();
+  initHeroInteraction();
+  initStickyJumpBar();
 });
 
 /* ==========================================================================
@@ -279,12 +281,12 @@ function initNavbar() {
 
 
 /* ==========================================================================
-   2. Interactive Publications Directory & Live Google Sheet Explorer (1,900+ Outlets)
+   2. Interactive Publications Directory (380+ listings)
    ========================================================================== */
 
-const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQNAdZxRfaxM1Viyd4kexyYQ4olvxtfpdtzOyBdRfhMj24nZoGXPLlB-x8HirJno_M0haOirqaSSo8_/pub?gid=0&single=true&output=csv';
-const CACHE_KEY_DATA = 'digital_prs_pub_cache_data_v4';
-const CACHE_KEY_TIME = 'digital_prs_pub_cache_time_v4';
+const GOOGLE_SHEET_CSV_URL = 'data/publications.csv?v=1'; // same-origin trimmed catalogue (no external sheet)
+const CACHE_KEY_DATA = 'grokxseo_pub_cache_data_v5';
+const CACHE_KEY_TIME = 'grokxseo_pub_cache_time_v5';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes revalidation
 
 // Curated official and verified high-res masthead logo mappings
@@ -440,7 +442,7 @@ function resolvePublicationLogo(name, rawUrl, domain) {
     }
   }
 
-  // 3. Normalized root domain resolution for all 1,900+ publications
+  // 3. Normalized root domain resolution for all listed publications
   if (rootDomain) {
     return {
       logoUrl: `https://unavatar.io/${rootDomain}`,
@@ -518,14 +520,14 @@ function stripHtml(str) {
 }
 
 const FALLBACK_PUBLICATIONS = [
-  { name: 'Medium', url: 'https://medium.com', domain: 'medium.com', price: 20.70, priceFormatted: '$20.70', da: 95, dr: 94, tat: '1 Day', region: 'Global', sponsored: 'No', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/medium.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://medium.com&size=128' },
-  { name: 'Forbes', url: 'https://forbes.com', domain: 'forbes.com', price: 5040, priceFormatted: '$5,040', da: 94, dr: 92, tat: '3-5 Days', region: 'Global', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/forbes.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://forbes.com&size=128' },
-  { name: 'Business Insider', url: 'https://markets.businessinsider.com', domain: 'businessinsider.com', price: 303.60, priceFormatted: '$303.60', da: 94, dr: 92, tat: '3-5 Days', region: 'United States', sponsored: 'Discrete', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/businessinsider.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128' },
-  { name: 'Business Insider Africa', url: 'https://africa.businessinsider.com', domain: 'businessinsider.com', price: 1000.50, priceFormatted: '$1,000.50', da: 94, dr: 92, tat: '1 Week', region: 'Africa', sponsored: 'No', dofollow: true, notes: 'Raised', aeo: true, logoUrl: 'https://unavatar.io/businessinsider.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128' },
-  { name: 'Reuters', url: 'https://reuters.com', domain: 'reuters.com', price: 1738.80, priceFormatted: '$1,738.80', da: 94, dr: 92, tat: '1-2 Weeks', region: 'United States', sponsored: 'Yes', dofollow: true, notes: 'Press Release', aeo: true, logoUrl: 'https://unavatar.io/reuters.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://reuters.com&size=128' },
-  { name: 'TechCrunch', url: 'https://techcrunch.com', domain: 'techcrunch.com', price: 4080, priceFormatted: '$4,080', da: 92, dr: 91, tat: '3-4 Days', region: 'United States', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/techcrunch.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://techcrunch.com&size=128' },
-  { name: 'Mirror', url: 'https://directory.mirror.co.uk/', domain: 'mirror.co.uk', price: 53.82, priceFormatted: '$53.82', da: 94, dr: 90, tat: '3-5 days', region: 'UK', sponsored: 'No', dofollow: true, notes: '', aeo: true, logoUrl: 'https://unavatar.io/mirror.co.uk', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://mirror.co.uk&size=128' },
-  { name: 'USA Today', url: 'https://www.usatoday.com/', domain: 'usatoday.com', price: 3670.80, priceFormatted: '$3,670.80', da: 94, dr: 92, tat: '1-2 Weeks', region: 'Global', sponsored: 'No', dofollow: false, notes: '', aeo: true, logoUrl: 'https://unavatar.io/usatoday.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://usatoday.com&size=128' }
+  { name: 'Forbes', url: 'https://forbes.com', domain: 'forbes.com', price: 12420, priceFormatted: '$12,420', da: 94, dr: 94, tat: '1 Week', region: 'United States', sponsored: 'No', dofollow: false, notes: 'Feature', aeo: true, logoUrl: 'https://unavatar.io/forbes.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://forbes.com&size=128' },
+  { name: 'Yahoo Finance', url: 'https://finance.yahoo.com', domain: 'yahoo.com', price: 175, priceFormatted: '$175', da: 93, dr: 94, tat: '2-3 Days', region: 'USA', sponsored: 'Yes', dofollow: false, notes: 'Press Release', aeo: true, logoUrl: 'https://unavatar.io/yahoo.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://yahoo.com&size=128' },
+  { name: 'Business Insider Africa', url: 'https://africa.businessinsider.com', domain: 'businessinsider.com', price: 920, priceFormatted: '$920', da: 94, dr: 92, tat: '1 Week', region: 'Africa', sponsored: 'No', dofollow: true, notes: 'Feature', aeo: true, logoUrl: 'https://unavatar.io/businessinsider.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128' },
+  { name: 'Mashable (NL)', url: 'https://nl.mashable.com', domain: 'mashable.com', price: 345, priceFormatted: '$345', da: 93, dr: 91, tat: '2-3 Days', region: 'Netherlands', sponsored: 'No', dofollow: true, notes: 'Feature', aeo: true, logoUrl: 'https://unavatar.io/mashable.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://mashable.com&size=128' },
+  { name: 'Entrepreneur (UK)', url: 'https://uk.entrepreneur.com', domain: 'entrepreneur.com', price: 2875, priceFormatted: '$2,875', da: 92, dr: 91, tat: '1 Week', region: 'UK', sponsored: 'No', dofollow: true, notes: 'Feature, Staff-written', aeo: true, logoUrl: 'https://unavatar.io/entrepreneur.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://entrepreneur.com&size=128' },
+  { name: 'Reuters', url: 'https://reuters.com', domain: 'reuters.com', price: 1655, priceFormatted: '$1,655', da: 94, dr: 93, tat: '2-3 Days', region: 'United States', sponsored: 'Yes', dofollow: false, notes: 'Press Release', aeo: true, logoUrl: 'https://unavatar.io/reuters.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://reuters.com&size=128' },
+  { name: 'USA Today', url: 'https://usatoday.com', domain: 'usatoday.com', price: 135, priceFormatted: '$135', da: 94, dr: 92, tat: '1 Day', region: 'United States', sponsored: 'Yes', dofollow: false, notes: 'Press Release', aeo: true, logoUrl: 'https://unavatar.io/usatoday.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://usatoday.com&size=128' },
+  { name: 'Digital Trends', url: 'https://digitaltrends.com', domain: 'digitaltrends.com', price: 3220, priceFormatted: '$3,220', da: 92, dr: 89, tat: '1-2 Weeks', region: 'United States', sponsored: 'No', dofollow: true, notes: 'Feature', aeo: true, logoUrl: 'https://unavatar.io/digitaltrends.com', fallbackUrl: 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://digitaltrends.com&size=128' },
 ];
 
 // Global references for testing and backward compatibility
@@ -864,10 +866,10 @@ function initPublicationsExplorer() {
         await new Promise(r => setTimeout(r, 600));
       }
     }
-    throw new Error('Google Sheet fetch failed after retry');
+    throw new Error('Publications data fetch failed after retry');
   }
 
-  // Fetch Live Google Sheet Data with 5-minute caching & dynamic column mapping
+  // Fetch publications data with 5-minute caching & dynamic column mapping
   async function loadPublicationsData() {
     let rawCsv = '';
 
@@ -1215,7 +1217,7 @@ function initPublicationsExplorer() {
           <div style="font-size: 36px; margin-bottom: 12px; color: var(--color-accent);">✦</div>
           <h4 style="font-size: 18px; color: var(--color-ink); margin-bottom: 8px;">No publications match your filter criteria</h4>
           <p style="font-size: 14px; color: var(--color-muted); max-width: 480px; margin: 0 auto 20px;">
-            We have commercial ties with 2,125+ outlets. Try clearing or widening your filters, or request custom unlisted mastheads via our Concierge.
+            Nothing matches those filters. Try clearing or widening them, or ask us about a publication that is not listed.
           </p>
           <button class="pub-reset-btn" style="border-style: solid; padding: 10px 24px; border-color: var(--color-accent); color: #024869; background: #e8f9fd; touch-action: manipulation; cursor: pointer;" onclick="document.getElementById('btnResetFilters').click()">
             Reset All Filters
@@ -1336,7 +1338,7 @@ function initPublicationsExplorer() {
   // Immediate pre-render with initial catalog (eliminates 0-of-0)
   applyFiltersAndRender();
 
-  // Start data loading from published Google Sheet
+  // Start data loading from the local catalogue
   loadPublicationsData();
 }
 
@@ -1406,25 +1408,25 @@ function initPricingToggle() {
       labelMonthly.classList.add('active');
       labelOneOff.classList.remove('active');
 
-      if (priceSingle) priceSingle.textContent = '990';
-      if (priceRankings) priceRankings.textContent = '1,500';
-      if (priceLogos) priceLogos.textContent = '3,000';
+      if (priceSingle) priceSingle.textContent = '175';
+      if (priceRankings) priceRankings.textContent = '920';
+      if (priceLogos) priceLogos.textContent = '12,420';
 
-      if (cadenceSingle) cadenceSingle.textContent = '/ one-off placement';
-      if (cadenceRankings) cadenceRankings.textContent = '/ month (18 Placements/yr)';
-      if (cadenceLogos) cadenceLogos.textContent = '/ month (Forbes & Vogue Tier)';
+      if (cadenceSingle) cadenceSingle.textContent = '/ Yahoo Finance release';
+      if (cadenceRankings) cadenceRankings.textContent = '/ Business Insider Africa feature';
+      if (cadenceLogos) cadenceLogos.textContent = '/ Forbes feature';
     } else {
       toggleBtn.classList.remove('monthly');
       labelOneOff.classList.add('active');
       labelMonthly.classList.remove('active');
 
-      if (priceSingle) priceSingle.textContent = '990';
-      if (priceRankings) priceRankings.textContent = '4,200';
-      if (priceLogos) priceLogos.textContent = '8,500';
+      if (priceSingle) priceSingle.textContent = '65';
+      if (priceRankings) priceRankings.textContent = '345';
+      if (priceLogos) priceLogos.textContent = '2,875';
 
-      if (cadenceSingle) cadenceSingle.textContent = '/ single feature';
-      if (cadenceRankings) cadenceRankings.textContent = '/ 3-Article Pack Bundle';
-      if (cadenceLogos) cadenceLogos.textContent = '/ Top Tier-1 Masthead Pack';
+      if (cadenceSingle) cadenceSingle.textContent = '/ entry press release';
+      if (cadenceRankings) cadenceRankings.textContent = '/ Mashable (NL) feature';
+      if (cadenceLogos) cadenceLogos.textContent = '/ Entrepreneur UK feature';
     }
   }
 
@@ -1584,7 +1586,6 @@ function initConsultationModal() {
       const refCode = 'BB-' + Math.floor(100000 + Math.random() * 900000);
 
       if (honeypot) {
-        console.warn('Spam detected.');
         return;
       }
       
@@ -1605,7 +1606,7 @@ function initConsultationModal() {
             </svg>
           </div>
           <h4>Strategy Session Reserved</h4>
-          <p>Thank you, <strong>${safeNameVal}</strong>. Your dedicated Digital PRs Campaign Director has been assigned.</p>
+          <p>Thank you, <strong>${safeNameVal}</strong>. A member of the GrokXSEO team will reply with your prices and dates.</p>
           <div style="background: rgba(56,198,236,0.1); border: 1px dashed var(--color-accent); border-radius: 8px; padding: 14px; margin: 20px 0; font-family: monospace; font-size: 14px; color: #024869;">
             Booking Confirmation Ref: <strong>${refCode}</strong>
           </div>
@@ -2038,7 +2039,8 @@ function initScrollReveal() {
   const elements = document.querySelectorAll('.quantum-reveal');
   if (!elements || elements.length === 0) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Reveal immediately on mobile and tablet (or if prefers-reduced-motion) to prevent blank screen
+  if (window.innerWidth <= 1024 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     elements.forEach(el => el.classList.add('revealed'));
     return;
   }
@@ -2051,13 +2053,18 @@ function initScrollReveal() {
       }
     });
   }, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.02,
+    rootMargin: '120px 0px 50px 0px'
   });
 
   elements.forEach(el => {
     observer.observe(el);
   });
+
+  // Safety fallback: reveal all elements after 400ms so content is never blank
+  setTimeout(() => {
+    elements.forEach(el => el.classList.add('revealed'));
+  }, 400);
 }
 
 /* ==========================================================================
@@ -2066,12 +2073,12 @@ function initScrollReveal() {
 function initCookieConsentAndAnalytics() {
   const cookieBanner = document.createElement('div');
   cookieBanner.id = 'cookieConsentBanner';
-  cookieBanner.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;background:#0a0a0a;color:#fff;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;z-index:9999;box-shadow:0 -2px 10px rgba(0,0,0,0.1);font-family:var(--font-body, "Inter", sans-serif);font-size:14px;';
+  cookieBanner.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#09090b;padding:14px 24px calc(14px + env(safe-area-inset-bottom, 0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;z-index:9999;box-shadow:0 -4px 24px rgba(0,0,0,0.06);border-top:1px solid rgba(0,0,0,0.08);font-family:var(--font-body, "Inter", sans-serif);font-size:14px;';
   cookieBanner.innerHTML = `
-    <div style="margin-bottom:8px;">We use cookies to improve your experience. <a href="/privacy.html" style="color:#17c964;text-decoration:underline;">Learn more</a>.</div>
-    <div style="display:flex;gap:12px;">
-      <button id="acceptCookiesBtn" style="background:#fff;color:#0a0a0a;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;">Accept</button>
-      <button id="declineCookiesBtn" style="background:transparent;color:#fff;border:1px solid #6b6b6b;padding:8px 16px;border-radius:6px;cursor:pointer;">Decline</button>
+    <div style="margin-bottom:8px;font-weight:500;">We use cookies to improve your experience. <a href="/privacy.html" style="color:var(--color-accent-text, #0369a1);text-decoration:underline;">Learn more</a>.</div>
+    <div style="display:flex;gap:10px;">
+      <button id="acceptCookiesBtn" style="background:#09090b;color:#fff;border:none;padding:7px 18px;border-radius:99px;cursor:pointer;font-weight:600;font-size:13px;">Accept</button>
+      <button id="declineCookiesBtn" style="background:transparent;color:#52525b;border:1px solid #d4d4d8;padding:7px 18px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:500;">Decline</button>
     </div>
   `;
   
@@ -2113,4 +2120,163 @@ function initDarkMode() {
       localStorage.setItem('theme', 'light');
     }
   });
+}
+
+/* ==========================================================================
+   21. Hero Text-Animation Interaction
+   ========================================================================== */
+function initHeroInteraction() {
+  const ring = document.querySelector('.carousel-ring');
+  const heroContent = document.querySelector('.alwayzz-hero-content');
+  const title = document.querySelector('.alwayzz-title');
+  const subtitle = document.querySelector('.alwayzz-subtitle');
+  const heroSection = document.querySelector('.alwayzz-hero-section');
+  
+  if (!ring || !heroContent || !title || !heroSection) return;
+
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isReducedMotion) return;
+
+  let targetMouseX = 0;
+  let targetMouseY = 0;
+  let currentMouseX = 0;
+  let currentMouseY = 0;
+
+  heroSection.addEventListener('mousemove', (e) => {
+    const rect = heroSection.getBoundingClientRect();
+    // Normalize -1 to 1
+    targetMouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    targetMouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+  });
+
+  heroSection.addEventListener('mouseleave', () => {
+    targetMouseX = 0;
+    targetMouseY = 0;
+  });
+
+  function update() {
+    requestAnimationFrame(update);
+    
+    currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+    currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+    let cardSwayX = 0;
+    let cardSwayZ = 0;
+    
+    // Retrieve existing CSS animation progress
+    const anims = ring.getAnimations ? ring.getAnimations() : [];
+    const t = (anims.length > 0 && anims[0].currentTime !== null) ? anims[0].currentTime : performance.now();
+    
+    // 40s duration (40000ms)
+    const progress = (t % 40000) / 40000;
+    
+    // 12 cards, rotating backwards
+    const cardAngle = progress * Math.PI * 2 * 12; 
+    
+    cardSwayX = Math.sin(cardAngle); 
+    cardSwayZ = Math.cos(cardAngle);
+    
+    // Reduce effect on smaller screens for performance and readability
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      title.style.transform = `translate3d(0, 0, 0)`;
+      title.style.textShadow = 'none';
+      if (subtitle) subtitle.style.transform = `translate3d(0, 0, 0)`;
+      heroContent.style.transform = 'none';
+      return;
+    }
+
+    // Title movement: Opposite to mouse + wobble from card passing
+    const titleMaxSwayX = 4; // px
+    const titleMouseX = currentMouseX * -12; 
+    const titleMouseY = currentMouseY * -6;
+    
+    const finalTitleX = titleMouseX + (cardSwayX * titleMaxSwayX);
+    const finalTitleY = titleMouseY;
+    
+    // Subtle scale pulsing
+    const finalTitleScale = 1 + (cardSwayZ * 0.003) + (currentMouseY * 0.005);
+    
+    // Subtitle movement: Different depth multiplier
+    const subMouseX = currentMouseX * -6;
+    const subMouseY = currentMouseY * -3;
+    const finalSubX = subMouseX + (cardSwayX * (titleMaxSwayX * 0.4));
+    const finalSubY = subMouseY;
+    
+    // Apply hardware-accelerated transforms
+    title.style.transform = `translate3d(${finalTitleX}px, ${finalTitleY}px, 0) scale(${finalTitleScale})`;
+    
+    // Dynamic soft text shadow when a card passes directly behind the text (Z peaks at 1)
+    const cardBehindFactor = Math.max(0, cardSwayZ); 
+    const shadowOpacity = cardBehindFactor * 0.15;
+    const isDarkMode = document.documentElement.classList.contains('dark-mode');
+    const shadowColor = isDarkMode ? '0,0,0' : '255,255,255';
+    title.style.textShadow = `0 4px 24px rgba(${shadowColor}, ${shadowOpacity})`;
+
+    if (subtitle) {
+      subtitle.style.transform = `translate3d(${finalSubX}px, ${finalSubY}px, 0)`;
+    }
+    
+    // Subtle 3D tilt for the entire hero content
+    const tiltX = currentMouseY * 1.5; 
+    const tiltY = currentMouseX * -1.5; 
+    
+    heroContent.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+    heroContent.style.transformStyle = 'preserve-3d';
+  }
+
+  update();
+}
+
+/* ==========================================================================
+   Sticky Quick-Jump Pill Bar Observer & Scroll Glider
+   ========================================================================== */
+function initStickyJumpBar() {
+  const jumpBar = document.querySelector('.sticky-jump-bar');
+  if (!jumpBar) return;
+
+  const pills = jumpBar.querySelectorAll('.jump-pill');
+  const sections = [];
+
+  pills.forEach(pill => {
+    const hash = pill.getAttribute('href');
+    if (hash && hash.startsWith('#')) {
+      const target = document.querySelector(hash);
+      if (target) {
+        sections.push({ pill, target, id: hash });
+      }
+    }
+  });
+
+  if (!sections.length) return;
+
+  const inner = jumpBar.querySelector('.jump-bar-inner');
+  const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        pills.forEach(p => p.classList.remove('active'));
+        const matched = sections.find(s => s.target === entry.target);
+        if (matched) {
+          matched.pill.classList.add('active');
+          if (inner) {
+            const pillLeft = matched.pill.offsetLeft;
+            const pillWidth = matched.pill.offsetWidth;
+            const innerWidth = inner.clientWidth;
+            inner.scrollTo({
+              left: pillLeft - (innerWidth / 2) + (pillWidth / 2),
+              behavior: 'smooth'
+            });
+          }
+        }
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(s => observer.observe(s.target));
 }
