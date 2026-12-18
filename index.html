@@ -35,13 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Figtree:wght@300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- Pre-Paint Entrance State Script -->
-  <script>
-    (function() {
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.dataset.enter = 'pending';
-      }
-    })();
-  </script>
+  <script src="/js/enter.js"></script>
 </head>
 <body>
 
@@ -114,7 +108,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/forbes.com" alt="Forbes" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://forbes.com&size=128';">
+                <img src="https://unavatar.io/forbes.com" alt="Forbes" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://forbes.com&size=128">
                 <span class="pub-name">Forbes</span>
               </div>
               <div class="card-content">
@@ -134,7 +128,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/reuters.com" alt="Reuters" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://reuters.com&size=128';">
+                <img src="https://unavatar.io/reuters.com" alt="Reuters" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://reuters.com&size=128">
                 <span class="pub-name">Reuters</span>
               </div>
               <div class="card-content">
@@ -154,7 +148,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/apnews.com" alt="AP News" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://apnews.com&size=128';">
+                <img src="https://unavatar.io/apnews.com" alt="AP News" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://apnews.com&size=128">
                 <span class="pub-name">AP News</span>
               </div>
               <div class="card-content">
@@ -174,7 +168,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/usatoday.com" alt="USA Today" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://usatoday.com&size=128';">
+                <img src="https://unavatar.io/usatoday.com" alt="USA Today" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://usatoday.com&size=128">
                 <span class="pub-name">USA Today</span>
               </div>
               <div class="card-content">
@@ -194,7 +188,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/businessinsider.com" alt="Business Insider" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128';">
+                <img src="https://unavatar.io/businessinsider.com" alt="Business Insider" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://businessinsider.com&size=128">
                 <span class="pub-name">Business Insider</span>
               </div>
               <div class="card-content">
@@ -214,7 +208,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/techcrunch.com" alt="TechCrunch" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://techcrunch.com&size=128';">
+                <img src="https://unavatar.io/techcrunch.com" alt="TechCrunch" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://techcrunch.com&size=128">
                 <span class="pub-name">TechCrunch</span>
               </div>
               <div class="card-content">
@@ -234,7 +228,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/entrepreneur.com" alt="Entrepreneur" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://entrepreneur.com&size=128';">
+                <img src="https://unavatar.io/entrepreneur.com" alt="Entrepreneur" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://entrepreneur.com&size=128">
                 <span class="pub-name">Entrepreneur</span>
               </div>
               <div class="card-content">
@@ -254,7 +248,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/benzinga.com" alt="Benzinga" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://benzinga.com&size=128';">
+                <img src="https://unavatar.io/benzinga.com" alt="Benzinga" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://benzinga.com&size=128">
                 <span class="pub-name">Benzinga</span>
               </div>
               <div class="card-content">
@@ -274,7 +268,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/digitaltrends.com" alt="Digital Trends" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://digitaltrends.com&size=128';">
+                <img src="https://unavatar.io/digitaltrends.com" alt="Digital Trends" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://digitaltrends.com&size=128">
                 <span class="pub-name">Digital Trends</span>
               </div>
               <div class="card-content">
@@ -294,7 +288,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/yahoo.com" alt="Yahoo Finance" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://yahoo.com&size=128';">
+                <img src="https://unavatar.io/yahoo.com" alt="Yahoo Finance" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://yahoo.com&size=128">
                 <span class="pub-name">Yahoo Finance</span>
               </div>
               <div class="card-content">
@@ -314,7 +308,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/hollywoodlife.com" alt="Hollywood Life" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://hollywoodlife.com&size=128';">
+                <img src="https://unavatar.io/hollywoodlife.com" alt="Hollywood Life" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://hollywoodlife.com&size=128">
                 <span class="pub-name">Hollywood Life</span>
               </div>
               <div class="card-content">
@@ -334,7 +328,7 @@
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
               <div class="card-header">
-                <img src="https://unavatar.io/wsj.com" alt="WSJ" class="pub-logo" onerror="this.src='https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://wsj.com&size=128';">
+                <img src="https://unavatar.io/wsj.com" alt="WSJ" class="pub-logo" data-fallback-src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://wsj.com&size=128">
                 <span class="pub-name">WSJ</span>
               </div>
               <div class="card-content">
@@ -569,7 +563,7 @@
 
       <div class="goals-grid">
         <!-- Goal 1 -->
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to be in a big publication: Browse Top Publications" onclick="filterByGoal('big', '')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal('big', '');}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to be in a big publication: Browse Top Publications" data-filter-goal="big" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -587,7 +581,7 @@
         </div>
 
         <!-- Goal 2 -->
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to rank on Google: Show Dofollow Outlets" onclick="filterByGoal('dofollow', '')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal('dofollow', '');}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to rank on Google: Show Dofollow Outlets" data-filter-goal="dofollow" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -605,7 +599,7 @@
         </div>
 
         <!-- Goal 3 -->
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want AI assistants to mention me: Show AI-Cited Outlets" onclick="filterByGoal('ai', '')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal('ai', '');}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want AI assistants to mention me: Show AI-Cited Outlets" data-filter-goal="ai" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -623,7 +617,7 @@
         </div>
 
         <!-- Goal 4 -->
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to get verified: Show Editorial Outlets" onclick="filterByGoal('editorial', '')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal('editorial', '');}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to get verified: Show Editorial Outlets" data-filter-goal="editorial" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -641,7 +635,7 @@
         </div>
 
         <!-- Goal 5 -->
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I have news to announce: See Press Releases" onclick="filterByGoal('press', 'Press Release')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal('press', 'Press Release');}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I have news to announce: See Press Releases" data-filter-goal="press" data-filter-search="Press Release">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -659,7 +653,7 @@
         </div>
 
         <!-- Goal 6 -->
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to clean up my search results: Protect My Name" onclick="filterByGoal('removal', '')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal('removal', '');}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="I want to clean up my search results: Protect My Name" data-filter-goal="removal" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -692,7 +686,7 @@
       </div>
 
       <div class="goals-grid">
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Business Insider Africa: $920" onclick="filterByGoal(&#x27;&#x27;, &#x27;Business Insider Africa&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;Business Insider Africa&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Business Insider Africa: $920" data-filter-goal="" data-filter-search="Business Insider Africa">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -708,7 +702,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in OK! Magazine: $1,725" onclick="filterByGoal(&#x27;&#x27;, &#x27;OK! Magazine&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;OK! Magazine&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in OK! Magazine: $1,725" data-filter-goal="" data-filter-search="OK! Magazine">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -724,7 +718,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Hollywood Life: $1,725" onclick="filterByGoal(&#x27;&#x27;, &#x27;Hollywood Life&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;Hollywood Life&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Hollywood Life: $1,725" data-filter-goal="" data-filter-search="Hollywood Life">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -740,7 +734,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Entrepreneur UK: $2,875" onclick="filterByGoal(&#x27;&#x27;, &#x27;Entrepreneur (UK)&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;Entrepreneur (UK)&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Entrepreneur UK: $2,875" data-filter-goal="" data-filter-search="Entrepreneur (UK)">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -756,7 +750,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Digital Trends: $3,220" onclick="filterByGoal(&#x27;&#x27;, &#x27;Digital Trends&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;Digital Trends&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Digital Trends: $3,220" data-filter-goal="" data-filter-search="Digital Trends">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -772,7 +766,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Mashable (NL): $345" onclick="filterByGoal(&#x27;&#x27;, &#x27;Mashable (NL)&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;Mashable (NL)&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured article in Mashable (NL): $345" data-filter-goal="" data-filter-search="Mashable (NL)">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -1273,7 +1267,7 @@
       </div>
 
       <div class="goals-grid">
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Press releases from $100" onclick="filterByGoal(&#x27;press&#x27;, &#x27;Press Release&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;press&#x27;, &#x27;Press Release&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Press releases from $100" data-filter-goal="press" data-filter-search="Press Release">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -1289,7 +1283,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured articles" onclick="filterByGoal(&#x27;&#x27;, &#x27;&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Featured articles" data-filter-goal="" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -1305,7 +1299,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Print magazines" onclick="filterByGoal(&#x27;print&#x27;, &#x27;&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;print&#x27;, &#x27;&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Print magazines" data-filter-goal="print" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -1321,7 +1315,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Listicle articles" onclick="filterByGoal(&#x27;&#x27;, &#x27;Listicle&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;&#x27;, &#x27;Listicle&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Listicle articles" data-filter-goal="" data-filter-search="Listicle">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">
@@ -1337,7 +1331,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
-        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Remove a harmful article or review" onclick="filterByGoal(&#x27;removal&#x27;, &#x27;&#x27;)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterByGoal(&#x27;removal&#x27;, &#x27;&#x27;)}">
+        <div class="goal-card liquid-glass" role="button" tabindex="0" aria-label="Remove a harmful article or review" data-filter-goal="removal" data-filter-search="">
           <div>
             <div class="goal-top">
               <div class="goal-icon-badge">

@@ -474,7 +474,7 @@ function renderPublicationLogo(pub) {
     return `
       <div class="pub-logo-container">
         <img src="${safeLogo}" alt="${safeName} logo" class="pub-logo-img" loading="lazy" width="40" height="40"
-             onerror="if('${safeFallback}' && this.src !== '${safeFallback}') { this.src='${safeFallback}'; } else { this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex'; }">
+             data-fallback-src="${safeFallback}" data-logo-fallback="1">
         ${fallbackIconSvg}
       </div>
     `;
@@ -484,7 +484,7 @@ function renderPublicationLogo(pub) {
     return `
       <div class="pub-logo-container">
         <img src="${safeFallback}" alt="${safeName} logo" class="pub-logo-img" loading="lazy" width="40" height="40"
-             onerror="this.style.display='none'; const fb = this.parentElement.querySelector('.pub-logo-fallback'); if(fb) fb.style.display='flex';">
+             data-logo-fallback="1">
         ${fallbackIconSvg}
       </div>
     `;
@@ -1020,7 +1020,7 @@ function initPublicationsExplorer() {
       <div class="pub-card-v2" data-id="${safeId}">
         <!-- Header Media Area -->
         <div class="pub-card-media">
-          <button class="pub-fav-btn ${isFav ? 'active' : ''}" data-id="${safeId}" onclick="window.toggleFavorite('${safeId}', event)" aria-label="Save to favorites">
+          <button class="pub-fav-btn ${isFav ? 'active' : ''}" data-id="${safeId}"  aria-label="Save to favorites">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? '#38c6ec' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           </button>
           
@@ -1226,7 +1226,7 @@ function initPublicationsExplorer() {
           <p style="font-size: 14px; color: var(--color-muted); max-width: 480px; margin: 0 auto 20px;">
             Nothing matches those filters. Try clearing or widening them, or ask us about a publication that is not listed.
           </p>
-          <button class="pub-reset-btn" style="border-style: solid; padding: 10px 24px; border-color: var(--color-accent); color: #024869; background: #e8f9fd; touch-action: manipulation; cursor: pointer;" onclick="document.getElementById('btnResetFilters').click()">
+          <button class="pub-reset-btn" style="border-style: solid; padding: 10px 24px; border-color: var(--color-accent); color: #024869; background: #e8f9fd; touch-action: manipulation; cursor: pointer;" data-action="reset-filters">
             Reset All Filters
           </button>
         </div>
@@ -1642,7 +1642,7 @@ function initConsultationModal() {
             Your reference: <strong>${refCode}</strong>
           </div>
           <p style="font-size: 13px; color: var(--color-muted);">WhatsApp didn't open? <a href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp</a> or <a href="${mailUrl}">send it by email</a> instead.</p>
-          <button class="btn btn-gold" style="margin-top: 24px;" onclick="document.getElementById('consultationModal').classList.remove('open'); document.body.style.overflow = '';">Done</button>
+          <button class="btn btn-gold" style="margin-top: 24px;" data-action="close-consultation">Done</button>
         </div>
       `;
     });
@@ -2130,7 +2130,7 @@ function initCookieConsentAndAnalytics() {
 }
 
 function loadAnalytics() {
-  console.log("Analytics is configured only if credentials are available. Waiting for valid provider ID.");
+  // No analytics provider configured.
 }
 
 function initDarkMode() {
@@ -2311,3 +2311,66 @@ function initStickyJumpBar() {
 
   sections.forEach(s => observer.observe(s.target));
 }
+
+
+/* ==========================================================================
+   Delegated handlers (replace inline on* attributes so the CSP can forbid inline script)
+   ========================================================================== */
+(function () {
+  // Broken logo images: try the fallback once, then show the icon placeholder
+  document.addEventListener('error', function (e) {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const fallback = img.getAttribute('data-fallback-src');
+    if (fallback && !img.dataset.fallbackTried && /^https:\/\//i.test(fallback)) {
+      img.dataset.fallbackTried = '1';
+      img.src = fallback;
+      return;
+    }
+    if (img.hasAttribute('data-logo-fallback')) {
+      img.style.display = 'none';
+      const fb = img.parentElement && img.parentElement.querySelector('.pub-logo-fallback');
+      if (fb) fb.style.display = 'flex';
+    }
+  }, true);
+
+  // Favourite buttons (capture phase so the card's own click does not fire)
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest && e.target.closest('.pub-fav-btn[data-id]');
+    if (btn && typeof window.toggleFavorite === 'function') {
+      window.toggleFavorite(btn.getAttribute('data-id'), e);
+    }
+  }, true);
+
+  function runGoal(el) {
+    if (typeof window.filterByGoal === 'function') {
+      window.filterByGoal(el.getAttribute('data-filter-goal') || '', el.getAttribute('data-filter-search') || '');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    const goalEl = e.target.closest('[data-filter-goal]');
+    if (goalEl) { runGoal(goalEl); return; }
+    const action = e.target.closest('[data-action]');
+    if (!action) return;
+    const name = action.getAttribute('data-action');
+    if (name === 'reset-filters') {
+      const reset = document.getElementById('btnResetFilters');
+      if (reset) reset.click();
+    } else if (name === 'close-consultation') {
+      const m = document.getElementById('consultationModal');
+      if (m) m.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const goalEl = e.target.closest && e.target.closest('[data-filter-goal]');
+    if (goalEl && goalEl === e.target) {
+      e.preventDefault();
+      runGoal(goalEl);
+    }
+  });
+})();

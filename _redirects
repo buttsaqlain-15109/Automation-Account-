@@ -21,3 +21,12 @@
 # Merged into the longer blog post on the same topic
 /eb1a-published-material-about-you-explained/ /blog/eb1a-criterion-3-published-material-explained/ 301
 /eb1a-published-material-about-you-explained /blog/eb1a-criterion-3-published-material-explained/ 301
+
+# Build and tooling folders must never be served
+/node_modules/* / 302
+/.git/* / 302
+/.wrangler/* / 302
+/content-work/* / 302
+/dist/* / 302
+/.env / 302
+/.gitignore / 302
