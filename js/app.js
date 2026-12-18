@@ -1622,7 +1622,7 @@ function initConsultationModal() {
       ];
       const msg = encodeURIComponent(lines.join('\n'));
       const waUrl = 'https://wa.me/447311127725?text=' + msg;
-      const mailUrl = 'mailto:Infosaqlainseo@gmail.com?subject=' + encodeURIComponent('Placement enquiry ' + refCode) + '&body=' + msg;
+      const mailUrl = 'mailto:grokxseo@gmail.com?subject=' + encodeURIComponent('Placement enquiry ' + refCode) + '&body=' + msg;
       window.open(waUrl, '_blank', 'noopener');
 
       if (modalStepIndicator) modalStepIndicator.style.display = 'none';
