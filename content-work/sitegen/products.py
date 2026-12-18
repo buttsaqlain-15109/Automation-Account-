@@ -363,7 +363,7 @@ def build():
     for title, sub, its in shop_groups:
         trs = ''.join(f'<tr><td><a href="{h}" {A}><strong>{E(n)}</strong></a></td><td>{E(k)}</td><td class="col-highlight"><strong>{money(p) if p else "Quote"}</strong></td></tr>' for n, k, h, p in its)
         body += section(title, f'<p>{E(sub)}</p><div class="pg-table-wrap"><table class="comparison-table pg-table"><thead><tr><th>Product</th><th>Type</th><th class="col-highlight">Price</th></tr></thead><tbody>{trs}</tbody></table></div>')
-    body += paras(f'Looking for a single title? Browse all <a href="/#publications" {A}>2,761 listings</a> with their prices.')
+    body += paras(f'Looking for a single title? Browse all <a href="/#publications" {A}>2,400+ publications</a> with their prices.')
     made.append(page_ni('shop', 'Shop: Fixed-Price Press Releases, Articles and Bundles | GrokXSEO',
                         f'{total} fixed-price products: single-site placements, press release packages, Google News packages, PR bundles and link removal.',
                         'Shop fixed-price products', 'Everything here has a set price. Order on WhatsApp, approve the text, and get the live link.', body,

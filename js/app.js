@@ -1214,7 +1214,9 @@ function initPublicationsExplorer() {
 
     // Update counters
     if (visibleCountEl) visibleCountEl.textContent = Math.min(displayLimit, total).toLocaleString();
-    if (totalCountEl) totalCountEl.textContent = allPublications.length.toLocaleString();
+    // Headline count = distinct publications rounded down to the hundred (e.g. 2,442 -> 2,400+), same figure as the rest of the site
+    const pubCountLabel = Math.floor(new Set(allPublications.map(p => String(p.name).trim().toLowerCase())).size / 100) * 100;
+    if (totalCountEl) totalCountEl.textContent = pubCountLabel.toLocaleString() + '+';
 
     if (total === 0) {
       pubGrid.innerHTML = `
@@ -1240,7 +1242,9 @@ function initPublicationsExplorer() {
       if (displayLimit < total) {
         loadMoreContainer.style.display = 'flex';
         if (loadMoreProgress) {
-          loadMoreProgress.textContent = `Showing ${Math.min(displayLimit, total).toLocaleString()} of ${total.toLocaleString()} filtered listings (${allPublications.length.toLocaleString()} in the catalogue)`;
+          loadMoreProgress.textContent = total === allPublications.length
+            ? `Showing ${Math.min(displayLimit, total).toLocaleString()} of ${pubCountLabel.toLocaleString()}+ publications`
+            : `Showing ${Math.min(displayLimit, total).toLocaleString()} of ${total.toLocaleString()} filtered listings (${pubCountLabel.toLocaleString()}+ publications in the catalogue)`;
         }
       } else {
         loadMoreContainer.style.display = 'none';
