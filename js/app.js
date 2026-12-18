@@ -1214,8 +1214,8 @@ function initPublicationsExplorer() {
 
     // Update counters
     if (visibleCountEl) visibleCountEl.textContent = Math.min(displayLimit, total).toLocaleString();
-    // Headline count = distinct publications rounded down to the hundred (e.g. 2,442 -> 2,400+), same figure as the rest of the site
-    const pubCountLabel = Math.floor(new Set(allPublications.map(p => String(p.name).trim().toLowerCase())).size / 100) * 100;
+    // Headline count = distinct publication websites (hostnames) rounded down to the hundred (2,203 -> 2,200+), same figure as the rest of the site
+    const pubCountLabel = Math.floor(new Set(allPublications.map(p => String(p.url || p.name).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0])).size / 100) * 100;
     if (totalCountEl) totalCountEl.textContent = pubCountLabel.toLocaleString() + '+';
 
     if (total === 0) {
