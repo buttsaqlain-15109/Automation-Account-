@@ -6,9 +6,9 @@
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/tailwind.css",
     "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/tailwind.css --watch",
-    "deploy": "npx wrangler pages deploy . --project-name baden-bower-pr"
+    "build:site": "rm -rf dist && mkdir dist && cp -R index.html privacy.html terms.html 404.html _headers _redirects robots.txt sitemap.xml data favicon* apple-touch-icon.png css js dist/ && cp -R pages/. dist/",
+    "deploy": "npm run build:site && npx wrangler pages deploy dist --project-name us-grokxseo"
   },
-
   "repository": {
     "type": "git",
     "url": "git+https://github.com/buttsaqlain-15109/Automation-Account-.git"
@@ -29,7 +29,11 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "autoprefixer": "^10.5.5",
+    "jsdom": "^30.1.2",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3"
+  },
+  "optionalDependencies": {
+    "lightningcss-darwin-arm64": "^1.33.0"
   }
 }

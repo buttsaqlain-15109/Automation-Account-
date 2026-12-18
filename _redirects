@@ -1,0 +1,32 @@
+# Private working files that were once published by mistake. Cloudflare can keep old copies for days, so block them here.
+/clean.csv / 302
+/clean_data.py / 302
+/Sites15_.xlsx / 302
+/Sites15%25.xlsx / 302
+/PROJECT_RULES.md / 302
+/GSD-STYLE.md / 302
+/VERSION / 302
+/model_capabilities.yaml / 302
+/package.json / 302
+/package-lock.json / 302
+/verify_suite.js / 302
+/scripts/* / 302
+/adapters/* / 302
+/src/* / 302
+/.agent/* / 302
+/.agents/* / 302
+/.gemini/* / 302
+/.gsd/* / 302
+
+# Merged into the longer blog post on the same topic
+/eb1a-published-material-about-you-explained/ /blog/eb1a-criterion-3-published-material-explained/ 301
+/eb1a-published-material-about-you-explained /blog/eb1a-criterion-3-published-material-explained/ 301
+
+# Build and tooling folders must never be served
+/node_modules/* / 302
+/.git/* / 302
+/.wrangler/* / 302
+/content-work/* / 302
+/dist/* / 302
+/.env / 302
+/.gitignore / 302
