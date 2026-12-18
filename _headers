@@ -1,5 +1,6 @@
 # Cloudflare Pages security headers for us.grokxseo.online
 # Inline scripts and on* handlers were removed, so script-src no longer allows 'unsafe-inline'.
+# The two sha256 hashes allow only the Google Tag Gateway snippets Cloudflare injects at the edge (GTM-K2FVVDD4).
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
@@ -9,7 +10,7 @@
   Cross-Origin-Opener-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
   ! Access-Control-Allow-Origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://unavatar.io https://*.unavatar.io https://images.unsplash.com https://images.higgs.ai https://framerusercontent.com https://*.framerusercontent.com https://*.cloudfront.net; connect-src 'self' https://cloudflareinsights.com; media-src 'self' blob: https://*.cloudfront.net; frame-src 'none'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com 'sha256-ifVmHz5IyuvgDqbhOVgRE4Lfx0JYKvZIfWsHlMroB/Y=' 'sha256-RKmCnMLXHKXtwDD5H6ph1CEKtRT89lCgOv1ZDLQbrwk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://unavatar.io https://*.unavatar.io https://images.unsplash.com https://images.higgs.ai https://framerusercontent.com https://*.framerusercontent.com https://*.cloudfront.net; connect-src 'self' https://cloudflareinsights.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self' blob: https://*.cloudfront.net; frame-src 'none'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:; upgrade-insecure-requests
 
 # The data file is fetched by the site itself only
 /data/*
