@@ -2,25 +2,42 @@
  * GrokXSEO | Interactive Engine
  */
 
+// Each feature starts on its own, so a fault in one never stops the others (search, booking form, menu)
 document.addEventListener('DOMContentLoaded', () => {
-  initAlwayzzDrawer();
-  initQuantumStage();
-  initEntranceAnimation();
-  initQuantumNav();
-  initNavbar();
-  initPublicationsExplorer();
-  initRoiCalculator();
-  initPricingToggle();
-  initFaqAccordion();
-  initConsultationModal();
-  initStatsCounter();
-  initWorldClocks();
-  initScrollReveal();
-  initCookieConsentAndAnalytics();
-  initDarkMode();
-  initHeroInteraction();
-  initStickyJumpBar();
+  [
+    initAlwayzzDrawer,
+    initQuantumStage,
+    initEntranceAnimation,
+    initQuantumNav,
+    initNavbar,
+    initPublicationsExplorer,
+    initRoiCalculator,
+    initPricingToggle,
+    initFaqAccordion,
+    initConsultationModal,
+    initStatsCounter,
+    initWorldClocks,
+    initScrollReveal,
+    initCookieConsentAndAnalytics,
+    initDarkMode,
+    initHeroInteraction,
+    initStickyJumpBar,
+  ].forEach((init) => {
+    try {
+      init();
+    } catch (err) {
+      console.error('Feature failed to start: ' + init.name, err);
+    }
+  });
 });
+
+// Browser storage can be blocked (private mode, strict settings); treat that as "nothing saved"
+function readStorage(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function writeStorage(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
 
 /* ==========================================================================
    0. Alwayzz Full-Screen Menu Drawer Engine
@@ -560,15 +577,9 @@ function initPublicationsExplorer() {
 
   if (!pubGrid) return;
 
-  let allPublications = FALLBACK_PUBLICATIONS.map((p, i) => ({
-    ...p,
-    id: `pub_fallback_${i}`,
-    url: p.url,
-    liveByDate: calculateLiveByDate(p.tat),
-    logoUrl: p.logoUrl,
-    fallbackUrl: p.fallbackUrl || p.faviconUrl,
-    faviconUrl: p.fallbackUrl || p.faviconUrl
-  }));
+  let allPublications = [];
+  let catalogueReady = false; // the loading placeholders stay on screen until this is true
+  let pubCountLabel = 0;
   let filteredPublications = [];
   let displayLimit = 24;
   const PAGE_SIZE = 24;
@@ -856,18 +867,22 @@ function initPublicationsExplorer() {
     }
   }
 
-  // Fetch with single retry
-  async function fetchWithRetry(url, retries = 1) {
+  // Fetch with a time limit per attempt and one retry
+  async function fetchWithRetry(url, retries = 1, timeoutMs = 10000) {
     for (let attempt = 0; attempt <= retries; attempt++) {
+      if (attempt > 0) await new Promise(r => setTimeout(r, 600));
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         if (res.ok) {
           const text = await res.text();
           if (text && text.length > 50) return text;
         }
       } catch (err) {
-        if (attempt === retries) throw err;
-        await new Promise(r => setTimeout(r, 600));
+        // Slow or broken connection: fall through to the next attempt
+      } finally {
+        clearTimeout(timer);
       }
     }
     throw new Error('Publications data fetch failed after retry');
@@ -962,6 +977,10 @@ function initPublicationsExplorer() {
         faviconUrl: p.fallbackUrl || p.faviconUrl
       }));
     }
+
+    // Headline count = distinct publication websites (hostnames) rounded down to the hundred (2,203 -> 2,200+), same figure as the rest of the site
+    pubCountLabel = Math.floor(new Set(allPublications.map(p => String(p.url || p.name).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0])).size / 100) * 100;
+    catalogueReady = true;
 
     // Populate global reference
     window.PUBLICATIONS_DATA = allPublications;
@@ -1079,6 +1098,8 @@ function initPublicationsExplorer() {
 
   // Filter & Sort Engine
   function applyFiltersAndRender() {
+    if (!catalogueReady) return; // runs again as soon as the catalogue arrives
+
     const searchVal = (searchInput ? searchInput.value : '').trim().toLowerCase();
     const aeoVal = filterAeo ? filterAeo.value : 'all';
     const daVal = filterDa ? filterDa.value : 'all';
@@ -1208,15 +1229,13 @@ function initPublicationsExplorer() {
     renderGrid();
   }
 
-  function renderGrid() {
+  function renderGrid(appendFrom = 0) {
     const total = filteredPublications.length;
     const visibleItems = filteredPublications.slice(0, displayLimit);
 
     // Update counters
     if (visibleCountEl) visibleCountEl.textContent = Math.min(displayLimit, total).toLocaleString();
-    // Headline count = distinct publication websites (hostnames) rounded down to the hundred (2,203 -> 2,200+), same figure as the rest of the site
-    const pubCountLabel = Math.floor(new Set(allPublications.map(p => String(p.url || p.name).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0])).size / 100) * 100;
-    if (totalCountEl) totalCountEl.textContent = pubCountLabel.toLocaleString() + '+';
+    if (totalCountEl && pubCountLabel) totalCountEl.textContent = pubCountLabel.toLocaleString() + '+';
 
     if (total === 0) {
       pubGrid.innerHTML = `
@@ -1235,7 +1254,12 @@ function initPublicationsExplorer() {
       return;
     }
 
-    pubGrid.innerHTML = visibleItems.map(pub => renderCard(pub)).join('');
+    if (appendFrom > 0) {
+      // "Load more" adds only the new cards; the ones on screen are left alone
+      pubGrid.insertAdjacentHTML('beforeend', visibleItems.slice(appendFrom).map(pub => renderCard(pub)).join(''));
+    } else {
+      pubGrid.innerHTML = visibleItems.map(pub => renderCard(pub)).join('');
+    }
 
     // Load More visibility
     if (loadMoreContainer) {
@@ -1254,9 +1278,14 @@ function initPublicationsExplorer() {
 
   // Event Listeners for Filters
   if (searchInput) {
+    // Wait for a short pause in typing before searching the whole catalogue
+    let searchTimer;
     searchInput.addEventListener('input', () => {
-      displayLimit = PAGE_SIZE;
-      applyFiltersAndRender();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        displayLimit = PAGE_SIZE;
+        applyFiltersAndRender();
+      }, 180);
     });
   }
 
@@ -1308,8 +1337,9 @@ function initPublicationsExplorer() {
 
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener('click', () => {
+      const alreadyShown = displayLimit;
       displayLimit += PAGE_SIZE;
-      renderGrid();
+      renderGrid(alreadyShown);
     });
   }
 
@@ -1348,9 +1378,6 @@ function initPublicationsExplorer() {
     displayLimit = PAGE_SIZE;
     applyFiltersAndRender();
   };
-
-  // Immediate pre-render with initial catalog (eliminates 0-of-0)
-  applyFiltersAndRender();
 
   // Start data loading from the local catalogue
   loadPublicationsData();
@@ -1478,12 +1505,13 @@ function initFaqAccordion() {
    ========================================================================== */
 let selectedOutletFromDirectory = '';
 
+let openConsultationModal = null; // set by initConsultationModal
+
 window.openBookingModalWithOutlet = function(outletName) {
   selectedOutletFromDirectory = outletName;
   const modal = document.getElementById('consultationModal');
   if (modal) {
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    if (openConsultationModal) openConsultationModal();
     const outletInput = document.getElementById('modalOutletInput');
     if (outletInput && outletName) {
       outletInput.value = outletName;
@@ -1527,17 +1555,36 @@ function initConsultationModal() {
     }
   }
 
+  // After an enquiry is sent, the next opening shows the form again instead of the old thank-you message
+  function resetAfterSubmit() {
+    const sent = modal.querySelector('.modal-success-state');
+    if (!sent) return;
+    sent.remove();
+    steps.forEach(s => { s.style.display = ''; });
+    ['.modal-footer', '.modal-step-indicator'].forEach(sel => {
+      const el = modal.querySelector(sel);
+      if (el) el.style.display = '';
+    });
+  }
+
+  openConsultationModal = () => {
+    resetAfterSubmit();
+    showStep(1);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
   openButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      showStep(1);
+      openConsultationModal();
     });
   });
 
   function closeModal() {
     modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -1579,7 +1626,7 @@ function initConsultationModal() {
     });
   }
 
-  // Form submission simulation
+  // Form submission: hands the enquiry to WhatsApp or email
   const consultationForm = document.getElementById('consultationForm');
   if (consultationForm) {
     consultationForm.addEventListener('submit', (e) => {
@@ -1604,7 +1651,10 @@ function initConsultationModal() {
       }
       
       if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
-        alert('Please provide a valid corporate/executive email address.');
+        const emailInput = document.getElementById('modalEmailInput');
+        emailInput.setCustomValidity('Please enter a valid email address, for example name@yourcompany.com');
+        emailInput.reportValidity();
+        emailInput.addEventListener('input', () => emailInput.setCustomValidity(''), { once: true });
         return;
       }
 
@@ -1628,7 +1678,8 @@ function initConsultationModal() {
       if (modalStepIndicator) modalStepIndicator.style.display = 'none';
       if (modalFooter) modalFooter.style.display = 'none';
 
-      modalBody.innerHTML = `
+      steps.forEach(s => { s.style.display = 'none'; });
+      modalBody.insertAdjacentHTML('beforeend', `
         <div class="modal-success-state" role="status" aria-live="polite">
           <div class="success-icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1642,9 +1693,9 @@ function initConsultationModal() {
             Your reference: <strong>${refCode}</strong>
           </div>
           <p style="font-size: 13px; color: var(--color-muted);">WhatsApp didn't open? <a href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp</a> or <a href="${mailUrl}">send it by email</a> instead.</p>
-          <button class="btn btn-gold" style="margin-top: 24px;" data-action="close-consultation">Done</button>
+          <button type="button" class="btn btn-gold" style="margin-top: 24px;" data-action="close-consultation">Done</button>
         </div>
-      `;
+      `);
     });
   }
 }
@@ -1715,355 +1766,6 @@ function initWorldClocks() {
 }
 
 /* ==========================================================================
-   9. Three.js 3D Golden Particle & Wave Shader Background
-   ========================================================================== */
-function initHeroThreeShader() {
-  const canvas = document.getElementById('hero-webgl-canvas');
-  if (!canvas || typeof THREE === 'undefined') return;
-
-  const heroSection = document.querySelector('.hero');
-  if (!heroSection) return;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, heroSection.clientWidth / heroSection.clientHeight, 1, 1000);
-  camera.position.set(0, 50, 180);
-  camera.lookAt(0, 0, 0);
-
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setSize(heroSection.clientWidth, heroSection.clientHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  // Particle Wave Grid Geometry
-  const countX = 60;
-  const countY = 60;
-  const numParticles = countX * countY;
-  const positions = new Float32Array(numParticles * 3);
-  const scales = new Float32Array(numParticles);
-  const colors = new Float32Array(numParticles * 3);
-
-  const goldColor1 = new THREE.Color(0xD4AF37); // Champagne Gold
-  const goldColor2 = new THREE.Color(0xF6E6A8); // Light Gold
-  const darkNavy = new THREE.Color(0x101E35);   // Deep Navy
-
-  let i = 0, j = 0;
-  for (let ix = 0; ix < countX; ix++) {
-    for (let iy = 0; iy < countY; iy++) {
-      positions[i] = ix * 14 - (countX * 14) / 2; // x
-      positions[i + 1] = 0;                       // y
-      positions[i + 2] = iy * 14 - (countY * 14) / 2; // z
-
-      scales[j] = 1.0;
-
-      const mixedColor = ix % 3 === 0 ? goldColor2 : (ix % 2 === 0 ? goldColor1 : darkNavy);
-      colors[i] = mixedColor.r;
-      colors[i + 1] = mixedColor.g;
-      colors[i + 2] = mixedColor.b;
-
-      i += 3;
-      j++;
-    }
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute('scale', new THREE.BufferAttribute(scales, 1));
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-  // Custom Particle Shader Material
-  const shaderMaterial = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 }
-    },
-    vertexShader: `
-      attribute float scale;
-      attribute vec3 color;
-      varying vec3 vColor;
-      uniform float uTime;
-      void main() {
-        vColor = color;
-        vec3 p = position;
-        p.y += sin((p.x * 0.05) + uTime * 1.5) * 12.0 + cos((p.z * 0.05) + uTime * 1.2) * 12.0;
-        vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
-        gl_PointSize = (scale * 3.5) * (180.0 / -mvPosition.z);
-        gl_Position = projectionMatrix * mvPosition;
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vColor;
-      void main() {
-        float d = length(gl_PointCoord - vec2(0.5, 0.5));
-        if (d > 0.5) discard;
-        float alpha = smoothstep(0.5, 0.05, d) * 0.85;
-        gl_FragColor = vec4(vColor, alpha);
-      }
-    `,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-
-  const particles = new THREE.Points(geometry, shaderMaterial);
-  scene.add(particles);
-
-  // Mouse Interaction
-  let mouseX = 0, mouseY = 0;
-  let targetX = 0, targetY = 0;
-  window.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX - window.innerWidth / 2) * 0.04;
-    mouseY = (e.clientY - window.innerHeight / 2) * 0.04;
-  });
-
-  // Animation Loop
-  let clock = new THREE.Clock();
-  function animate() {
-    requestAnimationFrame(animate);
-    const elapsedTime = clock.getElapsedTime();
-
-    shaderMaterial.uniforms.uTime.value = elapsedTime;
-
-    targetX += (mouseX - targetX) * 0.05;
-    targetY += (mouseY - targetY) * 0.05;
-
-    camera.position.x = targetX * 0.8;
-    camera.position.y = 50 - (targetY * 0.4);
-    camera.lookAt(0, 0, 0);
-
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  // Resize Listener
-  window.addEventListener('resize', () => {
-    if (!heroSection) return;
-    camera.aspect = heroSection.clientWidth / heroSection.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(heroSection.clientWidth, heroSection.clientHeight);
-  });
-}
-
-/* ==========================================================================
-   10. Interactive 3D Model Viewer in Hero Section (GLTF/GLB)
-   ========================================================================== */
-function initHero3DModel() {
-  const container = document.getElementById('hero3dWrapper');
-  const canvas = document.getElementById('hero-3d-canvas');
-  if (!container || !canvas || typeof THREE === 'undefined') return;
-
-  const width = container.clientWidth || 500;
-  const height = container.clientHeight || 480;
-
-  // Scene
-  const scene = new THREE.Scene();
-
-  // Camera
-  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-  camera.position.set(0, 0, 5);
-
-  // Renderer with transparent alpha and tone mapping
-  const renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance'
-  });
-  renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.outputEncoding = THREE.sRGBEncoding || 3001;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping || 4;
-  renderer.toneMappingExposure = 1.3;
-
-  // OrbitControls: drag-to-rotate enabled, zoom/pan disabled
-  let controls = null;
-  if (typeof THREE.OrbitControls !== 'undefined') {
-    controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableZoom = false;
-    controls.enablePan = false;
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.05;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.2;
-    controls.maxPolarAngle = Math.PI / 1.7;
-    controls.minPolarAngle = Math.PI / 3;
-  }
-
-  // Soft, premium lighting: Ambient + Key Directional + Warm Fill + Rim
-  const ambientLight = new THREE.AmbientLight(0xfff8e7, 1.2);
-  scene.add(ambientLight);
-
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-  keyLight.position.set(5, 8, 5);
-  scene.add(keyLight);
-
-  const fillLight = new THREE.DirectionalLight(0xd4af37, 1.4);
-  fillLight.position.set(-5, -2, -3);
-  scene.add(fillLight);
-
-  const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.9);
-  rimLight.position.set(0, 5, -5);
-  scene.add(rimLight);
-
-  // Model container group
-  const modelGroup = new THREE.Group();
-  scene.add(modelGroup);
-
-  let loadedModel = null;
-
-  function frameObject(object) {
-    const box = new THREE.Box3().setFromObject(object);
-    const center = box.getCenter(new THREE.Vector3());
-    const size = box.getSize(new THREE.Vector3());
-
-    // Center geometry at origin
-    object.position.x += (object.position.x - center.x);
-    object.position.y += (object.position.y - center.y);
-    object.position.z += (object.position.z - center.z);
-
-    const maxDim = Math.max(size.x, size.y, size.z);
-    const fov = camera.fov * (Math.PI / 180);
-    let cameraZ = Math.abs(maxDim / 2 / Math.tan(fov / 2)) * 1.5;
-    camera.position.set(0, 0, Math.max(cameraZ, 3.8));
-    camera.lookAt(0, 0, 0);
-
-    if (controls) {
-      controls.target.set(0, 0, 0);
-      controls.update();
-    }
-  }
-
-  // Procedural luxury 3D emblem (Used if model.glb is loading/missing)
-  function createLuxuryEmblem() {
-    const emblemGroup = new THREE.Group();
-
-    // Outer champagne gold ring
-    const ringGeo = new THREE.TorusGeometry(1.35, 0.05, 32, 100);
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xd4af37,
-      metalness: 0.9,
-      roughness: 0.15
-    });
-    const ring = new THREE.Mesh(ringGeo, goldMat);
-    emblemGroup.add(ring);
-
-    // Inner intersecting orbital ring
-    const innerRingGeo = new THREE.TorusGeometry(1.05, 0.035, 24, 80);
-    const innerRing = new THREE.Mesh(innerRingGeo, goldMat);
-    innerRing.rotation.x = Math.PI / 3;
-    emblemGroup.add(innerRing);
-
-    // Center faceted diamond / icosahedron crystal core
-    const coreGeo = new THREE.IcosahedronGeometry(0.65, 1);
-    const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffe8a3,
-      metalness: 0.85,
-      roughness: 0.1,
-      transmission: 0.6,
-      opacity: 0.95,
-      transparent: true,
-      reflectivity: 0.9
-    });
-    const core = new THREE.Mesh(coreGeo, coreMat);
-    emblemGroup.add(core);
-
-    // Floating micro-particles
-    const partGeo = new THREE.BufferGeometry();
-    const partCount = 40;
-    const pos = new Float32Array(partCount * 3);
-    for (let p = 0; p < partCount * 3; p += 3) {
-      const angle = Math.random() * Math.PI * 2;
-      const radius = 1.5 + Math.random() * 0.5;
-      pos[p] = Math.cos(angle) * radius;
-      pos[p + 1] = (Math.random() - 0.5) * 1.0;
-      pos[p + 2] = Math.sin(angle) * radius;
-    }
-    partGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const partMat = new THREE.PointsMaterial({ color: 0xf3e5ab, size: 0.045, transparent: true, opacity: 0.85 });
-    const particles = new THREE.Points(partGeo, partMat);
-    emblemGroup.add(particles);
-
-    return emblemGroup;
-  }
-
-  // Load GLTF / GLB model
-  const loader = typeof THREE.GLTFLoader !== 'undefined' ? new THREE.GLTFLoader() : null;
-  const modelPaths = ['./model.glb', './assets/model.glb', './model.gltf', './assets/model.gltf'];
-
-  function tryLoadModel(pathIndex) {
-    if (!loader || pathIndex >= modelPaths.length) {
-      // Fallback luxury 3D emblem
-      loadedModel = createLuxuryEmblem();
-      modelGroup.add(loadedModel);
-      frameObject(loadedModel);
-      return;
-    }
-
-    const currentPath = modelPaths[pathIndex];
-    loader.load(
-      currentPath,
-      (gltf) => {
-        loadedModel = gltf.scene || (gltf.scenes && gltf.scenes[0]) || gltf;
-        loadedModel.traverse((child) => {
-          if (child.isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            if (child.material) {
-              child.material.needsUpdate = true;
-            }
-          }
-        });
-        modelGroup.add(loadedModel);
-        frameObject(loadedModel);
-      },
-      undefined,
-      (err) => {
-        // Try next path
-        tryLoadModel(pathIndex + 1);
-      }
-    );
-  }
-
-  // Lazy loading observer
-  const observer = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      tryLoadModel(0);
-      observer.disconnect();
-    }
-  }, { rootMargin: '120px' });
-  observer.observe(container);
-
-  // Responsive Resize Listener
-  function onResize() {
-    if (!container) return;
-    const w = container.clientWidth;
-    const h = container.clientHeight || 480;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  }
-  window.addEventListener('resize', onResize);
-
-  // Animation Loop
-  let isHeroVisible = true;
-  const visObserver = new IntersectionObserver((entries) => {
-    isHeroVisible = entries[0].isIntersecting;
-  });
-  visObserver.observe(container);
-
-  function animate() {
-    requestAnimationFrame(animate);
-    if (!isHeroVisible) return;
-
-    if (controls) {
-      controls.update();
-    } else if (loadedModel) {
-      loadedModel.rotation.y += 0.008;
-    }
-
-    renderer.render(scene, camera);
-  }
-  animate();
-}
-
-/* ==========================================================================
    11. Quantum² Scroll-Reveal Motion Engine
    ========================================================================== */
 function initScrollReveal() {
@@ -2104,7 +1806,7 @@ function initScrollReveal() {
 function initCookieConsentAndAnalytics() {
   const cookieBanner = document.createElement('div');
   cookieBanner.id = 'cookieConsentBanner';
-  cookieBanner.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#09090b;padding:14px 24px calc(14px + env(safe-area-inset-bottom, 0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;z-index:9999;box-shadow:0 -4px 24px rgba(0,0,0,0.06);border-top:1px solid rgba(0,0,0,0.08);font-family:var(--font-body, "Inter", sans-serif);font-size:14px;';
+  cookieBanner.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#09090b;padding:14px 24px calc(14px + env(safe-area-inset-bottom, 0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;z-index:990;box-shadow:0 -4px 24px rgba(0,0,0,0.06);border-top:1px solid rgba(0,0,0,0.08);font-family:var(--font-body, "Inter", sans-serif);font-size:14px;';
   cookieBanner.innerHTML = `
     <div style="margin-bottom:8px;font-weight:500;">We use cookies to improve your experience. <a href="/privacy" style="color:var(--color-accent-text, #0369a1);text-decoration:underline;">Learn more</a>.</div>
     <div style="display:flex;gap:10px;">
@@ -2113,18 +1815,18 @@ function initCookieConsentAndAnalytics() {
     </div>
   `;
   
-  if (!localStorage.getItem('cookieConsent')) {
+  if (!readStorage('cookieConsent')) {
     document.body.appendChild(cookieBanner);
     document.getElementById('acceptCookiesBtn').addEventListener('click', () => {
-      localStorage.setItem('cookieConsent', 'accepted');
+      writeStorage('cookieConsent', 'accepted');
       cookieBanner.remove();
       loadAnalytics();
     });
     document.getElementById('declineCookiesBtn').addEventListener('click', () => {
-      localStorage.setItem('cookieConsent', 'declined');
+      writeStorage('cookieConsent', 'declined');
       cookieBanner.remove();
     });
-  } else if (localStorage.getItem('cookieConsent') === 'accepted') {
+  } else if (readStorage('cookieConsent') === 'accepted') {
     loadAnalytics();
   }
 }
@@ -2138,7 +1840,7 @@ function initDarkMode() {
   if (!toggleBtn) return;
   
   // Check local storage for preference
-  const isDark = localStorage.getItem('theme') === 'dark';
+  const isDark = readStorage('theme') === 'dark';
   if (isDark) {
     document.documentElement.classList.add('dark-mode');
   }
@@ -2146,9 +1848,9 @@ function initDarkMode() {
   toggleBtn.addEventListener('click', () => {
     document.documentElement.classList.toggle('dark-mode');
     if (document.documentElement.classList.contains('dark-mode')) {
-      localStorage.setItem('theme', 'dark');
+      writeStorage('theme', 'dark');
     } else {
-      localStorage.setItem('theme', 'light');
+      writeStorage('theme', 'light');
     }
   });
 }
@@ -2185,9 +1887,17 @@ function initHeroInteraction() {
     targetMouseY = 0;
   });
 
+  // Run the animation only while the hero is on screen
+  let heroVisible = true;
+  let frameId = 0;
+  new IntersectionObserver((entries) => {
+    heroVisible = entries[entries.length - 1].isIntersecting;
+    if (heroVisible && !frameId) update();
+  }).observe(heroSection);
+
   function update() {
-    requestAnimationFrame(update);
-    
+    frameId = heroVisible ? requestAnimationFrame(update) : 0;
+
     currentMouseX += (targetMouseX - currentMouseX) * 0.05;
     currentMouseY += (targetMouseY - currentMouseY) * 0.05;
 
@@ -2360,7 +2070,10 @@ function initStickyJumpBar() {
       if (reset) reset.click();
     } else if (name === 'close-consultation') {
       const m = document.getElementById('consultationModal');
-      if (m) m.classList.remove('open');
+      if (m) {
+        m.classList.remove('open');
+        m.setAttribute('aria-hidden', 'true');
+      }
       document.body.style.overflow = '';
     }
   });

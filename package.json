@@ -6,8 +6,10 @@
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/tailwind.css",
     "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/tailwind.css --watch",
-    "build:site": "rm -rf dist && mkdir dist && cp -R index.html privacy.html terms.html 404.html _headers _redirects robots.txt sitemap.xml data favicon* apple-touch-icon.png css js dist/ && cp -R pages/. dist/",
-    "deploy": "npm run build:site && npx wrangler pages deploy dist --project-name us-grokxseo"
+    "build:site": "node scripts/build.js",
+    "test": "npm run build:site && node scripts/check.js",
+    "deploy": "npm test && npx wrangler pages deploy dist --project-name us-grokxseo --branch main",
+    "deploy:preview": "npm test && npx wrangler pages deploy dist --project-name us-grokxseo --branch preview"
   },
   "repository": {
     "type": "git",
