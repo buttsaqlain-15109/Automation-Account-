@@ -1626,11 +1626,31 @@ function initConsultationModal() {
     });
   }
 
-  // Form submission: hands the enquiry to WhatsApp or email
+  // Saves the enquiry on our server. Retries once; the request id stops a retry from being stored twice.
+  async function saveEnquiry(enquiry) {
+    const body = JSON.stringify({ ...enquiry, requestId: crypto.randomUUID() });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: controller.signal });
+        if (res.ok) return true;
+        if (res.status < 500) return false;
+      } catch (err) {
+        // No connection or too slow: try once more
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return false;
+  }
+
+  // Form submission: saves the enquiry and opens WhatsApp with the same details
   const consultationForm = document.getElementById('consultationForm');
   if (consultationForm) {
-    consultationForm.addEventListener('submit', (e) => {
+    consultationForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitBtn && submitBtn.disabled) return;
       const modalBody = modal.querySelector('.modal-body');
       const modalFooter = modal.querySelector('.modal-footer');
       const modalStepIndicator = modal.querySelector('.modal-step-indicator');
@@ -1658,7 +1678,6 @@ function initConsultationModal() {
         return;
       }
 
-      // No server behind this form: hand the enquiry to WhatsApp (or email) so it actually reaches the team.
       const val = (id) => (document.getElementById(id)?.value || '').trim();
       const lines = [
         'New placement enquiry (' + refCode + ')',
@@ -1673,7 +1692,25 @@ function initConsultationModal() {
       const msg = encodeURIComponent(lines.join('\n'));
       const waUrl = 'https://wa.me/447311127725?text=' + msg;
       const mailUrl = 'mailto:grokxseo@gmail.com?subject=' + encodeURIComponent('Placement enquiry ' + refCode) + '&body=' + msg;
+      // Must open during the click itself, or browsers block it as a pop-up
       window.open(waUrl, '_blank', 'noopener');
+
+      const submitLabel = submitBtn ? submitBtn.querySelector('span') : null;
+      const originalLabel = submitLabel ? submitLabel.textContent : '';
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending...';
+      const saved = await saveEnquiry({
+        reference: refCode,
+        goal: val('modalGoalInput'),
+        publications: val('modalOutletInput'),
+        timeline: val('modalTimelineSelect'),
+        name: val('modalNameInput'),
+        email: emailVal,
+        company: val('modalCompanyInput'),
+        phone: val('modalPhoneInput')
+      });
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = originalLabel;
 
       if (modalStepIndicator) modalStepIndicator.style.display = 'none';
       if (modalFooter) modalFooter.style.display = 'none';
@@ -1687,8 +1724,10 @@ function initConsultationModal() {
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </div>
-          <h4>One last step: press send</h4>
-          <p>Thank you, <strong>${safeNameVal}</strong>. We opened WhatsApp with your details filled in. Press send there and a member of the GrokXSEO team will reply with prices and dates.</p>
+          <h4>${saved ? 'We have your enquiry' : 'One last step: press send'}</h4>
+          <p>Thank you, <strong>${safeNameVal}</strong>. ${saved
+            ? 'Your details are saved and a member of the GrokXSEO team will reply with prices and dates. For a faster answer, press send in the WhatsApp message we opened.'
+            : 'We opened WhatsApp with your details filled in. Press send there and a member of the GrokXSEO team will reply with prices and dates.'}</p>
           <div style="background: rgba(56,198,236,0.1); border: 1px dashed var(--color-accent); border-radius: 8px; padding: 14px; margin: 20px 0; font-family: monospace; font-size: 14px; color: #024869;">
             Your reference: <strong>${refCode}</strong>
           </div>
